@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerador Loterias — Abas Mega-Sena & Lotofácil</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 24px;
+    }
+    .box {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .hidden { display: none; }
+    h1, h2 { margin: 0 0 8px; }
+    .sub { margin: 0 0 18px; color: #94a3b8; font-size: 13px; }
+    .abas {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 10px;
+    }
+    .aba-btn {
+      background: #0f172a;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px 8px 0 0;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .aba-btn.ativa {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .painel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .campo { display: flex; flex-direction: column; gap: 6px; }
+    label { font-size: 12px; color: #94a3b8; }
+    input {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: #38bdf8; }
+    button.acao-primaria {
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button.sec {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 8px;
+      font-weight: normal;
+      font-size: 13px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .status { min-height: 20px; margin: 8px 0 14px; font-size: 13px; color: #38bdf8; }
+    .erro { color: #f87171; }
+    .cartao {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+    .topo {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .meta { color: #94a3b8; font-size: 12px; }
+    .bolas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+    .bola {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #fff;
+      font-size: 14px;
+    }
+    .bola-sm { width: 34px; height: 34px; font-size: 12px; }
+    .par { background: #0284c7; }
+    .impar { background: #10b981; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .barra-propriedade {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-top: 2px solid #38bdf8;
+      border-radius: 8px;
+      color: #cbd5e1;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .barra-propriedade strong { color: #38bdf8; }
+  </style>
+</head>
+<body>
+  <div id="loginBox" class="box">
+    <h2>Acesso Restrito</h2>
+    <p class="sub">Digite seu usuário e senha para acessar o programa.</p>
+    <form id="loginForm" class="painel" autocomplete="off">
+      <div class="campo">
+        <label for="user">Usuário</label>
+        <input id="user" name="user" type="text" placeholder="Digite o usuário" autocomplete="off" />
+      </div>
+      <div class="campo">
+        <label for="pass">Senha</label>
+        <input id="pass" name="pass" type="password" placeholder="Digite a senha" autocomplete="off" />
+      </div>
+      <button id="btnLogin" class="acao-primaria" type="submit">Entrar</button>
+    </form>
+    <div id="loginErr" class="status erro"></div>
+    <div class="barra-propriedade">
+      <span>Assinatura de propriedade: <strong>Propriedade programador Marcelo de Lara</strong></span>
+      <span>Acesso restrito</span>
+    </div>
+  </div>
+
+  <div id="appBox" class="box hidden">
+    <h1>Combinações provável resultado no respectivo sorteio e data inserida</h1>
+    <p class="sub">Escolha a modalidade na aba desejada, informe concurso e data (DDMMAAAA, barras automáticas) e clique em Gerar Combinações.</p>
+
+    <div class="abas" role="tablist">
+      <button id="tabMega" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Mega-Sena</button>
+      <button id="tabLoto" class="aba-btn" type="button" role="tab" aria-selected="false">Lotofácil</button>
+    </div>
+
+    <div class="painel">
+      <div class="campo">
+        <label for="concurso">Concurso</label>
+        <input id="concurso" type="text" inputmode="numeric" placeholder="Ex: 3100" style="width:140px" />
+      </div>
+      <div class="campo">
+        <label for="data">Data (DDMMAAAA)</label>
+        <input id="data" type="text" inputmode="numeric" maxlength="10" placeholder="DDMMAAAA" style="width:160px" />
+      </div>
+      <button id="btnGerar" class="acao-primaria" type="button">Gerar Combinações</button>
+    </div>
+
+    <div id="status" class="status"></div>
+    <div id="resultados"></div>
+
+    <div class="acoes">
+      <button id="btnCopiar" class="sec hidden" type="button">Copiar 3 Jogos</button>
+      <button id="btnSair" class="sec" type="button">Sair</button>
+    </div>
+
+    <div id="barraResultados" class="barra-propriedade hidden">
+      <span>Assinatura de propriedade: <strong>Propriedade programador Marcelo de Lara</strong></span>
+      <span id="infoAssinatura">Combinações geradas</span>
+    </div>
+  </div>
+
+  <script>
+    const USER_HASH = "ca0d52f25805aac11739f9002ed7709738d04db8d6c6292b28058415e7b99b79";
+
+    const FREQ_MEGA = [302, 309, 285, 328, 337, 317, 289, 304, 298, 365, 326, 286, 316, 307, 276, 322, 331, 295, 298, 300, 262, 281, 326, 310, 306, 250, 334, 323, 306, 332, 287, 327, 333, 326, 327, 317, 336, 331, 299, 296, 316, 327, 329, 327, 300, 322, 296, 290, 313, 301, 312, 309, 352, 319, 265, 320, 296, 303, 297, 300];
+    const FREQ_LOTO = [2338, 2309, 2329, 2335, 2336, 2272, 2279, 2245, 2303, 2398, 2375, 2324, 2355, 2334, 2314, 2213, 2269, 2298, 2305, 2408, 2296, 2305, 2276, 2348, 2396];
+
+    let abaAtual = "MEGA";
+    const estadoAbas = {
+      MEGA: { concurso: "", data: "", lista: [], status: "", erro: false },
+      LOTO: { concurso: "", data: "", lista: [], status: "", erro: false }
+    };
+
+    const loginForm = document.getElementById("loginForm");
+    const loginBox = document.getElementById("loginBox");
+    const appBox = document.getElementById("appBox");
+    const loginErr = document.getElementById("loginErr");
+    const elUser = document.getElementById("user");
+    const elPass = document.getElementById("pass");
+    const tabMega = document.getElementById("tabMega");
+    const tabLoto = document.getElementById("tabLoto");
+    const elConcurso = document.getElementById("concurso");
+    const elData = document.getElementById("data");
+    const elStatus = document.getElementById("status");
+    const elResultados = document.getElementById("resultados");
+    const btnCopiar = document.getElementById("btnCopiar");
+    const barraResultados = document.getElementById("barraResultados");
+    const infoAssinatura = document.getElementById("infoAssinatura");
+
+    function limparTexto(val) {
+      return String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    }
+
+    function sha256Fallback(str) {
+      function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
+      const k = [
+        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+      ];
+      let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+      const utf8 = unescape(encodeURIComponent(str));
+      const msg = new Uint8Array(utf8.length + 9);
+      for (let i = 0; i < utf8.length; i++) msg[i] = utf8.charCodeAt(i);
+      msg[utf8.length] = 0x80;
+      const bitLen = utf8.length * 8;
+      const padLen = Math.ceil((utf8.length + 9) / 64) * 64;
+      const padded = new Uint8Array(padLen);
+      padded.set(msg);
+      const pView = new DataView(padded.buffer);
+      pView.setUint32(padLen - 4, bitLen >>> 0, false);
+
+      for (let offset = 0; offset < padLen; offset += 64) {
+        const w = new Uint32Array(64);
+        for (let i = 0; i < 16; i++) w[i] = pView.getUint32(offset + i * 4, false);
+        for (let i = 16; i < 64; i++) {
+          const s0 = rotr(7, w[i-15]) ^ rotr(18, w[i-15]) ^ (w[i-15] >>> 3);
+          const s1 = rotr(17, w[i-2]) ^ rotr(19, w[i-2]) ^ (w[i-2] >>> 10);
+          w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+        }
+        let [a,b,c,d,e,f,g,hh] = h;
+        for (let i = 0; i < 64; i++) {
+          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+          const ch = (e & f) ^ (~e & g);
+          const t1 = (hh + S1 + ch + k[i] + w[i]) >>> 0;
+          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const t2 = (S0 + maj) >>> 0;
+          hh = g; g = f; f = e; e = (d + t1) >>> 0;
+          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+        }
+        h = h.map((val, idx) => (val + [a,b,c,d,e,f,g,hh][idx]) >>> 0);
+      }
+      return h.map(x => x.toString(16).padStart(8, "0")).join("");
+    }
+
+    async function hashCred(u, p) {
+      const payload = u + ":" + p;
+      if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return sha256Fallback(payload);
+    }
+
+    function mascaraData() {
+      const d = elData.value.replace(/[^0-9]/g, "").slice(0, 8);
+      if (d.length > 4) elData.value = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
+      else if (d.length > 2) elData.value = d.slice(0, 2) + "/" + d.slice(2);
+      else elData.value = d;
+    }
+    elData.addEventListener("input", mascaraData);
+
+    function salvarEstadoAba() {
+      estadoAbas[abaAtual].concurso = elConcurso.value;
+      estadoAbas[abaAtual].data = elData.value;
+    }
+
+    function renderizarAba() {
+      const st = estadoAbas[abaAtual];
+      tabMega.classList.toggle("ativa", abaAtual === "MEGA");
+      tabLoto.classList.toggle("ativa", abaAtual === "LOTO");
+      tabMega.setAttribute("aria-selected", abaAtual === "MEGA" ? "true" : "false");
+      tabLoto.setAttribute("aria-selected", abaAtual === "LOTO" ? "true" : "false");
+
+      elConcurso.value = st.concurso;
+      elData.value = st.data;
+      elStatus.textContent = st.status;
+      elStatus.className = st.erro ? "status erro" : "status";
+
+      elResultados.innerHTML = "";
+      if (st.lista.length) {
+        const bolaPequena = abaAtual === "LOTO";
+        st.lista.forEach(item => {
+          const div = document.createElement("div");
+          div.className = "cartao";
+          div.innerHTML =
+            '<div class="topo"><strong>' + (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") + ' — Combinação ' + item.idx + '</strong>' +
+            '<span class="meta">Pares: ' + item.pares + ' | Ímpares: ' + item.impares + ' | Soma: ' + item.soma + '</span></div>' +
+            '<div class="bolas">' +
+            item.dezenas.map(n =>
+              '<div class="bola ' + (bolaPequena ? "bola-sm " : "") + (n % 2 === 0 ? "par" : "impar") + '">' +
+              String(n).padStart(2, "0") + '</div>'
+            ).join("") +
+            '</div>';
+          elResultados.appendChild(div);
+        });
+        infoAssinatura.textContent = (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") + " — Concurso " + st.concurso + " (" + st.data + ")";
+        barraResultados.classList.remove("hidden");
+        btnCopiar.classList.remove("hidden");
+      } else {
+        barraResultados.classList.add("hidden");
+        btnCopiar.classList.add("hidden");
+      }
+    }
+
+    function trocarAba(novaAba) {
+      salvarEstadoAba();
+      abaAtual = novaAba;
+      renderizarAba();
+      elConcurso.focus();
+    }
+
+    tabMega.addEventListener("click", () => trocarAba("MEGA"));
+    tabLoto.addEventListener("click", () => trocarAba("LOTO"));
+
+    function resetarTudo() {
+      abaAtual = "MEGA";
+      ["MEGA", "LOTO"].forEach(k => {
+        estadoAbas[k] = { concurso: "", data: "", lista: [], status: "", erro: false };
+      });
+      renderizarAba();
+    }
+
+    async function tentarLogin(e) {
+      if (e) e.preventDefault();
+      const u = limparTexto(elUser.value).toLowerCase();
+      const p = limparTexto(elPass.value);
+      const digest = await hashCred(u, p);
+      if (digest === USER_HASH) {
+        loginErr.textContent = "";
+        loginBox.classList.add("hidden");
+        appBox.classList.remove("hidden");
+        resetarTudo();
+        elConcurso.focus();
+      } else {
+        loginErr.textContent = "Usuário ou senha inválidos.";
+      }
+    }
+
+    loginForm.addEventListener("submit", tentarLogin);
+    document.getElementById("btnLogin").addEventListener("click", tentarLogin);
+
+    document.getElementById("btnSair").addEventListener("click", function () {
+      appBox.classList.add("hidden");
+      loginBox.classList.remove("hidden");
+      elUser.value = "";
+      elPass.value = "";
+      loginErr.textContent = "";
+      resetarTudo();
+    });
+
+    function semente(concurso, ano, mes, dia, sufixo) {
+      const s = concurso + "-" + ano + String(mes).padStart(2, "0") + String(dia).padStart(2, "0") + "-" + sufixo;
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function rng32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function sortear(pesos, total, rng) {
+      let r = rng() * total;
+      for (let i = 0; i < pesos.length; i++) {
+        r -= pesos[i];
+        if (r <= 0) return i;
+      }
+      return pesos.length - 1;
+    }
+
+    function gerarCombinacao(freq, qtd, alvos, somaMin, somaMax, sufixo, concurso, ano, mes, dia) {
+      const rng = rng32(semente(concurso, ano, mes, dia, sufixo));
+      const pesos = freq.map(v => Math.max(1, v));
+      const total = pesos.reduce((a, b) => a + b, 0);
+      const usadas = new Set();
+      const saida = [];
+
+      alvos.forEach((alvoPares, idx) => {
+        let arr = [];
+        for (let tent = 0; tent < 200; tent++) {
+          let ultimo = [];
+          for (let t = 0; t < 1200; t++) {
+            const set = new Set();
+            while (set.size < qtd) set.add(sortear(pesos, total, rng) + 1);
+            const cand = Array.from(set).sort((a, b) => a - b);
+            ultimo = cand;
+            const pares = cand.filter(n => n % 2 === 0).length;
+            const soma = cand.reduce((a, b) => a + b, 0);
+            if (pares === alvoPares && soma >= somaMin && soma <= somaMax) {
+              arr = cand;
+              break;
+            }
+          }
+          if (!arr.length) arr = ultimo;
+          const chave = arr.join("-");
+          if (!usadas.has(chave)) {
+            usadas.add(chave);
+            break;
+          }
+        }
+        const pares = arr.filter(n => n % 2 === 0).length;
+        const soma = arr.reduce((a, b) => a + b, 0);
+        saida.push({ idx: idx + 1, dezenas: arr, pares, impares: qtd - pares, soma });
+      });
+      return saida;
+    }
+
+    function gerar() {
+      mascaraData();
+      const concurso = elConcurso.value.replace(/[^0-9]/g, "");
+      const dataFmt = elData.value.trim();
+      const partes = dataFmt.split("/");
+      const st = estadoAbas[abaAtual];
+      st.concurso = concurso;
+      st.data = dataFmt;
+
+      if (!concurso || partes.length !== 3 || partes[2].length !== 4) {
+        st.lista = [];
+        st.erro = true;
+        st.status = "Informe o número do concurso e os 8 dígitos da data (DDMMAAAA).";
+        renderizarAba();
+        return;
+      }
+      const dia = Number(partes[0]);
+      const mes = Number(partes[1]);
+      const ano = Number(partes[2]);
+      const dt = new Date(ano, mes - 1, dia);
+      if (dt.getFullYear() !== ano || dt.getMonth() !== mes - 1 || dt.getDate() !== dia) {
+        st.lista = [];
+        st.erro = true;
+        st.status = "Data inválida.";
+        renderizarAba();
+        return;
+      }
+
+      if (abaAtual === "MEGA") {
+        st.lista = gerarCombinacao(FREQ_MEGA, 6, [3, 2, 4], 120, 245, "MEGA", concurso, ano, mes, dia);
+        st.status = "Geradas 3 combinações da Mega-Sena para o Concurso " + concurso + " (" + dataFmt + ").";
+      } else {
+        st.lista = gerarCombinacao(FREQ_LOTO, 15, [7, 8, 6], 170, 225, "LOTO", concurso, ano, mes, dia);
+        st.status = "Geradas 3 combinações da Lotofácil para o Concurso " + concurso + " (" + dataFmt + ").";
+      }
+      st.erro = false;
+      renderizarAba();
+    }
+
+    document.getElementById("btnGerar").addEventListener("click", gerar);
+    btnCopiar.addEventListener("click", async function () {
+      const st = estadoAbas[abaAtual];
+      if (!st.lista.length) return;
+      const nome = abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil";
+      const txt = st.lista.map(c => nome + " Jogo " + c.idx + ": " + c.dezenas.map(n => String(n).padStart(2, "0")).join(" - ")).join("\n");
+      await navigator.clipboard.writeText(txt);
+      st.erro = false;
+      st.status = "3 jogos da " + nome + " copiados.";
+      renderizarAba();
+    });
+  </script>
+</body>
+</html>
