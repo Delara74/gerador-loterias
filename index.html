@@ -14,7 +14,7 @@
       padding: 24px;
     }
     .box {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       background: #1e293b;
       border: 1px solid #334155;
@@ -89,6 +89,15 @@
       padding: 8px 14px;
       cursor: pointer;
     }
+    .telemetria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 10px;
+    }
+    .telemetria strong { color: #38bdf8; }
     .status { min-height: 20px; margin: 8px 0 14px; font-size: 13px; color: #38bdf8; }
     .erro { color: #f87171; }
     .cartao {
@@ -163,11 +172,19 @@
 
   <div id="appBox" class="box hidden">
     <h1>Combinações provável resultado no respectivo sorteio e data inserida</h1>
-    <p class="sub">Escolha a modalidade na aba desejada, informe concurso e data (DDMMAAAA, barras automáticas) e clique em Gerar Combinações.</p>
+    <p class="sub">Conta compartilhada (marcelodl) • Mesclagem ponderada pelas dezenas mais sorteadas • Zero repetição global.</p>
 
     <div class="abas" role="tablist">
       <button id="tabMega" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Mega-Sena</button>
       <button id="tabLoto" class="aba-btn" type="button" role="tab" aria-selected="false">Lotofácil</button>
+    </div>
+
+    <div class="telemetria">
+      <span>Conta: <strong>marcelodl</strong></span>
+      <span>IP origem: <strong id="lblIp">detectando...</strong></span>
+      <span>Histórico global na aba: <strong id="lblUsadas">0</strong></span>
+      <span>Pool mesclagem: <strong id="lblPool">0</strong></span>
+      <span>Base global: <strong id="lblSync">local</strong></span>
     </div>
 
     <div class="painel">
@@ -187,6 +204,7 @@
 
     <div class="acoes">
       <button id="btnCopiar" class="sec hidden" type="button">Copiar 3 Jogos</button>
+      <button id="btnSyncAgora" class="sec" type="button">Sincronizar Base Global</button>
       <button id="btnSair" class="sec" type="button">Sair</button>
     </div>
 
@@ -197,15 +215,56 @@
   </div>
 
   <script>
+    const USUARIO_FIXO = "marcelodl";
+    const SENHA_FIXA = "747618";
     const USER_HASH = "ca0d52f25805aac11739f9002ed7709738d04db8d6c6292b28058415e7b99b79";
+    const STORAGE_KEY = "loterias_global_sem_repeticao_v1";
+
+    // Preencha para compartilhar o bloqueio de repetição entre TODOS os usuários/IPs no GitHub Pages
+    const SUPABASE_CONFIG = {
+      enabled: false,
+      url: "https://SEU-PROJETO.supabase.co",
+      anonKey: "SUA_ANON_KEY"
+    };
 
     const FREQ_MEGA = [302, 309, 285, 328, 337, 317, 289, 304, 298, 365, 326, 286, 316, 307, 276, 322, 331, 295, 298, 300, 262, 281, 326, 310, 306, 250, 334, 323, 306, 332, 287, 327, 333, 326, 327, 317, 336, 331, 299, 296, 316, 327, 329, 327, 300, 322, 296, 290, 313, 301, 312, 309, 352, 319, 265, 320, 296, 303, 297, 300];
     const FREQ_LOTO = [2338, 2309, 2329, 2335, 2336, 2272, 2279, 2245, 2303, 2398, 2375, 2324, 2355, 2334, 2314, 2213, 2269, 2298, 2305, 2408, 2296, 2305, 2276, 2348, 2396];
 
+    let ipOrigem = "local-fallback";
     let abaAtual = "MEGA";
+
+    function criarMemoriaGlobal() {
+      return {
+        MEGA: { ciclo: 0, usadas: [], pool: [] },
+        LOTO: { ciclo: 0, usadas: [], pool: [] }
+      };
+    }
+
+    function carregarMemoriaGlobal() {
+      const base = criarMemoriaGlobal();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        ["MEGA", "LOTO"].forEach(k => {
+          if (p[k]) {
+            base[k].ciclo = Number(p[k].ciclo) || 0;
+            base[k].usadas = Array.isArray(p[k].usadas) ? Array.from(new Set(p[k].usadas)).slice(-15000) : [];
+            base[k].pool = Array.isArray(p[k].pool) ? p[k].pool.slice(-120) : [];
+          }
+        });
+      } catch (_) {}
+      return base;
+    }
+
+    let memoriaGlobal = carregarMemoriaGlobal();
+    function salvarMemoriaGlobal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memoriaGlobal)); } catch (_) {}
+    }
+
     const estadoAbas = {
-      MEGA: { concurso: "", data: "", lista: [], status: "", erro: false },
-      LOTO: { concurso: "", data: "", lista: [], status: "", erro: false }
+      MEGA: { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" },
+      LOTO: { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" }
     };
 
     const loginForm = document.getElementById("loginForm");
@@ -223,9 +282,34 @@
     const btnCopiar = document.getElementById("btnCopiar");
     const barraResultados = document.getElementById("barraResultados");
     const infoAssinatura = document.getElementById("infoAssinatura");
+    const lblIp = document.getElementById("lblIp");
+    const lblUsadas = document.getElementById("lblUsadas");
+    const lblPool = document.getElementById("lblPool");
+    const lblSync = document.getElementById("lblSync");
 
     function limparTexto(val) {
       return String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
+    }
+
+    async function detectarIpOrigem() {
+      try {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 2500);
+        const r = await fetch("https://api.ipify.org?format=json", { signal: ctrl.signal });
+        clearTimeout(timer);
+        if (r.ok) {
+          const j = await r.json();
+          if (j && j.ip) {
+            ipOrigem = String(j.ip);
+            lblIp.textContent = ipOrigem;
+            return;
+          }
+        }
+      } catch (_) {}
+      const sid = sessionStorage.getItem("lot_sess_id") || (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Math.random()).slice(2, 10));
+      sessionStorage.setItem("lot_sess_id", sid);
+      ipOrigem = "sess-" + sid;
+      lblIp.textContent = ipOrigem;
     }
 
     function sha256Fallback(str) {
@@ -293,6 +377,13 @@
     }
     elData.addEventListener("input", mascaraData);
 
+    function atualizarTelemetria() {
+      const m = memoriaGlobal[abaAtual];
+      lblUsadas.textContent = String(m.usadas.length);
+      lblPool.textContent = String(m.pool.length);
+      lblSync.textContent = SUPABASE_CONFIG.enabled ? "Supabase global" : "local";
+    }
+
     function salvarEstadoAba() {
       estadoAbas[abaAtual].concurso = elConcurso.value;
       estadoAbas[abaAtual].data = elData.value;
@@ -309,6 +400,7 @@
       elData.value = st.data;
       elStatus.textContent = st.status;
       elStatus.className = st.erro ? "status erro" : "status";
+      atualizarTelemetria();
 
       elResultados.innerHTML = "";
       if (st.lista.length) {
@@ -327,7 +419,10 @@
             '</div>';
           elResultados.appendChild(div);
         });
-        infoAssinatura.textContent = (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") + " — Concurso " + st.concurso + " (" + st.data + ")";
+        infoAssinatura.textContent =
+          (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") +
+          " — Concurso " + st.concurso +
+          " (" + st.data + ") • " + st.horaGeracao;
         barraResultados.classList.remove("hidden");
         btnCopiar.classList.remove("hidden");
       } else {
@@ -349,9 +444,53 @@
     function resetarTudo() {
       abaAtual = "MEGA";
       ["MEGA", "LOTO"].forEach(k => {
-        estadoAbas[k] = { concurso: "", data: "", lista: [], status: "", erro: false };
+        estadoAbas[k] = { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" };
       });
       renderizarAba();
+    }
+
+    function headersSupabase() {
+      return {
+        "apikey": SUPABASE_CONFIG.anonKey,
+        "Authorization": "Bearer " + SUPABASE_CONFIG.anonKey,
+        "Content-Type": "application/json"
+      };
+    }
+
+    async function baixarHistoricoGlobal(modalidade) {
+      if (!SUPABASE_CONFIG.enabled || SUPABASE_CONFIG.url.includes("SEU-PROJETO")) return false;
+      const url = `${SUPABASE_CONFIG.url}/rest/v1/combinacoes_geradas?modalidade=eq.${modalidade}&select=chave,dezenas&order=id.desc&limit=5000`;
+      const resp = await fetch(url, { headers: headersSupabase() });
+      if (!resp.ok) return false;
+      const rows = await resp.json();
+      const mem = memoriaGlobal[modalidade];
+      const setUsadas = new Set(mem.usadas);
+      rows.forEach(r => {
+        if (r.chave) setUsadas.add(String(r.chave));
+        if (Array.isArray(r.dezenas) && r.dezenas.length) mem.pool.push(r.dezenas);
+      });
+      mem.usadas = Array.from(setUsadas).slice(-15000);
+      mem.pool = mem.pool.slice(-120);
+      salvarMemoriaGlobal();
+      return true;
+    }
+
+    async function registrarGlobalSupabase(modalidade, concurso, dataFmt, itens) {
+      if (!SUPABASE_CONFIG.enabled || SUPABASE_CONFIG.url.includes("SEU-PROJETO")) return;
+      const payload = itens.map(it => ({
+        modalidade,
+        chave: it.dezenas.join("-"),
+        concurso: Number(concurso) || null,
+        data_sorteio: dataFmt,
+        dezenas: it.dezenas,
+        ip_origem: ipOrigem,
+        usuario_conta: USUARIO_FIXO
+      }));
+      await fetch(`${SUPABASE_CONFIG.url}/rest/v1/combinacoes_geradas?on_conflict=modalidade,chave`, {
+        method: "POST",
+        headers: { ...headersSupabase(), "Prefer": "resolution=ignore-duplicates,return=minimal" },
+        body: JSON.stringify(payload)
+      });
     }
 
     async function tentarLogin(e) {
@@ -359,11 +498,14 @@
       const u = limparTexto(elUser.value).toLowerCase();
       const p = limparTexto(elPass.value);
       const digest = await hashCred(u, p);
-      if (digest === USER_HASH) {
+      if ((u === USUARIO_FIXO && p === SENHA_FIXA) || digest === USER_HASH) {
         loginErr.textContent = "";
         loginBox.classList.add("hidden");
         appBox.classList.remove("hidden");
         resetarTudo();
+        await detectarIpOrigem();
+        await Promise.all([baixarHistoricoGlobal("MEGA"), baixarHistoricoGlobal("LOTO")]).catch(() => {});
+        atualizarTelemetria();
         elConcurso.focus();
       } else {
         loginErr.textContent = "Usuário ou senha inválidos.";
@@ -382,8 +524,17 @@
       resetarTudo();
     });
 
-    function semente(concurso, ano, mes, dia, sufixo) {
-      const s = concurso + "-" + ano + String(mes).padStart(2, "0") + String(dia).padStart(2, "0") + "-" + sufixo;
+    function nonceCrypto() {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(2);
+        window.crypto.getRandomValues(arr);
+        return arr[0].toString(16) + "-" + arr[1].toString(16);
+      }
+      return String(Math.random()).slice(2);
+    }
+
+    function sementeDinamica(concurso, ano, mes, dia, sufixo, ciclo, agoraMs) {
+      const s = [USUARIO_FIXO, concurso, ano, mes, dia, sufixo, ipOrigem, agoraMs, ciclo, nonceCrypto()].join("|");
       let h = 2166136261;
       for (let i = 0; i < s.length; i++) {
         h ^= s.charCodeAt(i);
@@ -410,44 +561,79 @@
       return pesos.length - 1;
     }
 
-    function gerarCombinacao(freq, qtd, alvos, somaMin, somaMax, sufixo, concurso, ano, mes, dia) {
-      const rng = rng32(semente(concurso, ano, mes, dia, sufixo));
-      const pesos = freq.map(v => Math.max(1, v));
+    function gerarCombinacoesGlobaisUnicas(freq, qtd, alvos, somaMin, somaMax, sufixo, concurso, ano, mes, dia) {
+      const mem = memoriaGlobal[sufixo];
+      mem.ciclo += 1;
+      const agoraMs = Date.now();
+      const rng = rng32(sementeDinamica(concurso, ano, mes, dia, sufixo, mem.ciclo, agoraMs));
+
+      const bonusPool = new Array(freq.length).fill(0);
+      mem.pool.forEach(jogo => jogo.forEach(n => { if (n >= 1 && n <= freq.length) bonusPool[n - 1] += 2; }));
+      const pesos = freq.map((v, i) => Math.max(1, v + bonusPool[i]));
       const total = pesos.reduce((a, b) => a + b, 0);
-      const usadas = new Set();
+
+      const usadasGlobal = new Set(mem.usadas);
+      const usadasAgora = new Set();
       const saida = [];
 
       alvos.forEach((alvoPares, idx) => {
         let arr = [];
-        for (let tent = 0; tent < 200; tent++) {
-          let ultimo = [];
-          for (let t = 0; t < 1200; t++) {
-            const set = new Set();
-            while (set.size < qtd) set.add(sortear(pesos, total, rng) + 1);
-            const cand = Array.from(set).sort((a, b) => a - b);
-            ultimo = cand;
-            const pares = cand.filter(n => n % 2 === 0).length;
-            const soma = cand.reduce((a, b) => a + b, 0);
-            if (pares === alvoPares && soma >= somaMin && soma <= somaMax) {
-              arr = cand;
-              break;
+        for (let tent = 0; tent < 600; tent++) {
+          const set = new Set();
+          if (mem.pool.length > 0) {
+            const qtdMescla = Math.min(Math.floor(qtd / 2), Math.max(2, Math.floor(rng() * (qtd / 2)) + 1));
+            for (let m = 0; m < qtdMescla; m++) {
+              const doador = mem.pool[Math.floor(rng() * mem.pool.length)];
+              const pick = doador[Math.floor(rng() * doador.length)];
+              if (pick) set.add(pick);
             }
           }
-          if (!arr.length) arr = ultimo;
-          const chave = arr.join("-");
-          if (!usadas.has(chave)) {
-            usadas.add(chave);
+          while (set.size < qtd) set.add(sortear(pesos, total, rng) + 1);
+
+          const cand = Array.from(set).sort((a, b) => a - b);
+          const chave = cand.join("-");
+          const pares = cand.filter(n => n % 2 === 0).length;
+          const soma = cand.reduce((a, b) => a + b, 0);
+          const okRestricao = tent < 380 ? (pares === alvoPares && soma >= somaMin && soma <= somaMax) : true;
+
+          if (okRestricao && !usadasGlobal.has(chave) && !usadasAgora.has(chave)) {
+            arr = cand;
+            usadasGlobal.add(chave);
+            usadasAgora.add(chave);
+            mem.usadas.push(chave);
             break;
           }
         }
+
+        if (!arr.length) {
+          for (let f = 0; f < 500; f++) {
+            const set = new Set();
+            while (set.size < qtd) set.add(sortear(pesos, total, rng) + 1);
+            const cand = Array.from(set).sort((a, b) => a - b);
+            const chave = cand.join("-");
+            if (!usadasGlobal.has(chave) && !usadasAgora.has(chave)) {
+              arr = cand;
+              usadasGlobal.add(chave);
+              usadasAgora.add(chave);
+              mem.usadas.push(chave);
+              break;
+            }
+          }
+        }
+
         const pares = arr.filter(n => n % 2 === 0).length;
         const soma = arr.reduce((a, b) => a + b, 0);
         saida.push({ idx: idx + 1, dezenas: arr, pares, impares: qtd - pares, soma });
       });
+
+      saida.forEach(item => mem.pool.push(item.dezenas));
+      mem.pool = mem.pool.slice(-120);
+      mem.usadas = mem.usadas.slice(-15000);
+      salvarMemoriaGlobal();
       return saida;
     }
 
-    function gerar() {
+    async function gerar() {
       mascaraData();
       const concurso = elConcurso.value.replace(/[^0-9]/g, "");
       const dataFmt = elData.value.trim();
@@ -475,18 +661,34 @@
         return;
       }
 
+      await baixarHistoricoGlobal(abaAtual).catch(() => {});
+
+      const agora = new Date();
+      st.horaGeracao = agora.toLocaleTimeString("pt-BR");
+
       if (abaAtual === "MEGA") {
-        st.lista = gerarCombinacao(FREQ_MEGA, 6, [3, 2, 4], 120, 245, "MEGA", concurso, ano, mes, dia);
-        st.status = "Geradas 3 combinações da Mega-Sena para o Concurso " + concurso + " (" + dataFmt + ").";
+        st.lista = gerarCombinacoesGlobaisUnicas(FREQ_MEGA, 6, [3, 2, 4], 120, 245, "MEGA", concurso, ano, mes, dia);
+        st.status = "Mega-Sena: 3 combinações inéditas mescladas (IP " + ipOrigem + " às " + st.horaGeracao + ").";
       } else {
-        st.lista = gerarCombinacao(FREQ_LOTO, 15, [7, 8, 6], 170, 225, "LOTO", concurso, ano, mes, dia);
-        st.status = "Geradas 3 combinações da Lotofácil para o Concurso " + concurso + " (" + dataFmt + ").";
+        st.lista = gerarCombinacoesGlobaisUnicas(FREQ_LOTO, 15, [7, 8, 6], 170, 225, "LOTO", concurso, ano, mes, dia);
+        st.status = "Lotofácil: 3 combinações inéditas mescladas (IP " + ipOrigem + " às " + st.horaGeracao + ").";
       }
       st.erro = false;
       renderizarAba();
+      registrarGlobalSupabase(abaAtual, concurso, dataFmt, st.lista).catch(() => {});
     }
 
     document.getElementById("btnGerar").addEventListener("click", gerar);
+
+    document.getElementById("btnSyncAgora").addEventListener("click", async function () {
+      const ok = await baixarHistoricoGlobal(abaAtual).catch(() => false);
+      estadoAbas[abaAtual].erro = !ok;
+      estadoAbas[abaAtual].status = ok
+        ? "Base global sincronizada com sucesso."
+        : "Supabase não configurado (usando cache local do navegador).";
+      renderizarAba();
+    });
+
     btnCopiar.addEventListener("click", async function () {
       const st = estadoAbas[abaAtual];
       if (!st.lista.length) return;
