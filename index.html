@@ -3,176 +3,469 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerador Loterias — Abas Mega-Sena & Lotofácil</title>
+  <title>LotoLab Tech — Mega-Sena & Lotofácil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root {
+      --bg-base: #f4f7fb;
+      --surface: rgba(255, 255, 255, 0.86);
+      --border: rgba(148, 163, 184, 0.28);
+      --border-strong: rgba(56, 189, 248, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --primary: #2563eb;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --violet: #7c3aed;
+      --danger: #e11d48;
+      --shadow-lg: 0 24px 60px -18px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+      --shadow-sm: 0 8px 24px -10px rgba(37, 99, 235, 0.18);
+    }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      padding: 24px;
+      min-height: 100vh;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.20) 0%, transparent 42%),
+        radial-gradient(circle at 88% 10%, rgba(124, 58, 237, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 72% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 44%),
+        linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: auto, auto, auto, 36px 36px, 36px 36px;
+      padding: 28px 16px 40px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
     }
+
+    .hidden { display: none !important; }
+
     .box {
-      max-width: 900px;
+      width: 100%;
+      max-width: 980px;
       margin: 0 auto;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 22px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
     }
-    .hidden { display: none; }
-    h1, h2 { margin: 0 0 8px; }
-    .sub { margin: 0 0 18px; color: #94a3b8; font-size: 13px; }
-    .abas {
+
+    .box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--primary), var(--violet), var(--emerald));
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .top-actions {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #334155;
-      padding-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .aba-btn {
-      background: #0f172a;
-      color: #cbd5e1;
-      border: 1px solid #334155;
-      border-radius: 8px 8px 0 0;
-      padding: 10px 18px;
+
+    .badge-tech {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(37, 99, 235, 0.10));
+      border: 1px solid rgba(37, 99, 235, 0.20);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .dot-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    h1, h2 {
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+    }
+
+    h1 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
+    h2 { font-size: 26px; }
+
+    .sub {
+      margin: 0 0 22px;
+      color: var(--text-muted);
       font-size: 14px;
-      font-weight: bold;
+      line-height: 1.5;
+    }
+
+    .login-card {
+      max-width: 520px;
+      margin: 36px auto 0;
+      text-align: center;
+      padding: 36px 28px;
+    }
+
+    .login-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--cyan), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-google {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
       cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.14);
     }
+
+    .btn-google:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 26px -12px rgba(37, 99, 235, 0.28);
+    }
+
+    .nota-seguranca {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .abas {
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      background: rgba(226, 232, 240, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+
+    .aba-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
     .aba-btn.ativa {
-      background: #38bdf8;
-      color: #0f172a;
-      border-color: #38bdf8;
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14);
     }
+
+    .telemetria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .chip-stat {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .chip-stat span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .chip-stat strong {
+      font-size: 13px;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
     .painel {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      align-items: flex-end;
-      background: #0f172a;
-      border: 1px solid #334155;
-      padding: 16px;
-      border-radius: 10px;
-      margin-bottom: 14px;
-    }
-    .campo { display: flex; flex-direction: column; gap: 6px; }
-    label { font-size: 12px; color: #94a3b8; }
-    input {
-      background: #1e293b;
-      color: #f8fafc;
-      border: 1px solid #475569;
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 15px;
-      outline: none;
-    }
-    input:focus { border-color: #38bdf8; }
-    button.acao-primaria {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 8px;
-      padding: 11px 18px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button.sec {
-      background: #334155;
-      color: #f8fafc;
-      border: none;
-      border-radius: 8px;
-      font-weight: normal;
-      font-size: 13px;
-      padding: 8px 14px;
-      cursor: pointer;
-    }
-    .telemetria {
-      display: flex;
-      flex-wrap: wrap;
       gap: 14px;
+      align-items: flex-end;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1 1 160px;
+    }
+
+    label {
       font-size: 12px;
-      color: #94a3b8;
-      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
     }
-    .telemetria strong { color: #38bdf8; }
-    .status { min-height: 20px; margin: 8px 0 14px; font-size: 13px; color: #38bdf8; }
-    .erro { color: #f87171; }
+
+    input {
+      background: #f8fafc;
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.18s ease;
+    }
+
+    input:focus {
+      background: #ffffff;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.16);
+    }
+
+    button.acao-primaria {
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.2s ease;
+      flex: 0 0 auto;
+    }
+
+    button.acao-primaria:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.42);
+    }
+
+    button.sec {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--text-main);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-radius: 11px;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    button.sec:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #ffffff;
+    }
+
+    .status {
+      min-height: 22px;
+      margin: 10px 2px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    .erro { color: var(--danger); }
+
     .cartao {
-      background: #0f172a;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 14px 16px;
-      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 26px -18px rgba(15, 23, 42, 0.14);
     }
+
     .topo {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       font-size: 14px;
     }
-    .meta { color: #94a3b8; font-size: 12px; }
-    .bolas { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-start; }
+
+    .meta {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      background: #f1f5f9;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .bolas { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-start; }
+
     .bola {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: bold;
-      color: #fff;
-      font-size: 14px;
+      font-family: "Space Grotesk", "Inter", sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      font-size: 15px;
+      box-shadow: 0 8px 16px -6px rgba(15, 23, 42, 0.25);
     }
-    .bola-sm { width: 34px; height: 34px; font-size: 12px; }
-    .par { background: #0284c7; }
-    .impar { background: #10b981; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+
+    .bola-sm { width: 38px; height: 38px; font-size: 13px; }
+    .par { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .impar { background: linear-gradient(135deg, #10b981, #059669); }
+
+    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
     .barra-propriedade {
-      margin-top: 16px;
-      padding: 10px 14px;
-      background: #0f172a;
-      border-top: 2px solid #38bdf8;
-      border-radius: 8px;
-      color: #cbd5e1;
+      margin-top: 20px;
+      padding: 12px 16px;
+      background: rgba(241, 245, 249, 0.85);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      color: var(--text-muted);
       font-size: 12px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .barra-propriedade strong { color: #38bdf8; }
+
+    .barra-propriedade strong { color: var(--primary); }
+
+    .tabela-wrap { overflow-x: auto; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
+    th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .detalhe-logs {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 600px) {
+      .box { padding: 20px 16px; border-radius: 20px; }
+      button.acao-primaria { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div id="loginBox" class="box">
-    <h2>Acesso Restrito</h2>
-    <p class="sub">Digite seu usuário e senha para acessar o programa.</p>
-    <form id="loginForm" class="painel" autocomplete="off">
-      <div class="campo">
-        <label for="user">Usuário</label>
-        <input id="user" name="user" type="text" placeholder="Digite o usuário" autocomplete="off" />
-      </div>
-      <div class="campo">
-        <label for="pass">Senha</label>
-        <input id="pass" name="pass" type="password" placeholder="Digite a senha" autocomplete="off" />
-      </div>
-      <button id="btnLogin" class="acao-primaria" type="submit">Entrar</button>
-    </form>
-    <div id="loginErr" class="status erro"></div>
+  <!-- LOGIN GOOGLE (SEM SENHA) -->
+  <div id="loginBox" class="box login-card">
+    <div class="login-icon">⚡</div>
+    <div class="badge-tech" style="margin-bottom: 14px;">
+      <span class="dot-pulse"></span> Acesso inteligente via Google
+    </div>
+    <h2>LotoLab Tech</h2>
+    <p class="sub">Entre com sua conta Google para gerar combinações inéditas de Mega-Sena e Lotofácil com mesclagem ponderada e bloqueio global contra repetições.</p>
+
+    <button id="btnGoogle" class="btn-google" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
+        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+      </svg>
+      Entrar com conta Google
+    </button>
+
+    <div class="nota-seguranca">Nenhuma senha é coletada ou armazenada neste site.</div>
+    <div id="loginErr" class="status erro" style="margin-bottom: 0;"></div>
+
     <div class="barra-propriedade">
-      <span>Assinatura de propriedade: <strong>Propriedade programador Marcelo de Lara</strong></span>
-      <span>Acesso restrito</span>
+      <span><strong>Propriedade programador Marcelo de Lara</strong></span>
+      <span>OAuth Google + Supabase</span>
     </div>
   </div>
 
+  <!-- APLICAÇÃO PRINCIPAL -->
   <div id="appBox" class="box hidden">
+    <div class="brand-row">
+      <div class="badge-tech">
+        <span class="dot-pulse"></span> Motor Anti-Repetição Ativo
+      </div>
+      <div class="top-actions">
+        <button id="btnAdmin" class="sec hidden" type="button">Relatório Admin</button>
+        <button id="btnSair" class="sec" type="button">Sair da conta</button>
+      </div>
+    </div>
+
     <h1>Combinações provável resultado no respectivo sorteio e data inserida</h1>
-    <p class="sub">Conta compartilhada (marcelodl) • Mesclagem ponderada pelas dezenas mais sorteadas • Zero repetição global.</p>
+    <p class="sub">Mesclagem ponderada pelas dezenas mais sorteadas com proteção global contra repetições entre usuários, abas e horários.</p>
 
     <div class="abas" role="tablist">
       <button id="tabMega" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Mega-Sena</button>
@@ -180,21 +473,21 @@
     </div>
 
     <div class="telemetria">
-      <span>Conta: <strong>marcelodl</strong></span>
-      <span>IP origem: <strong id="lblIp">detectando...</strong></span>
-      <span>Histórico global na aba: <strong id="lblUsadas">0</strong></span>
-      <span>Pool mesclagem: <strong id="lblPool">0</strong></span>
-      <span>Base global: <strong id="lblSync">local</strong></span>
+      <div class="chip-stat"><span>Usuário Google</span><strong id="lblEmail">—</strong></div>
+      <div class="chip-stat"><span>IP Origem</span><strong id="lblIp">detectando...</strong></div>
+      <div class="chip-stat"><span>Histórico Global</span><strong id="lblUsadas">0</strong></div>
+      <div class="chip-stat"><span>Pool Mesclagem</span><strong id="lblPool">0</strong></div>
+      <div class="chip-stat"><span>Sincronização</span><strong id="lblSync">local</strong></div>
     </div>
 
     <div class="painel">
-      <div class="campo">
-        <label for="concurso">Concurso</label>
-        <input id="concurso" type="text" inputmode="numeric" placeholder="Ex: 3100" style="width:140px" />
+      <div class="campo" style="max-width: 180px;">
+        <label for="concurso">Número do Concurso</label>
+        <input id="concurso" type="text" inputmode="numeric" placeholder="Ex: 3100" />
       </div>
-      <div class="campo">
-        <label for="data">Data (DDMMAAAA)</label>
-        <input id="data" type="text" inputmode="numeric" maxlength="10" placeholder="DDMMAAAA" style="width:160px" />
+      <div class="campo" style="max-width: 210px;">
+        <label for="data">Data do Sorteio (DDMMAAAA)</label>
+        <input id="data" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" />
       </div>
       <button id="btnGerar" class="acao-primaria" type="button">Gerar Combinações</button>
     </div>
@@ -205,7 +498,34 @@
     <div class="acoes">
       <button id="btnCopiar" class="sec hidden" type="button">Copiar 3 Jogos</button>
       <button id="btnSyncAgora" class="sec" type="button">Sincronizar Base Global</button>
-      <button id="btnSair" class="sec" type="button">Sair</button>
+    </div>
+
+    <!-- RELATÓRIO ADMINISTRATIVO (EXCLUSIVO mmapdl@gmail.com) -->
+    <div id="adminBox" class="cartao hidden" style="margin-top: 20px;">
+      <div class="topo">
+        <strong>Relatório Administrativo — Acessos & Combinações</strong>
+        <div class="top-actions">
+          <button id="btnExportCsv" class="sec" type="button">Exportar CSV</button>
+          <button id="btnAtualizarRel" class="sec" type="button">Atualizar</button>
+        </div>
+      </div>
+      <div id="adminResumo" class="meta" style="display:inline-block; border-radius:10px; margin-bottom:10px;"></div>
+      <div class="tabela-wrap">
+        <table id="tblRelatorio">
+          <thead>
+            <tr>
+              <th>E-mail</th>
+              <th>Acessos</th>
+              <th>Último acesso</th>
+              <th>Mega-Sena</th>
+              <th>Lotofácil</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="adminDetalhe" class="detalhe-logs"></div>
     </div>
 
     <div id="barraResultados" class="barra-propriedade hidden">
@@ -215,23 +535,28 @@
   </div>
 
   <script>
-    const USUARIO_FIXO = "marcelodl";
-    const SENHA_FIXA = "747618";
-    const USER_HASH = "ca0d52f25805aac11739f9002ed7709738d04db8d6c6292b28058415e7b99b79";
-    const STORAGE_KEY = "loterias_global_sem_repeticao_v1";
-
-    // Preencha para compartilhar o bloqueio de repetição entre TODOS os usuários/IPs no GitHub Pages
     const SUPABASE_CONFIG = {
-      enabled: false,
+      enabled: false, // altere para true após preencher url e anonKey
       url: "https://SEU-PROJETO.supabase.co",
       anonKey: "SUA_ANON_KEY"
     };
 
+    const ADMIN_EMAIL = "mmapdl@gmail.com";
+    const EMAILS_AUTORIZADOS = []; // vazio = qualquer conta Google
+    const STORAGE_KEY = "loterias_global_sem_repeticao_v1";
+
     const FREQ_MEGA = [302, 309, 285, 328, 337, 317, 289, 304, 298, 365, 326, 286, 316, 307, 276, 322, 331, 295, 298, 300, 262, 281, 326, 310, 306, 250, 334, 323, 306, 332, 287, 327, 333, 326, 327, 317, 336, 331, 299, 296, 316, 327, 329, 327, 300, 322, 296, 290, 313, 301, 312, 309, 352, 319, 265, 320, 296, 303, 297, 300];
     const FREQ_LOTO = [2338, 2309, 2329, 2335, 2336, 2272, 2279, 2245, 2303, 2398, 2375, 2324, 2355, 2334, 2314, 2213, 2269, 2298, 2305, 2408, 2296, 2305, 2276, 2348, 2396];
 
+    const supabaseClient =
+      SUPABASE_CONFIG.enabled && window.supabase && !SUPABASE_CONFIG.url.includes("SEU-PROJETO")
+        ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+        : null;
+
+    let usuarioAtualEmail = "visitante";
     let ipOrigem = "local-fallback";
     let abaAtual = "MEGA";
+    let relatorioCache = [];
 
     function criarMemoriaGlobal() {
       return {
@@ -267,12 +592,12 @@
       LOTO: { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" }
     };
 
-    const loginForm = document.getElementById("loginForm");
     const loginBox = document.getElementById("loginBox");
     const appBox = document.getElementById("appBox");
     const loginErr = document.getElementById("loginErr");
-    const elUser = document.getElementById("user");
-    const elPass = document.getElementById("pass");
+    const btnGoogle = document.getElementById("btnGoogle");
+    const btnAdmin = document.getElementById("btnAdmin");
+    const adminBox = document.getElementById("adminBox");
     const tabMega = document.getElementById("tabMega");
     const tabLoto = document.getElementById("tabLoto");
     const elConcurso = document.getElementById("concurso");
@@ -282,14 +607,11 @@
     const btnCopiar = document.getElementById("btnCopiar");
     const barraResultados = document.getElementById("barraResultados");
     const infoAssinatura = document.getElementById("infoAssinatura");
+    const lblEmail = document.getElementById("lblEmail");
     const lblIp = document.getElementById("lblIp");
     const lblUsadas = document.getElementById("lblUsadas");
     const lblPool = document.getElementById("lblPool");
     const lblSync = document.getElementById("lblSync");
-
-    function limparTexto(val) {
-      return String(val || "").replace(/[\u200B-\u200D\uFEFF]/g, "").trim();
-    }
 
     async function detectarIpOrigem() {
       try {
@@ -312,63 +634,6 @@
       lblIp.textContent = ipOrigem;
     }
 
-    function sha256Fallback(str) {
-      function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
-      const k = [
-        0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-        0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-        0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-        0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-        0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-        0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-        0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-        0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-      ];
-      let h = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-      const utf8 = unescape(encodeURIComponent(str));
-      const msg = new Uint8Array(utf8.length + 9);
-      for (let i = 0; i < utf8.length; i++) msg[i] = utf8.charCodeAt(i);
-      msg[utf8.length] = 0x80;
-      const bitLen = utf8.length * 8;
-      const padLen = Math.ceil((utf8.length + 9) / 64) * 64;
-      const padded = new Uint8Array(padLen);
-      padded.set(msg);
-      const pView = new DataView(padded.buffer);
-      pView.setUint32(padLen - 4, bitLen >>> 0, false);
-
-      for (let offset = 0; offset < padLen; offset += 64) {
-        const w = new Uint32Array(64);
-        for (let i = 0; i < 16; i++) w[i] = pView.getUint32(offset + i * 4, false);
-        for (let i = 16; i < 64; i++) {
-          const s0 = rotr(7, w[i-15]) ^ rotr(18, w[i-15]) ^ (w[i-15] >>> 3);
-          const s1 = rotr(17, w[i-2]) ^ rotr(19, w[i-2]) ^ (w[i-2] >>> 10);
-          w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
-        }
-        let [a,b,c,d,e,f,g,hh] = h;
-        for (let i = 0; i < 64; i++) {
-          const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-          const ch = (e & f) ^ (~e & g);
-          const t1 = (hh + S1 + ch + k[i] + w[i]) >>> 0;
-          const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-          const maj = (a & b) ^ (a & c) ^ (b & c);
-          const t2 = (S0 + maj) >>> 0;
-          hh = g; g = f; f = e; e = (d + t1) >>> 0;
-          d = c; c = b; b = a; a = (t1 + t2) >>> 0;
-        }
-        h = h.map((val, idx) => (val + [a,b,c,d,e,f,g,hh][idx]) >>> 0);
-      }
-      return h.map(x => x.toString(16).padStart(8, "0")).join("");
-    }
-
-    async function hashCred(u, p) {
-      const payload = u + ":" + p;
-      if (window.crypto && window.crypto.subtle && window.isSecureContext) {
-        const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
-        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-      }
-      return sha256Fallback(payload);
-    }
-
     function mascaraData() {
       const d = elData.value.replace(/[^0-9]/g, "").slice(0, 8);
       if (d.length > 4) elData.value = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
@@ -379,9 +644,10 @@
 
     function atualizarTelemetria() {
       const m = memoriaGlobal[abaAtual];
+      lblEmail.textContent = usuarioAtualEmail;
       lblUsadas.textContent = String(m.usadas.length);
       lblPool.textContent = String(m.pool.length);
-      lblSync.textContent = SUPABASE_CONFIG.enabled ? "Supabase global" : "local";
+      lblSync.textContent = supabaseClient ? "Supabase global" : "cache local";
     }
 
     function salvarEstadoAba() {
@@ -446,6 +712,7 @@
       ["MEGA", "LOTO"].forEach(k => {
         estadoAbas[k] = { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" };
       });
+      adminBox.classList.add("hidden");
       renderizarAba();
     }
 
@@ -458,7 +725,7 @@
     }
 
     async function baixarHistoricoGlobal(modalidade) {
-      if (!SUPABASE_CONFIG.enabled || SUPABASE_CONFIG.url.includes("SEU-PROJETO")) return false;
+      if (!supabaseClient) return false;
       const url = `${SUPABASE_CONFIG.url}/rest/v1/combinacoes_geradas?modalidade=eq.${modalidade}&select=chave,dezenas&order=id.desc&limit=5000`;
       const resp = await fetch(url, { headers: headersSupabase() });
       if (!resp.ok) return false;
@@ -476,15 +743,16 @@
     }
 
     async function registrarGlobalSupabase(modalidade, concurso, dataFmt, itens) {
-      if (!SUPABASE_CONFIG.enabled || SUPABASE_CONFIG.url.includes("SEU-PROJETO")) return;
+      if (!supabaseClient) return;
       const payload = itens.map(it => ({
         modalidade,
         chave: it.dezenas.join("-"),
         concurso: Number(concurso) || null,
         data_sorteio: dataFmt,
         dezenas: it.dezenas,
+        qtd_combinacoes: 1,
         ip_origem: ipOrigem,
-        usuario_conta: USUARIO_FIXO
+        usuario_conta: usuarioAtualEmail
       }));
       await fetch(`${SUPABASE_CONFIG.url}/rest/v1/combinacoes_geradas?on_conflict=modalidade,chave`, {
         method: "POST",
@@ -493,33 +761,157 @@
       });
     }
 
-    async function tentarLogin(e) {
-      if (e) e.preventDefault();
-      const u = limparTexto(elUser.value).toLowerCase();
-      const p = limparTexto(elPass.value);
-      const digest = await hashCred(u, p);
-      if ((u === USUARIO_FIXO && p === SENHA_FIXA) || digest === USER_HASH) {
-        loginErr.textContent = "";
-        loginBox.classList.add("hidden");
-        appBox.classList.remove("hidden");
-        resetarTudo();
-        await detectarIpOrigem();
-        await Promise.all([baixarHistoricoGlobal("MEGA"), baixarHistoricoGlobal("LOTO")]).catch(() => {});
-        atualizarTelemetria();
-        elConcurso.focus();
-      } else {
-        loginErr.textContent = "Usuário ou senha inválidos.";
-      }
+    async function registrarAcesso(email) {
+      if (!supabaseClient) return;
+      await supabaseClient.from("log_acessos").insert({
+        email,
+        ip_origem: ipOrigem,
+        user_agent: navigator.userAgent.slice(0, 180)
+      }).catch(() => {});
     }
 
-    loginForm.addEventListener("submit", tentarLogin);
-    document.getElementById("btnLogin").addEventListener("click", tentarLogin);
+    async function carregarRelatorioAdmin() {
+      if (!supabaseClient || usuarioAtualEmail !== ADMIN_EMAIL.toLowerCase()) return;
+      const [{ data: acessos }, { data: combos }] = await Promise.all([
+        supabaseClient.from("log_acessos").select("email, created_at, ip_origem").order("created_at", { ascending: false }).limit(3000),
+        supabaseClient.from("combinacoes_geradas").select("usuario_conta, modalidade, qtd_combinacoes, concurso, data_sorteio, created_at").order("created_at", { ascending: false }).limit(8000)
+      ]);
 
-    document.getElementById("btnSair").addEventListener("click", function () {
+      const mapa = new Map();
+      const ensure = (email) => {
+        const k = String(email || "sem-email").toLowerCase();
+        if (!mapa.has(k)) mapa.set(k, { email: k, acessos: 0, ultimoAcesso: null, mega: 0, loto: 0 });
+        return mapa.get(k);
+      };
+
+      (acessos || []).forEach(a => {
+        const item = ensure(a.email);
+        item.acessos += 1;
+        if (!item.ultimoAcesso || new Date(a.created_at) > new Date(item.ultimoAcesso)) item.ultimoAcesso = a.created_at;
+      });
+
+      (combos || []).forEach(c => {
+        const item = ensure(c.usuario_conta);
+        const qtd = Number(c.qtd_combinacoes) || 1;
+        if (c.modalidade === "MEGA") item.mega += qtd;
+        if (c.modalidade === "LOTO") item.loto += qtd;
+      });
+
+      relatorioCache = Array.from(mapa.values()).sort((a, b) => (b.mega + b.loto) - (a.mega + a.loto));
+      const tbody = document.querySelector("#tblRelatorio tbody");
+      tbody.innerHTML = relatorioCache.map(l => `
+        <tr>
+          <td><strong>${l.email}</strong></td>
+          <td>${l.acessos}</td>
+          <td>${l.ultimoAcesso ? new Date(l.ultimoAcesso).toLocaleString("pt-BR") : "—"}</td>
+          <td>${l.mega}</td>
+          <td>${l.loto}</td>
+          <td><strong>${l.mega + l.loto}</strong></td>
+        </tr>
+      `).join("") || '<tr><td colspan="6">Nenhum acesso registrado ainda.</td></tr>';
+
+      const totalMega = relatorioCache.reduce((s, x) => s + x.mega, 0);
+      const totalLoto = relatorioCache.reduce((s, x) => s + x.loto, 0);
+      document.getElementById("adminResumo").textContent =
+        `E-mails: ${relatorioCache.length} | Acessos: ${(acessos || []).length} | Mega-Sena: ${totalMega} comb. | Lotofácil: ${totalLoto} comb.`;
+
+      const ultimos = (combos || []).slice(0, 30).map(c =>
+        `• ${new Date(c.created_at).toLocaleString("pt-BR")} — <strong>${c.usuario_conta}</strong> — ${c.modalidade === "MEGA" ? "Mega-Sena" : "Lotofácil"} (${Number(c.qtd_combinacoes) || 1} comb., conc. ${c.concurso || "-"})`
+      );
+      document.getElementById("adminDetalhe").innerHTML =
+        `<strong>Últimas gerações (dias e horas):</strong><br>${ultimos.join("<br>") || "Nenhum registro ainda."}`;
+    }
+
+    async function abrirAppComUsuario(email) {
+      const emailLimpo = String(email || "").trim().toLowerCase();
+      if (EMAILS_AUTORIZADOS.length > 0 && !EMAILS_AUTORIZADOS.map(e => e.toLowerCase()).includes(emailLimpo)) {
+        if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
+        loginErr.textContent = "O e-mail " + emailLimpo + " não está autorizado para acessar este aplicativo.";
+        loginBox.classList.remove("hidden");
+        appBox.classList.add("hidden");
+        return;
+      }
+
+      usuarioAtualEmail = emailLimpo;
+      loginErr.textContent = "";
+      loginBox.classList.add("hidden");
+      appBox.classList.remove("hidden");
+      resetarTudo();
+
+      await detectarIpOrigem();
+      await registrarAcesso(emailLimpo);
+
+      const ehAdmin = emailLimpo === ADMIN_EMAIL.toLowerCase();
+      btnAdmin.classList.toggle("hidden", !ehAdmin);
+
+      await Promise.all([baixarHistoricoGlobal("MEGA"), baixarHistoricoGlobal("LOTO")]).catch(() => {});
+      atualizarTelemetria();
+      elConcurso.focus();
+    }
+
+    async function inicializarSessao() {
+      if (!supabaseClient) return;
+      const { data } = await supabaseClient.auth.getSession();
+      if (data && data.session && data.session.user && data.session.user.email) {
+        await abrirAppComUsuario(data.session.user.email);
+      }
+      supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === "SIGNED_IN" && session && session.user && session.user.email) {
+          await abrirAppComUsuario(session.user.email);
+        }
+      });
+    }
+
+    btnGoogle.addEventListener("click", async () => {
+      loginErr.textContent = "";
+      if (!supabaseClient) {
+        loginErr.textContent = "Configure SUPABASE_CONFIG (url, anonKey e enabled: true) no index.html para ativar o login Google.";
+        return;
+      }
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) loginErr.textContent = "Não foi possível iniciar o login com Google: " + error.message;
+    });
+
+    btnAdmin.addEventListener("click", async () => {
+      const vaiAbrir = adminBox.classList.contains("hidden");
+      adminBox.classList.toggle("hidden", !vaiAbrir);
+      if (vaiAbrir) await carregarRelatorioAdmin();
+    });
+
+    document.getElementById("btnAtualizarRel").addEventListener("click", carregarRelatorioAdmin);
+
+    document.getElementById("btnExportCsv").addEventListener("click", () => {
+      if (!relatorioCache.length) return;
+      const linhas = [
+        ["email", "acessos", "ultimo_acesso", "mega_sena", "lotofacil", "total"],
+        ...relatorioCache.map(r => [
+          r.email,
+          r.acessos,
+          r.ultimoAcesso ? new Date(r.ultimoAcesso).toLocaleString("pt-BR") : "",
+          r.mega,
+          r.loto,
+          r.mega + r.loto
+        ])
+      ];
+      const csv = linhas.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "relatorio-lotolab-admin.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btnSair").addEventListener("click", async function () {
+      if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
+      usuarioAtualEmail = "visitante";
+      btnAdmin.classList.add("hidden");
       appBox.classList.add("hidden");
       loginBox.classList.remove("hidden");
-      elUser.value = "";
-      elPass.value = "";
       loginErr.textContent = "";
       resetarTudo();
     });
@@ -534,7 +926,7 @@
     }
 
     function sementeDinamica(concurso, ano, mes, dia, sufixo, ciclo, agoraMs) {
-      const s = [USUARIO_FIXO, concurso, ano, mes, dia, sufixo, ipOrigem, agoraMs, ciclo, nonceCrypto()].join("|");
+      const s = [usuarioAtualEmail, concurso, ano, mes, dia, sufixo, ipOrigem, agoraMs, ciclo, nonceCrypto()].join("|");
       let h = 2166136261;
       for (let i = 0; i < s.length; i++) {
         h ^= s.charCodeAt(i);
@@ -699,6 +1091,8 @@
       st.status = "3 jogos da " + nome + " copiados.";
       renderizarAba();
     });
+
+    inicializarSessao();
   </script>
 </body>
 </html>
