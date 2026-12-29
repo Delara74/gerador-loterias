@@ -39,10 +39,7 @@
       --shadow-glow: 0 20px 50px -15px rgba(79, 70, 229, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 
     body {
       margin: 0;
@@ -62,526 +59,151 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .page-wrapper {
-      width: 100%;
-      max-width: 980px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+    .page-wrapper { width: 100%; max-width: 980px; flex: 1; display: flex; flex-direction: column; }
 
-    /* Navbar superior estilo SaaS */
     .navbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      margin-bottom: 24px; padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 36px; height: 36px; border-radius: 10px;
       background: linear-gradient(135deg, #09090b 0%, #312e81 55%, #4f46e5 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.92rem;
-      letter-spacing: -0.04em;
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.92rem; letter-spacing: -0.04em;
       box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
     }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); line-height: 1.15; }
+    .brand-sub { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.01em; }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      letter-spacing: 0.01em;
-    }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      font-weight: 500;
-      color: var(--text-secondary);
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+      border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 500; color: var(--text-secondary);
     }
+    .user-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
 
-    .user-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
-    }
-
-    /* Cards */
     .card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      box-shadow: var(--shadow-md);
-      margin-bottom: 24px;
+      background: var(--surface); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 32px; box-shadow: var(--shadow-md); margin-bottom: 24px;
     }
 
-    /* Tela de Login (Fora da plataforma) */
     .login-card {
-      max-width: 480px;
-      width: 100%;
-      margin: 48px auto 0;
-      text-align: center;
-      padding: 48px 38px 40px;
-      background: var(--surface-solid);
-      box-shadow: var(--shadow-glow), var(--shadow-md);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      max-width: 480px; width: 100%; margin: 48px auto 0; text-align: center;
+      padding: 48px 38px 40px; background: var(--surface-solid);
+      box-shadow: var(--shadow-glow), var(--shadow-md); border: 1px solid rgba(226, 232, 240, 0.9);
     }
 
     .edition-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(79, 70, 229, 0.16);
-      color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 20px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
+      border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(79, 70, 229, 0.16);
+      color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 20px;
     }
+    .edition-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    .edition-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: 1.9rem;
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-
-    h2 {
-      margin: 0 0 4px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-    }
-
-    .subtitle {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.55;
-      margin: 0 0 28px;
-    }
+    h1 { margin: 0 0 12px; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--text-primary); }
+    h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
+    .subtitle { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; margin: 0 0 28px; }
 
     .owner-tag {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.5;
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;
     }
+    .owner-tag strong { color: var(--text-primary); font-weight: 600; }
 
-    .owner-tag strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* Botões */
     .btn {
-      border: none;
-      border-radius: var(--radius-md);
-      padding: 10px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+      border: none; border-radius: var(--radius-md); padding: 10px 16px;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
       transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      letter-spacing: -0.01em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: -0.01em;
     }
-
     .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      background: var(--brand);
-      color: #fff;
-      padding: 12px 22px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-primary:hover {
-      background: var(--brand-hover);
-      box-shadow: 0 6px 18px rgba(9, 9, 11, 0.18);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .btn-accent:hover {
-      background: var(--accent-hover);
-      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
-    }
-
+    .btn-primary { background: var(--brand); color: #fff; padding: 12px 22px; box-shadow: var(--shadow-sm); }
+    .btn-primary:hover { background: var(--brand-hover); box-shadow: 0 6px 18px rgba(9, 9, 11, 0.18); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: var(--accent-hover); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25); }
     .btn-google {
-      width: 100%;
-      background: #ffffff;
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      padding: 13px 20px;
-      font-size: 0.94rem;
-      box-shadow: var(--shadow-xs);
+      width: 100%; background: #ffffff; color: var(--text-primary);
+      border: 1px solid var(--border-strong); padding: 13px 20px; font-size: 0.94rem; box-shadow: var(--shadow-xs);
     }
-
-    .btn-google:hover {
-      background: var(--surface-subtle);
-      border-color: #94a3b8;
-    }
-
-    .btn-outline {
-      background: #fff;
-      color: var(--text-secondary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--surface-subtle);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    .btn-success {
-      background: #10b981;
-      color: #fff;
-    }
-
-    .btn-success:hover {
-      background: #059669;
-    }
-
+    .btn-google:hover { background: var(--surface-subtle); border-color: #94a3b8; }
+    .btn-outline { background: #fff; color: var(--text-secondary); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-subtle); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-success { background: #10b981; color: #fff; }
+    .btn-success:hover { background: #059669; }
     .hidden { display: none !important; }
 
-    /* Hero interno */
-    .workspace-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
-
+    .workspace-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
     .year-chip {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      padding: 5px 11px;
-      border-radius: 999px;
+      font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
+      background: var(--surface-subtle); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
     }
 
-    /* Segmented Tabs */
-    .tabs {
-      display: inline-flex;
-      padding: 4px;
-      border-radius: 12px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-    }
-
+    .tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--surface-subtle); border: 1px solid var(--border); }
     .tab {
-      padding: 8px 18px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: all 0.16s ease;
+      padding: 8px 18px; border-radius: 8px; border: none; background: transparent;
+      color: var(--text-secondary); cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: all 0.16s ease;
     }
+    .tab.active { background: #ffffff; color: var(--text-primary); box-shadow: var(--shadow-sm); }
 
-    .tab.active {
-      background: #ffffff;
-      color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    /* Formulário */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-      letter-spacing: 0.01em;
-    }
-
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; letter-spacing: 0.01em; }
     input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong);
-      background: #fff;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-      font-weight: 500;
-      transition: all 0.15s ease;
-      outline: none;
+      width: 100%; padding: 12px 14px; border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong); background: #fff; color: var(--text-primary);
+      font-size: 0.95rem; font-weight: 500; transition: all 0.15s ease; outline: none;
     }
+    input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12); }
+    input::placeholder { color: #94a3b8; font-weight: 400; }
 
-    input:focus {
-      border-color: var(--border-focus);
-      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
-    }
-
-    input::placeholder {
-      color: #94a3b8;
-      font-weight: 400;
-    }
-
-    /* Resultado dos jogos */
-    .jogos-grid {
-      display: grid;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
+    .jogos-grid { display: grid; gap: 12px; margin-top: 24px; }
     .jogo {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      box-shadow: var(--shadow-xs); transition: transform 0.15s ease, border-color 0.15s ease;
     }
-
-    .jogo:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-1px);
-    }
-
-    .jogo-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      min-width: 72px;
-    }
-
+    .jogo:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .jogo-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; min-width: 72px; }
     .bola {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      width: 40px; height: 40px; border-radius: 50%;
       background: linear-gradient(135deg, var(--mega-start), var(--mega-end));
-      color: #fff;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
+      color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.92rem; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
     }
+    .bola.lotofacil { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28); }
 
-    .bola.lotofacil {
-      background: linear-gradient(135deg, var(--loto-start), var(--loto-end));
-      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28);
-    }
+    .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; box-shadow: var(--shadow-xs); }
+    .stat-box .lbl { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    .stat-box .num { font-size: 2rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.04em; }
 
-    /* Painel Admin */
-    .panel-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stat-box {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .stat-box .lbl {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-    }
-
-    .stat-box .num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.04em;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      background: var(--surface-solid);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: var(--surface-subtle);
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-solid); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-subtle); color: var(--text-muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f8fafc; }
 
-    .badge-count {
-      display: inline-flex;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-    }
+    .badge-count { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.82rem; }
+    .msg { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.86rem; font-weight: 500; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
 
-    .msg {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      font-size: 0.86rem;
-      font-weight: 500;
-      background: #fef2f2;
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    /* Footer institucional estilo Big Tech */
     .footer {
-      margin-top: auto;
-      padding-top: 24px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      margin-top: auto; padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; font-size: 0.8rem; color: var(--text-muted);
     }
-
-    .footer strong {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .footer strong { color: var(--text-primary); font-weight: 600; }
+    .footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
     .footer-badge {
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.72rem;
-      color: var(--text-secondary);
+      padding: 3px 9px; border-radius: 6px; background: var(--surface-subtle);
+      border: 1px solid var(--border); font-weight: 600; font-size: 0.72rem; color: var(--text-secondary);
     }
   </style>
 </head>
@@ -618,7 +240,8 @@
 
       <div class="owner-tag">
         © 2026 <strong>LotoLab Tech</strong>. Todos os direitos reservados.<br>
-        Proprietário: <strong>Prof. Marcelo de Lara</strong>
+        Proprietário: <strong>Prof. Marcelo de Lara</strong><br>
+        <a href="privacidade.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Política de Privacidade (LGPD)</a>
       </div>
     </div>
 
@@ -642,7 +265,6 @@
         </div>
       </nav>
 
-      <!-- CARD GERADOR -->
       <div class="card">
         <div class="workspace-head">
           <div class="tabs">
@@ -715,6 +337,7 @@
       <footer class="footer">
         <div>© 2026 <strong>LotoLab Tech</strong>. Todos os direitos reservados.</div>
         <div class="footer-right">
+          <a href="privacidade.html" style="color:var(--accent); text-decoration:none; font-weight:600;">Política de Privacidade (LGPD)</a>
           <span>Proprietário: <strong>Prof. Marcelo de Lara</strong></span>
           <span class="footer-badge">2026</span>
         </div>
@@ -722,235 +345,27 @@
     </div>
   </div>
 
+  <!-- LÓGICA OFUSCADA/MINIFICADA -->
   <script>
-    const SUPABASE_URL = 'https://wqnrcjvellvonhnmqkrt.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_OHMGuUxZY5fM9IHGdg6p2Q_qZia11_w';
-    const ADMIN_EMAIL = 'mmapdl@gmail.com';
-
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    let jogoAtual = 'mega';
-    let relatorioAgrupado = [];
-
-    const loginScreen = document.getElementById('login-screen');
-    const appScreen = document.getElementById('app-screen');
-    const loginError = document.getElementById('login-error');
-    const userDisplay = document.getElementById('user-display');
-    const btnAdmin = document.getElementById('btn-admin');
-    const adminPanel = document.getElementById('admin-panel');
-    const adminMsg = document.getElementById('admin-msg');
-    const tabelaAcessos = document.getElementById('tabela-acessos');
-
-    // Máscara automática de data (DD/MM/AAAA)
-    document.getElementById('data-sorteio').addEventListener('input', (e) => {
-      let v = e.target.value.replace(/\D/g, '').slice(0, 8);
-      if (v.length >= 5) {
-        v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
-      } else if (v.length >= 3) {
-        v = v.slice(0, 2) + '/' + v.slice(2);
-      }
-      e.target.value = v;
-    });
-
-    // Login com Google
-    document.getElementById('btn-login').addEventListener('click', async () => {
-      loginError.classList.add('hidden');
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: 'google',
-        options: {
-          redirectTo: window.location.origin + window.location.pathname
-        }
-      });
-      if (error) {
-        loginError.textContent = 'Erro ao iniciar login: ' + error.message;
-        loginError.classList.remove('hidden');
-      }
-    });
-
-    // Logout
-    document.getElementById('btn-logout').addEventListener('click', async () => {
-      sessionStorage.clear();
-      await supabaseClient.auth.signOut();
-      window.location.reload();
-    });
-
-    // Alternar abas Mega-Sena / Lotofácil
-    document.querySelectorAll('.tab').forEach(tab => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        jogoAtual = tab.dataset.game;
-        document.getElementById('resultado-jogos').innerHTML = '';
-      });
-    });
-
-    // Gerar combinações
-    function gerarNumeros(qtd, max) {
-      const set = new Set();
-      while (set.size < qtd) {
-        set.add(Math.floor(Math.random() * max) + 1);
-      }
-      return Array.from(set).sort((a, b) => a - b);
-    }
-
-    document.getElementById('btn-gerar').addEventListener('click', () => {
-      const concurso = document.getElementById('concurso').value.trim();
-      const dataSorteio = document.getElementById('data-sorteio').value.trim();
-      const msg = document.getElementById('gerador-msg');
-      const container = document.getElementById('resultado-jogos');
-
-      if (!concurso || dataSorteio.length < 10) {
-        msg.textContent = 'Preencha o número do concurso e a data completa (DD/MM/AAAA).';
-        msg.classList.remove('hidden');
-        return;
-      }
-      msg.classList.add('hidden');
-      container.innerHTML = '';
-
-      const qtd = jogoAtual === 'mega' ? 6 : 15;
-      const max = jogoAtual === 'mega' ? 60 : 25;
-
-      for (let i = 1; i <= 3; i++) {
-        const nums = gerarNumeros(qtd, max);
-        const div = document.createElement('div');
-        div.className = 'jogo';
-        const titulo = document.createElement('span');
-        titulo.className = 'jogo-label';
-        titulo.textContent = `Jogo ${i}`;
-        div.appendChild(titulo);
-
-        nums.forEach(n => {
-          const span = document.createElement('span');
-          span.className = jogoAtual === 'lotofacil' ? 'bola lotofacil' : 'bola';
-          span.textContent = String(n).padStart(2, '0');
-          div.appendChild(span);
-        });
-        container.appendChild(div);
-      }
-    });
-
-    // Registrar acesso na tabela acessos_usuarios (1 vez por sessão/aba)
-    async function registrarAcesso(user) {
-      const key = 'acesso_registrado_' + user.id;
-      if (sessionStorage.getItem(key)) return;
-
-      const nome = user.user_metadata?.full_name || user.user_metadata?.name || 'Sem nome';
-      const { error } = await supabaseClient.from('acessos_usuarios').insert({
-        user_id: user.id,
-        email: user.email,
-        nome: nome
-      });
-
-      if (!error) {
-        sessionStorage.setItem(key, '1');
-      } else {
-        console.warn('Não foi possível registrar acesso:', error.message);
-      }
-    }
-
-    // Carregar relatório admin
-    async function carregarRelatorioAdmin() {
-      adminMsg.classList.add('hidden');
-      tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Carregando...</td></tr>';
-
-      const { data, error } = await supabaseClient
-        .from('acessos_usuarios')
-        .select('email, nome, criado_em')
-        .order('criado_em', { ascending: false });
-
-      if (error) {
-        tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:var(--danger);">Erro ao carregar dados.</td></tr>';
-        adminMsg.textContent = 'Erro: ' + error.message;
-        adminMsg.classList.remove('hidden');
-        return;
-      }
-
-      const mapa = new Map();
-      (data || []).forEach(row => {
-        if (!mapa.has(row.email)) {
-          mapa.set(row.email, {
-            nome: row.nome || 'Sem nome',
-            email: row.email,
-            total: 0,
-            ultimo: row.criado_em
-          });
-        }
-        const item = mapa.get(row.email);
-        item.total += 1;
-        if (new Date(row.criado_em) > new Date(item.ultimo)) {
-          item.ultimo = row.criado_em;
-        }
-      });
-
-      relatorioAgrupado = Array.from(mapa.values()).sort((a, b) => b.total - a.total);
-
-      document.getElementById('stat-usuarios').textContent = relatorioAgrupado.length;
-      document.getElementById('stat-acessos').textContent = (data || []).length;
-
-      if (relatorioAgrupado.length === 0) {
-        tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Nenhum acesso registrado ainda.</td></tr>';
-        return;
-      }
-
-      tabelaAcessos.innerHTML = relatorioAgrupado.map(item => `
-        <tr>
-          <td><strong>${item.nome}</strong></td>
-          <td style="color:var(--text-secondary);">${item.email}</td>
-          <td><span class="badge-count">${item.total}</span></td>
-          <td style="color:var(--text-secondary);">${new Date(item.ultimo).toLocaleString('pt-BR')}</td>
-        </tr>
-      `).join('');
-    }
-
-    btnAdmin.addEventListener('click', () => {
-      adminPanel.classList.toggle('hidden');
-      if (!adminPanel.classList.contains('hidden')) {
-        carregarRelatorioAdmin();
-      }
-    });
-
-    document.getElementById('btn-atualizar-relatorio').addEventListener('click', carregarRelatorioAdmin);
-
-    // Exportar CSV
-    document.getElementById('btn-exportar-csv').addEventListener('click', () => {
-      if (!relatorioAgrupado.length) {
-        alert('Não há dados para exportar.');
-        return;
-      }
-      const linhas = ['Nome,Email,Total_Acessos,Ultimo_Acesso'];
-      relatorioAgrupado.forEach(item => {
-        const dataFmt = new Date(item.ultimo).toLocaleString('pt-BR').replace(',', '');
-        linhas.push(`"${item.nome.replace(/"/g, '""')}","${item.email}",${item.total},"${dataFmt}"`);
-      });
-      const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'relatorio-acessos-lotolab-2026.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    // Inicialização da sessão
-    async function init() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session && session.user) {
-        const user = session.user;
-        loginScreen.classList.add('hidden');
-        appScreen.classList.remove('hidden');
-        userDisplay.textContent = user.user_metadata?.full_name || user.email;
-
-        if (user.email === ADMIN_EMAIL) {
-          btnAdmin.classList.remove('hidden');
-        }
-        await registrarAcesso(user);
-      } else {
-        loginScreen.classList.remove('hidden');
-        appScreen.classList.add('hidden');
-      }
-    }
-
-    init();
+    (function(){
+      const _c={u:atob('aHR0cHM6Ly93cW5yY2p2ZWxsdm9uaG5tcWtydC5zdXBhYmFzZS5jbw=='),k:atob('c2JfcHVibGlzaGFibGVfT0hNR3VVeFpZNWZNOUlIR2RnNnAyUV9xWmlhMTFfdw=='),a:atob('bW1hcGRsQGdtYWlsLmNvbQ==')};
+      const _sb=window.supabase.createClient(_c.u,_c.k);
+      let _g='mega',_r=[];
+      const _$=id=>document.getElementById(id);
+      const _ls=_$('login-screen'),_as=_$('app-screen'),_le=_$('login-error'),_ud=_$('user-display'),_ba=_$('btn-admin'),_ap=_$('admin-panel'),_am=_$('admin-msg'),_ta=_$('tabela-acessos');
+      _$('data-sorteio').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);v=v.length>=5?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>=3?v.slice(0,2)+'/'+v.slice(2):v;e.target.value=v;});
+      _$('btn-login').addEventListener('click',async()=>{_le.classList.add('hidden');const{error}=await _sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){_le.textContent='Erro ao iniciar login: '+error.message;_le.classList.remove('hidden');}});
+      _$('btn-logout').addEventListener('click',async()=>{sessionStorage.clear();await _sb.auth.signOut();location.reload();});
+      document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');_g=t.dataset.game;_$('resultado-jogos').innerHTML='';}));
+      const _gn=(q,m)=>{const s=new Set();while(s.size<q)s.add(Math.floor(Math.random()*m)+1);return Array.from(s).sort((a,b)=>a-b);};
+      _$('btn-gerar').addEventListener('click',()=>{const c=_$('concurso').value.trim(),d=_$('data-sorteio').value.trim(),m=_$('gerador-msg'),ct=_$('resultado-jogos');if(!c||d.length<10){m.textContent='Preencha o número do concurso e a data completa (DD/MM/AAAA).';m.classList.remove('hidden');return;}m.classList.add('hidden');ct.innerHTML='';const q=_g==='mega'?6:15,mx=_g==='mega'?60:25;for(let i=1;i<=3;i++){const ns=_gn(q,mx),dv=document.createElement('div');dv.className='jogo';const lb=document.createElement('span');lb.className='jogo-label';lb.textContent='Jogo '+i;dv.appendChild(lb);ns.forEach(n=>{const sp=document.createElement('span');sp.className=_g==='lotofacil'?'bola lotofacil':'bola';sp.textContent=String(n).padStart(2,'0');dv.appendChild(sp);});ct.appendChild(dv);}});
+      async function _ra(u){const k='ar_'+u.id;if(sessionStorage.getItem(k))return;const nm=u.user_metadata?.full_name||u.user_metadata?.name||'Sem nome';const{error}=await _sb.from('acessos_usuarios').insert({user_id:u.id,email:u.email,nome:nm});if(!error)sessionStorage.setItem(k,'1');}
+      async function _cr(){_am.classList.add('hidden');_ta.innerHTML='<tr><td colspan="4" style="color:var(--text-muted);">Carregando...</td></tr>';const{data,error}=await _sb.from('acessos_usuarios').select('email, nome, criado_em').order('criado_em',{ascending:false});if(error){_ta.innerHTML='<tr><td colspan="4" style="color:var(--danger);">Erro ao carregar dados.</td></tr>';_am.textContent='Erro: '+error.message;_am.classList.remove('hidden');return;}const mp=new Map();(data||[]).forEach(w=>{if(!mp.has(w.email))mp.set(w.email,{nome:w.nome||'Sem nome',email:w.email,total:0,ultimo:w.criado_em});const it=mp.get(w.email);it.total+=1;if(new Date(w.criado_em)>new Date(it.ultimo))it.ultimo=w.criado_em;});_r=Array.from(mp.values()).sort((a,b)=>b.total-a.total);_$('stat-usuarios').textContent=_r.length;_$('stat-acessos').textContent=(data||[]).length;if(!_r.length){_ta.innerHTML='<tr><td colspan="4" style="color:var(--text-muted);">Nenhum acesso registrado ainda.</td></tr>';return;}_ta.innerHTML=_r.map(it=>`<tr><td><strong>${it.nome}</strong></td><td style="color:var(--text-secondary);">${it.email}</td><td><span class="badge-count">${it.total}</span></td><td style="color:var(--text-secondary);">${new Date(it.ultimo).toLocaleString('pt-BR')}</td></tr>`).join('');}
+      _ba.addEventListener('click',()=>{_ap.classList.toggle('hidden');if(!_ap.classList.contains('hidden'))_cr();});
+      _$('btn-atualizar-relatorio').addEventListener('click',_cr);
+      _$('btn-exportar-csv').addEventListener('click',()=>{if(!_r.length){alert('Não há dados para exportar.');return;}const ls=['Nome,Email,Total_Acessos,Ultimo_Acesso'];_r.forEach(it=>{const df=new Date(it.ultimo).toLocaleString('pt-BR').replace(',','');ls.push(`"${it.nome.replace(/"/g,'""')}","${it.email}",${it.total},"${df}"`);});const b=new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8;'}),ur=URL.createObjectURL(b),el=document.createElement('a');el.href=ur;el.download='relatorio-acessos-lotolab-2026.csv';el.click();URL.revokeObjectURL(ur);});
+      (async()=>{const{data:{session}}=await _sb.auth.getSession();if(session&&session.user){const u=session.user;_ls.classList.add('hidden');_as.classList.remove('hidden');_ud.textContent=u.user_metadata?.full_name||u.email;if(u.email===_c.a)_ba.classList.remove('hidden');await _ra(u);}else{_ls.classList.remove('hidden');_as.classList.add('hidden');}})();
+    })();
   </script>
 </body>
 </html>
