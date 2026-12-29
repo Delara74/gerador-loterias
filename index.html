@@ -3,863 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LotoLab Tech — Mega-Sena & Lotofácil</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <title>LotoLab Tech — Gerador de Combinações</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-base: #f4f7fb;
-      --surface: rgba(255, 255, 255, 0.88);
-      --border: rgba(148, 163, 184, 0.28);
-      --border-strong: rgba(56, 189, 248, 0.45);
-      --text-main: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #64748b;
-      --primary: #2563eb;
-      --cyan: #06b6d4;
-      --emerald: #10b981;
-      --violet: #7c3aed;
-      --danger: #e11d48;
-      --shadow-lg: 0 24px 60px -18px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
-      --shadow-sm: 0 8px 24px -10px rgba(37, 99, 235, 0.18);
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --accent: #3b82f6;
+      --danger: #ef4444;
     }
-
-    * { box-sizing: border-box; }
-
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
       margin: 0;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: var(--text-main);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(6, 182, 212, 0.20) 0%, transparent 42%),
-        radial-gradient(circle at 88% 10%, rgba(124, 58, 237, 0.14) 0%, transparent 40%),
-        radial-gradient(circle at 72% 88%, rgba(16, 185, 129, 0.16) 0%, transparent 44%),
-        linear-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.14) 1px, transparent 1px);
-      background-size: auto, auto, auto, 36px 36px, 36px 36px;
-      padding: 28px 16px 40px;
       display: flex;
-      align-items: flex-start;
-      justify-content: center;
-    }
-
-    .hidden { display: none !important; }
-
-    .box {
-      width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      background: var(--surface);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 28px;
-      box-shadow: var(--shadow-lg);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .box::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--cyan), var(--primary), var(--violet), var(--emerald));
-    }
-
-    .brand-row {
-      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
+      padding: 24px 16px;
     }
-
-    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    .badge-tech {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.12), rgba(37, 99, 235, 0.10));
-      border: 1px solid rgba(37, 99, 235, 0.20);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .dot-pulse {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--emerald);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
-      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    h1, h2 {
-      font-family: "Space Grotesk", "Inter", sans-serif;
-      margin: 0 0 8px;
-      letter-spacing: -0.02em;
-    }
-
-    h1 { font-size: clamp(22px, 3vw, 28px); line-height: 1.2; }
-    h2 { font-size: 26px; }
-
-    .sub { margin: 0 0 22px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
-
-    .login-card { max-width: 540px; margin: 32px auto 0; text-align: center; padding: 34px 28px; }
-
-    .login-icon {
-      width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 18px;
-      background: linear-gradient(135deg, var(--cyan), var(--primary));
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 28px; font-weight: 700;
-      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.45);
-    }
-
-    .btn-google {
-      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
-      background: #ffffff; color: var(--text-main); border: 1px solid rgba(148, 163, 184, 0.45);
-      border-radius: 14px; padding: 14px 20px; font-size: 15px; font-weight: 600; cursor: pointer;
-      transition: all 0.2s ease; box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.14);
-    }
-
-    .btn-google:hover { transform: translateY(-2px); border-color: var(--primary); }
-
-    .nota-seguranca { margin-top: 12px; font-size: 12px; color: var(--text-soft); }
-
-    .setup-box {
-      margin-top: 18px;
-      text-align: left;
-      background: #f8fafc;
+    .container { width: 100%; max-width: 900px; }
+    .card {
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      margin-bottom: 20px;
     }
-
-    .setup-box summary {
-      cursor: pointer;
-      font-size: 13px;
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    h2 { margin: 0 0 16px; font-size: 1.3rem; }
+    p { color: var(--muted); margin: 0 0 20px; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .user-info { display: flex; align-items: center; gap: 10px; font-size: 0.95rem; }
+    .user-badge {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.95rem;
       font-weight: 600;
-      color: var(--primary);
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
-
-    .campo { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; flex: 1 1 160px; }
-    label { font-size: 12px; font-weight: 600; color: var(--text-muted); }
-
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #2563eb; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover { background: #dc2626; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hidden { display: none !important; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+    .tab {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; }
     input {
-      background: #ffffff; color: var(--text-main);
-      border: 1px solid rgba(148, 163, 184, 0.45); border-radius: 12px;
-      padding: 11px 13px; font-size: 14px; outline: none;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
     }
-
-    input:focus { border-color: var(--cyan); box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.16); }
-
-    button.acao-primaria {
-      background: linear-gradient(135deg, var(--primary), var(--cyan));
-      color: #ffffff; border: none; border-radius: 12px; padding: 13px 24px;
-      font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);
+    .jogos-grid { display: grid; gap: 12px; margin-top: 20px; }
+    .jogo {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-
-    button.sec {
-      background: rgba(255, 255, 255, 0.92); color: var(--text-main);
-      border: 1px solid rgba(148, 163, 184, 0.4); border-radius: 11px;
-      font-weight: 600; font-size: 13px; padding: 10px 16px; cursor: pointer;
+    .bola {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
     }
-
-    button.sec:hover { border-color: var(--primary); color: var(--primary); }
-
-    .status { min-height: 22px; margin: 10px 2px 16px; font-size: 13px; font-weight: 500; color: var(--primary); }
-    .erro { color: var(--danger); }
-
-    .abas {
-      display: inline-flex; gap: 6px; padding: 5px;
-      background: rgba(226, 232, 240, 0.72); border: 1px solid var(--border);
-      border-radius: 14px; margin-bottom: 18px;
+    .bola.lotofacil {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
     }
-
-    .aba-btn {
-      background: transparent; color: var(--text-muted); border: none;
-      border-radius: 10px; padding: 10px 20px; font-size: 14px; font-weight: 600; cursor: pointer;
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.92rem;
     }
-
-    .aba-btn.ativa { background: #ffffff; color: var(--primary); box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.14); }
-
-    .telemetria { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 18px; }
-    .chip-stat { background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; display: flex; flex-direction: column; gap: 3px; }
-    .chip-stat span { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); font-weight: 600; }
-    .chip-stat strong { font-size: 13px; word-break: break-all; }
-
-    .painel {
-      display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.92));
-      border: 1px solid var(--border); padding: 18px; border-radius: 18px; margin-bottom: 14px;
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
-
-    .cartao { background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border); border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; }
-    .topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; font-size: 14px; }
-    .meta { color: var(--text-muted); font-size: 12px; font-weight: 500; background: #f1f5f9; padding: 6px 12px; border-radius: 999px; }
-    .bolas { display: flex; flex-wrap: wrap; gap: 9px; }
-    .bola { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: "Space Grotesk", "Inter", sans-serif; font-weight: 700; color: #ffffff; font-size: 15px; }
-    .bola-sm { width: 38px; height: 38px; font-size: 13px; }
-    .par { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
-    .impar { background: linear-gradient(135deg, #10b981, #059669); }
-    .acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-
-    .barra-propriedade {
-      margin-top: 20px; padding: 12px 16px; background: rgba(241, 245, 249, 0.85);
-      border: 1px solid var(--border); border-left: 4px solid var(--cyan); border-radius: 12px;
-      color: var(--text-muted); font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    th { color: var(--muted); font-weight: 600; background: #0f172a; }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
     }
-
-    .tabela-wrap { overflow-x: auto; margin-top: 10px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px; text-align: left; border-bottom: 1px solid rgba(148, 163, 184, 0.22); }
-    th { color: var(--text-muted); font-size: 12px; text-transform: uppercase; }
-    .detalhe-logs { margin-top: 16px; background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-size: 12px; color: var(--text-muted); line-height: 1.65; }
+    .stat-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-box .num { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.85rem; color: var(--muted); }
+    .login-box { text-align: center; padding: 48px 24px; }
+    .msg { margin-top: 12px; font-size: 0.9rem; color: #fbbf24; }
   </style>
 </head>
 <body>
-  <div id="loginBox" class="box login-card">
-    <div class="login-icon">⚡</div>
-    <div class="badge-tech" style="margin-bottom: 14px;">
-      <span class="dot-pulse"></span> Acesso inteligente via Google
-    </div>
-    <h2>LotoLab Tech</h2>
-    <p class="sub">Entre com sua conta Google para gerar combinações inéditas de Mega-Sena e Lotofácil com bloqueio global contra repetições.</p>
-
-    <button id="btnGoogle" class="btn-google" type="button">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
-        <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
-        <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/>
-        <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
-      </svg>
-      Entrar com conta Google
-    </button>
-
-    <div class="nota-seguranca">Nenhuma senha é coletada ou armazenada neste site.</div>
-    <div id="loginErr" class="status erro" style="margin-bottom: 0;"></div>
-
-    <details id="setupDetails" class="setup-box">
-      <summary>Configurar Supabase (se ainda não editou o arquivo)</summary>
-      <div class="campo">
-        <label for="cfgUrl">Project URL</label>
-        <input id="cfgUrl" type="url" placeholder="https://xxxx.supabase.co" />
-      </div>
-      <div class="campo">
-        <label for="cfgKey">Anon Key (pública)</label>
-        <input id="cfgKey" type="text" placeholder="eyJhbGciOi..." />
-      </div>
-      <div class="acoes">
-        <button id="btnSalvarCfg" class="sec" type="button">Salvar neste navegador</button>
-        <button id="btnLimparCfg" class="sec" type="button">Limpar</button>
-      </div>
-    </details>
-
-    <div class="barra-propriedade">
-      <span><strong>Propriedade programador Marcelo de Lara</strong></span>
-      <span>OAuth Google + Supabase</span>
-    </div>
-  </div>
-
-  <div id="appBox" class="box hidden">
-    <div class="brand-row">
-      <div class="badge-tech"><span class="dot-pulse"></span> Motor Anti-Repetição Ativo</div>
-      <div class="top-actions">
-        <button id="btnAdmin" class="sec hidden" type="button">Relatório Admin</button>
-        <button id="btnSair" class="sec" type="button">Sair da conta</button>
-      </div>
+  <div class="container">
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen" class="card login-box">
+      <h1>LotoLab Tech</h1>
+      <p>Gerador inteligente de combinações para Mega-Sena e Lotofácil.<br>Faça login com sua conta Google para acessar.</p>
+      <button id="btn-login" class="btn btn-primary">Entrar com conta Google</button>
+      <div id="login-error" class="msg hidden"></div>
     </div>
 
-    <h1>Combinações provável resultado no respectivo sorteio e data inserida</h1>
-    <p class="sub">Mesclagem ponderada pelas dezenas mais sorteadas com proteção global contra repetições.</p>
-
-    <div class="abas" role="tablist">
-      <button id="tabMega" class="aba-btn ativa" type="button" role="tab" aria-selected="true">Mega-Sena</button>
-      <button id="tabLoto" class="aba-btn" type="button" role="tab" aria-selected="false">Lotofácil</button>
-    </div>
-
-    <div class="telemetria">
-      <div class="chip-stat"><span>Usuário Google</span><strong id="lblEmail">—</strong></div>
-      <div class="chip-stat"><span>IP Origem</span><strong id="lblIp">detectando...</strong></div>
-      <div class="chip-stat"><span>Histórico Global</span><strong id="lblUsadas">0</strong></div>
-      <div class="chip-stat"><span>Pool Mesclagem</span><strong id="lblPool">0</strong></div>
-      <div class="chip-stat"><span>Sincronização</span><strong id="lblSync">local</strong></div>
-    </div>
-
-    <div class="painel">
-      <div class="campo" style="max-width: 180px; margin-top: 0;">
-        <label for="concurso">Número do Concurso</label>
-        <input id="concurso" type="text" inputmode="numeric" placeholder="Ex: 3100" />
-      </div>
-      <div class="campo" style="max-width: 210px; margin-top: 0;">
-        <label for="data">Data do Sorteio (DDMMAAAA)</label>
-        <input id="data" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/AAAA" />
-      </div>
-      <button id="btnGerar" class="acao-primaria" type="button">Gerar Combinações</button>
-    </div>
-
-    <div id="status" class="status"></div>
-    <div id="resultados"></div>
-
-    <div class="acoes">
-      <button id="btnCopiar" class="sec hidden" type="button">Copiar 3 Jogos</button>
-      <button id="btnSyncAgora" class="sec" type="button">Sincronizar Base Global</button>
-    </div>
-
-    <div id="adminBox" class="cartao hidden" style="margin-top: 20px;">
-      <div class="topo">
-        <strong>Relatório Administrativo — Acessos & Combinações</strong>
-        <div class="top-actions">
-          <button id="btnExportCsv" class="sec" type="button">Exportar CSV</button>
-          <button id="btnAtualizarRel" class="sec" type="button">Atualizar</button>
+    <!-- APLICAÇÃO PRINCIPAL -->
+    <div id="app-screen" class="hidden">
+      <div class="card">
+        <div class="header">
+          <div>
+            <h1>LotoLab Tech</h1>
+            <div class="user-info">
+              <span id="user-display" class="user-badge"></span>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="btn-admin" class="btn btn-accent hidden">Relatório Admin</button>
+            <button id="btn-logout" class="btn btn-outline">Sair</button>
+          </div>
         </div>
-      </div>
-      <div id="adminResumo" class="meta" style="display:inline-block; border-radius:10px; margin-bottom:10px;"></div>
-      <div class="tabela-wrap">
-        <table id="tblRelatorio">
-          <thead>
-            <tr>
-              <th>E-mail</th>
-              <th>Acessos</th>
-              <th>Último acesso</th>
-              <th>Mega-Sena</th>
-              <th>Lotofácil</th>
-              <th>Total</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
-      </div>
-      <div id="adminDetalhe" class="detalhe-logs"></div>
-    </div>
 
-    <div id="barraResultados" class="barra-propriedade hidden">
-      <span>Assinatura de propriedade: <strong>Propriedade programador Marcelo de Lara</strong></span>
-      <span id="infoAssinatura">Combinações geradas</span>
+        <div class="tabs">
+          <button class="tab active" data-game="mega">Mega-Sena (6 dezenas)</button>
+          <button class="tab" data-game="lotofacil">Lotofácil (15 dezenas)</button>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label for="concurso">Número do Concurso</label>
+            <input type="number" id="concurso" placeholder="Ex: 2800" />
+          </div>
+          <div>
+            <label for="data-sorteio">Data do Sorteio (DD/MM/AAAA)</label>
+            <input type="text" id="data-sorteio" placeholder="Ex: 31/12/2026" />
+          </div>
+        </div>
+
+        <button id="btn-gerar" class="btn btn-primary">Gerar 3 Combinações</button>
+        <div id="gerador-msg" class="msg hidden"></div>
+
+        <div id="resultado-jogos" class="jogos-grid"></div>
+      </div>
+
+      <!-- PAINEL ADMINISTRATIVO (APENAS mmapdl@gmail.com) -->
+      <div id="admin-panel" class="card hidden">
+        <div class="header">
+          <div>
+            <h2>Relatório Administrativo de Acessos</h2>
+            <p style="margin:0;">Visível apenas para mmapdl@gmail.com</p>
+          </div>
+          <div class="actions">
+            <button id="btn-atualizar-relatorio" class="btn btn-outline">Atualizar</button>
+            <button id="btn-exportar-csv" class="btn btn-primary">Exportar CSV</button>
+          </div>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="num" id="stat-usuarios">0</div>
+            <div class="lbl">Usuários únicos</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" id="stat-acessos">0</div>
+            <div class="lbl">Total de acessos</div>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>E-mail</th>
+                <th>Qtd. Acessos</th>
+                <th>Último Acesso</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-acessos">
+              <tr><td colspan="4" style="color:var(--muted);">Clique em "Atualizar" para carregar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="admin-msg" class="msg hidden"></div>
+      </div>
     </div>
   </div>
 
   <script>
-    const SUPABASE_DEFAULT = {
-      enabled: true,
-      url: "https://wqnrcjvellvonhnmqkrt.supabase.co",
-      anonKey: "sb_publishable_OHMGuUxZY5fM9IHGdg6p2Q_qZia11_w"
-    };
+    const SUPABASE_URL = 'https://wqnrcjvellvonhnmqkrt.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_OHMGuUxZY5fM9IHGdg6p2Q_qZia11_w';
+    const ADMIN_EMAIL = 'mmapdl@gmail.com';
 
-    const ADMIN_EMAIL = "mmapdl@gmail.com";
-    const EMAILS_AUTORIZADOS = [];
-    const STORAGE_KEY = "loterias_global_sem_repeticao_v1";
-    const CFG_KEY = "lotolab_supabase_cfg_v1";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const FREQ_MEGA = [302, 309, 285, 328, 337, 317, 289, 304, 298, 365, 326, 286, 316, 307, 276, 322, 331, 295, 298, 300, 262, 281, 326, 310, 306, 250, 334, 323, 306, 332, 287, 327, 333, 326, 327, 317, 336, 331, 299, 296, 316, 327, 329, 327, 300, 322, 296, 290, 313, 301, 312, 309, 352, 319, 265, 320, 296, 303, 297, 300];
-    const FREQ_LOTO = [2338, 2309, 2329, 2335, 2336, 2272, 2279, 2245, 2303, 2398, 2375, 2324, 2355, 2334, 2314, 2213, 2269, 2298, 2305, 2408, 2296, 2305, 2276, 2348, 2396];
+    let jogoAtual = 'mega';
+    let relatorioAgrupado = [];
 
-    function obterConfigSupabase() {
-      const params = new URLSearchParams(window.location.search);
-      const qUrl = params.get("sb_url");
-      const qKey = params.get("sb_key");
-      if (qUrl && qKey) return { enabled: true, url: qUrl.trim(), anonKey: qKey.trim() };
+    const loginScreen = document.getElementById('login-screen');
+    const appScreen = document.getElementById('app-screen');
+    const loginError = document.getElementById('login-error');
+    const userDisplay = document.getElementById('user-display');
+    const btnAdmin = document.getElementById('btn-admin');
+    const adminPanel = document.getElementById('admin-panel');
+    const adminMsg = document.getElementById('admin-msg');
+    const tabelaAcessos = document.getElementById('tabela-acessos');
 
-      try {
-        const saved = JSON.parse(localStorage.getItem(CFG_KEY) || "null");
-        if (saved && saved.url && saved.anonKey) return { enabled: true, url: saved.url.trim(), anonKey: saved.anonKey.trim() };
-      } catch (_) {}
-
-      return SUPABASE_DEFAULT;
-    }
-
-    let cfgAtiva = obterConfigSupabase();
-    let supabaseClient = criarClienteSupabase(cfgAtiva);
-
-    function criarClienteSupabase(cfg) {
-      if (!cfg.enabled || !window.supabase || !cfg.url || cfg.url.includes("SEU-PROJETO") || !cfg.anonKey || cfg.anonKey.includes("SUA_ANON_KEY")) {
-        return null;
+    // Login com Google
+    document.getElementById('btn-login').addEventListener('click', async () => {
+      loginError.classList.add('hidden');
+      const { error } = await supabaseClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: {
+          redirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) {
+        loginError.textContent = 'Erro ao iniciar login: ' + error.message;
+        loginError.classList.remove('hidden');
       }
-      return window.supabase.createClient(cfg.url, cfg.anonKey);
+    });
+
+    // Logout
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+      sessionStorage.removeItem('acesso_registrado');
+      await supabaseClient.auth.signOut();
+      window.location.reload();
+    });
+
+    // Alternar abas Mega-Sena / Lotofácil
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        jogoAtual = tab.dataset.game;
+        document.getElementById('resultado-jogos').innerHTML = '';
+      });
+    });
+
+    // Gerar combinações
+    function gerarNumeros(qtd, max) {
+      const set = new Set();
+      while (set.size < qtd) {
+        set.add(Math.floor(Math.random() * max) + 1);
+      }
+      return Array.from(set).sort((a, b) => a - b);
     }
 
-    const cfgUrlInput = document.getElementById("cfgUrl");
-    const cfgKeyInput = document.getElementById("cfgKey");
-    const setupDetails = document.getElementById("setupDetails");
-    const loginBox = document.getElementById("loginBox");
-    const appBox = document.getElementById("appBox");
-    const loginErr = document.getElementById("loginErr");
-    const btnGoogle = document.getElementById("btnGoogle");
-    const btnAdmin = document.getElementById("btnAdmin");
-    const adminBox = document.getElementById("adminBox");
-    const tabMega = document.getElementById("tabMega");
-    const tabLoto = document.getElementById("tabLoto");
-    const elConcurso = document.getElementById("concurso");
-    const elData = document.getElementById("data");
-    const elStatus = document.getElementById("status");
-    const elResultados = document.getElementById("resultados");
-    const btnCopiar = document.getElementById("btnCopiar");
-    const barraResultados = document.getElementById("barraResultados");
-    const infoAssinatura = document.getElementById("infoAssinatura");
-    const lblEmail = document.getElementById("lblEmail");
-    const lblIp = document.getElementById("lblIp");
-    const lblUsadas = document.getElementById("lblUsadas");
-    const lblPool = document.getElementById("lblPool");
-    const lblSync = document.getElementById("lblSync");
+    document.getElementById('btn-gerar').addEventListener('click', () => {
+      const concurso = document.getElementById('concurso').value.trim();
+      const dataSorteio = document.getElementById('data-sorteio').value.trim();
+      const msg = document.getElementById('gerador-msg');
+      const container = document.getElementById('resultado-jogos');
 
-    if (cfgAtiva.url && !cfgAtiva.url.includes("SEU-PROJETO")) cfgUrlInput.value = cfgAtiva.url;
-    if (cfgAtiva.anonKey && !cfgAtiva.anonKey.includes("SUA_ANON_KEY")) cfgKeyInput.value = cfgAtiva.anonKey;
-    if (supabaseClient) setupDetails.classList.add("hidden");
-
-    document.getElementById("btnSalvarCfg").addEventListener("click", async () => {
-      const u = cfgUrlInput.value.trim();
-      const k = cfgKeyInput.value.trim();
-      if (!u.startsWith("https://") || k.length < 20) {
-        loginErr.textContent = "Informe uma Project URL válida (https://...) e uma Anon Key válida.";
+      if (!concurso || !dataSorteio) {
+        msg.textContent = 'Preencha o número do concurso e a data do sorteio.';
+        msg.classList.remove('hidden');
         return;
       }
-      localStorage.setItem(CFG_KEY, JSON.stringify({ url: u, anonKey: k }));
-      cfgAtiva = { enabled: true, url: u, anonKey: k };
-      supabaseClient = criarClienteSupabase(cfgAtiva);
-      loginErr.textContent = "";
-      setupDetails.classList.add("hidden");
-      await inicializarSessao();
+      msg.classList.add('hidden');
+      container.innerHTML = '';
+
+      const qtd = jogoAtual === 'mega' ? 6 : 15;
+      const max = jogoAtual === 'mega' ? 60 : 25;
+
+      for (let i = 1; i <= 3; i++) {
+        const nums = gerarNumeros(qtd, max);
+        const div = document.createElement('div');
+        div.className = 'jogo';
+        const titulo = document.createElement('strong');
+        titulo.style.marginRight = '8px';
+        titulo.textContent = `Jogo ${i}:`;
+        div.appendChild(titulo);
+
+        nums.forEach(n => {
+          const span = document.createElement('span');
+          span.className = jogoAtual === 'lotofacil' ? 'bola lotofacil' : 'bola';
+          span.textContent = String(n).padStart(2, '0');
+          div.appendChild(span);
+        });
+        container.appendChild(div);
+      }
     });
 
-    document.getElementById("btnLimparCfg").addEventListener("click", () => {
-      localStorage.removeItem(CFG_KEY);
-      cfgUrlInput.value = "";
-      cfgKeyInput.value = "";
-      cfgAtiva = SUPABASE_DEFAULT;
-      supabaseClient = null;
-      setupDetails.classList.remove("hidden");
-    });
+    // Registrar acesso na tabela acessos_usuarios (1 vez por sessão/aba)
+    async function registrarAcesso(user) {
+      const key = 'acesso_registrado_' + user.id;
+      if (sessionStorage.getItem(key)) return;
 
-    let usuarioAtualEmail = "visitante";
-    let ipOrigem = "local-fallback";
-    let abaAtual = "MEGA";
-    let relatorioCache = [];
+      const nome = user.user_metadata?.full_name || user.user_metadata?.name || 'Sem nome';
+      const { error } = await supabaseClient.from('acessos_usuarios').insert({
+        user_id: user.id,
+        email: user.email,
+        nome: nome
+      });
 
-    function isAdmin() {
-      return String(usuarioAtualEmail || "").trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    }
-
-    function criarMemoriaGlobal() {
-      return { MEGA: { ciclo: 0, usadas: [], pool: [] }, LOTO: { ciclo: 0, usadas: [], pool: [] } };
-    }
-
-    function carregarMemoriaGlobal() {
-      const base = criarMemoriaGlobal();
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return base;
-        const p = JSON.parse(raw);
-        ["MEGA", "LOTO"].forEach(k => {
-          if (p[k]) {
-            base[k].ciclo = Number(p[k].ciclo) || 0;
-            base[k].usadas = Array.isArray(p[k].usadas) ? Array.from(new Set(p[k].usadas)).slice(-15000) : [];
-            base[k].pool = Array.isArray(p[k].pool) ? p[k].pool.slice(-120) : [];
-          }
-        });
-      } catch (_) {}
-      return base;
-    }
-
-    let memoriaGlobal = carregarMemoriaGlobal();
-    function salvarMemoriaGlobal() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(memoriaGlobal)); } catch (_) {}
-    }
-
-    const estadoAbas = {
-      MEGA: { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" },
-      LOTO: { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" }
-    };
-
-    async function detectarIpOrigem() {
-      try {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 2500);
-        const r = await fetch("https://api.ipify.org?format=json", { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (r.ok) {
-          const j = await r.json();
-          if (j && j.ip) { ipOrigem = String(j.ip); lblIp.textContent = ipOrigem; return; }
-        }
-      } catch (_) {}
-      const sid = sessionStorage.getItem("lot_sess_id") || (crypto.randomUUID ? crypto.randomUUID().slice(0, 8) : String(Math.random()).slice(2, 10));
-      sessionStorage.setItem("lot_sess_id", sid);
-      ipOrigem = "sess-" + sid;
-      lblIp.textContent = ipOrigem;
-    }
-
-    function mascaraData() {
-      const d = elData.value.replace(/[^0-9]/g, "").slice(0, 8);
-      if (d.length > 4) elData.value = d.slice(0, 2) + "/" + d.slice(2, 4) + "/" + d.slice(4);
-      else if (d.length > 2) elData.value = d.slice(0, 2) + "/" + d.slice(2);
-      else elData.value = d;
-    }
-    elData.addEventListener("input", mascaraData);
-
-    function atualizarTelemetria() {
-      const m = memoriaGlobal[abaAtual];
-      lblEmail.textContent = usuarioAtualEmail;
-      lblUsadas.textContent = String(m.usadas.length);
-      lblPool.textContent = String(m.pool.length);
-      lblSync.textContent = supabaseClient ? "Supabase global" : "cache local";
-    }
-
-    function salvarEstadoAba() {
-      estadoAbas[abaAtual].concurso = elConcurso.value;
-      estadoAbas[abaAtual].data = elData.value;
-    }
-
-    function renderizarAba() {
-      const st = estadoAbas[abaAtual];
-      tabMega.classList.toggle("ativa", abaAtual === "MEGA");
-      tabLoto.classList.toggle("ativa", abaAtual === "LOTO");
-      tabMega.setAttribute("aria-selected", abaAtual === "MEGA" ? "true" : "false");
-      tabLoto.setAttribute("aria-selected", abaAtual === "LOTO" ? "true" : "false");
-
-      elConcurso.value = st.concurso;
-      elData.value = st.data;
-      elStatus.textContent = st.status;
-      elStatus.className = st.erro ? "status erro" : "status";
-      atualizarTelemetria();
-
-      elResultados.innerHTML = "";
-      if (st.lista.length) {
-        const bolaPequena = abaAtual === "LOTO";
-        st.lista.forEach(item => {
-          const div = document.createElement("div");
-          div.className = "cartao";
-          div.innerHTML =
-            '<div class="topo"><strong>' + (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") + ' — Combinação ' + item.idx + '</strong>' +
-            '<span class="meta">Pares: ' + item.pares + ' | Ímpares: ' + item.impares + ' | Soma: ' + item.soma + '</span></div>' +
-            '<div class="bolas">' +
-            item.dezenas.map(n =>
-              '<div class="bola ' + (bolaPequena ? "bola-sm " : "") + (n % 2 === 0 ? "par" : "impar") + '">' +
-              String(n).padStart(2, "0") + '</div>'
-            ).join("") +
-            '</div>';
-          elResultados.appendChild(div);
-        });
-        infoAssinatura.textContent = (abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil") + " — Concurso " + st.concurso + " (" + st.data + ") • " + st.horaGeracao;
-        barraResultados.classList.remove("hidden");
-        btnCopiar.classList.remove("hidden");
+      if (!error) {
+        sessionStorage.setItem(key, '1');
       } else {
-        barraResultados.classList.add("hidden");
-        btnCopiar.classList.add("hidden");
+        console.warn('Não foi possível registrar acesso:', error.message);
       }
     }
 
-    function trocarAba(novaAba) { salvarEstadoAba(); abaAtual = novaAba; renderizarAba(); elConcurso.focus(); }
-    tabMega.addEventListener("click", () => trocarAba("MEGA"));
-    tabLoto.addEventListener("click", () => trocarAba("LOTO"));
-
-    function resetarTudo() {
-      abaAtual = "MEGA";
-      ["MEGA", "LOTO"].forEach(k => { estadoAbas[k] = { concurso: "", data: "", lista: [], status: "", erro: false, horaGeracao: "" }; });
-      adminBox.classList.add("hidden");
-      renderizarAba();
-    }
-
-    async function baixarHistoricoGlobal(modalidade) {
-      if (!supabaseClient) return false;
-      const { data, error } = await supabaseClient.rpc("obter_historico_combinacoes", {
-        p_modalidade: modalidade,
-        p_limite: 5000
-      });
-      if (error || !Array.isArray(data)) return false;
-      const mem = memoriaGlobal[modalidade];
-      const setUsadas = new Set(mem.usadas);
-      data.forEach(r => {
-        if (r.chave) setUsadas.add(String(r.chave));
-        if (Array.isArray(r.dezenas) && r.dezenas.length) mem.pool.push(r.dezenas);
-      });
-      mem.usadas = Array.from(setUsadas).slice(-15000);
-      mem.pool = mem.pool.slice(-120);
-      salvarMemoriaGlobal();
-      return true;
-    }
-
-    async function registrarGlobalSupabase(modalidade, concurso, dataFmt, itens) {
-      if (!supabaseClient) return;
-      const payload = itens.map(it => ({
-        modalidade, chave: it.dezenas.join("-"), concurso: Number(concurso) || null,
-        data_sorteio: dataFmt, dezenas: it.dezenas, qtd_combinacoes: 1,
-        ip_origem: ipOrigem, usuario_conta: usuarioAtualEmail
-      }));
-      await supabaseClient
-        .from("combinacoes_geradas")
-        .upsert(payload, { onConflict: "modalidade,chave", ignoreDuplicates: true })
-        .catch(() => {});
-    }
-
-    async function registrarAcesso(email) {
-      if (!supabaseClient) return;
-      await supabaseClient.from("log_acessos").insert({ email, ip_origem: ipOrigem, user_agent: navigator.userAgent.slice(0, 180) }).catch(() => {});
-    }
-
+    // Carregar relatório admin
     async function carregarRelatorioAdmin() {
-      if (!supabaseClient || !isAdmin()) return;
-      const [{ data: acessos }, { data: combos }] = await Promise.all([
-        supabaseClient.from("log_acessos").select("email, created_at, ip_origem").order("created_at", { ascending: false }).limit(3000),
-        supabaseClient.from("combinacoes_geradas").select("usuario_conta, modalidade, qtd_combinacoes, concurso, data_sorteio, created_at").order("created_at", { ascending: false }).limit(8000)
-      ]);
+      adminMsg.classList.add('hidden');
+      tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Carregando...</td></tr>';
+
+      const { data, error } = await supabaseClient
+        .from('acessos_usuarios')
+        .select('email, nome, criado_em')
+        .order('criado_em', { ascending: false });
+
+      if (error) {
+        tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:#ef4444;">Erro ao carregar dados.</td></tr>';
+        adminMsg.textContent = 'Erro: ' + error.message + ' (confirme se você rodou o SQL da tabela acessos_usuarios no Supabase).';
+        adminMsg.classList.remove('hidden');
+        return;
+      }
 
       const mapa = new Map();
-      const ensure = (email) => {
-        const k = String(email || "sem-email").toLowerCase();
-        if (!mapa.has(k)) mapa.set(k, { email: k, acessos: 0, ultimoAcesso: null, mega: 0, loto: 0 });
-        return mapa.get(k);
-      };
-
-      (acessos || []).forEach(a => {
-        const item = ensure(a.email);
-        item.acessos += 1;
-        if (!item.ultimoAcesso || new Date(a.created_at) > new Date(item.ultimoAcesso)) item.ultimoAcesso = a.created_at;
+      (data || []).forEach(row => {
+        if (!mapa.has(row.email)) {
+          mapa.set(row.email, {
+            nome: row.nome || 'Sem nome',
+            email: row.email,
+            total: 0,
+            ultimo: row.criado_em
+          });
+        }
+        const item = mapa.get(row.email);
+        item.total += 1;
+        if (new Date(row.criado_em) > new Date(item.ultimo)) {
+          item.ultimo = row.criado_em;
+        }
       });
 
-      (combos || []).forEach(c => {
-        const item = ensure(c.usuario_conta);
-        const qtd = Number(c.qtd_combinacoes) || 1;
-        if (c.modalidade === "MEGA") item.mega += qtd;
-        if (c.modalidade === "LOTO") item.loto += qtd;
-      });
+      relatorioAgrupado = Array.from(mapa.values()).sort((a, b) => b.total - a.total);
 
-      relatorioCache = Array.from(mapa.values()).sort((a, b) => (b.mega + b.loto) - (a.mega + a.loto));
-      document.querySelector("#tblRelatorio tbody").innerHTML = relatorioCache.map(l => `
+      document.getElementById('stat-usuarios').textContent = relatorioAgrupado.length;
+      document.getElementById('stat-acessos').textContent = (data || []).length;
+
+      if (relatorioAgrupado.length === 0) {
+        tabelaAcessos.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">Nenhum acesso registrado ainda.</td></tr>';
+        return;
+      }
+
+      tabelaAcessos.innerHTML = relatorioAgrupado.map(item => `
         <tr>
-          <td><strong>${l.email}</strong></td><td>${l.acessos}</td>
-          <td>${l.ultimoAcesso ? new Date(l.ultimoAcesso).toLocaleString("pt-BR") : "—"}</td>
-          <td>${l.mega}</td><td>${l.loto}</td><td><strong>${l.mega + l.loto}</strong></td>
+          <td>${item.nome}</td>
+          <td>${item.email}</td>
+          <td><strong>${item.total}</strong></td>
+          <td>${new Date(item.ultimo).toLocaleString('pt-BR')}</td>
         </tr>
-      `).join("") || '<tr><td colspan="6">Nenhum acesso registrado ainda.</td></tr>';
-
-      const totalMega = relatorioCache.reduce((s, x) => s + x.mega, 0);
-      const totalLoto = relatorioCache.reduce((s, x) => s + x.loto, 0);
-      document.getElementById("adminResumo").textContent = `E-mails: ${relatorioCache.length} | Acessos: ${(acessos || []).length} | Mega-Sena: ${totalMega} comb. | Lotofácil: ${totalLoto} comb.`;
-
-      const ultimos = (combos || []).slice(0, 30).map(c =>
-        `• ${new Date(c.created_at).toLocaleString("pt-BR")} — <strong>${c.usuario_conta}</strong> — ${c.modalidade === "MEGA" ? "Mega-Sena" : "Lotofácil"} (${Number(c.qtd_combinacoes) || 1} comb., conc. ${c.concurso || "-"})`
-      );
-      document.getElementById("adminDetalhe").innerHTML = `<strong>Últimas gerações (dias e horas):</strong><br>${ultimos.join("<br>") || "Nenhum registro ainda."}`;
+      `).join('');
     }
 
-    function escolherPonderado(pesos, qtd) {
-      const disponiveis = pesos.map((p, idx) => ({ n: idx + 1, peso: Math.max(1, p) }));
-      const escolhidos = [];
-      for (let i = 0; i < qtd; i++) {
-        const total = disponiveis.reduce((s, x) => s + x.peso, 0);
-        let r = Math.random() * total;
-        let pickIdx = 0;
-        for (let j = 0; j < disponiveis.length; j++) {
-          r -= disponiveis[j].peso;
-          if (r <= 0) { pickIdx = j; break; }
-        }
-        escolhidos.push(disponiveis[pickIdx].n);
-        disponiveis.splice(pickIdx, 1);
+    btnAdmin.addEventListener('click', () => {
+      adminPanel.classList.toggle('hidden');
+      if (!adminPanel.classList.contains('hidden')) {
+        carregarRelatorioAdmin();
       }
-      return escolhidos.sort((a, b) => a - b);
-    }
+    });
 
-    function gerarCombinacoes(modalidade) {
-      const qtdDezenas = modalidade === "MEGA" ? 6 : 15;
-      const baseFreq = modalidade === "MEGA" ? FREQ_MEGA : FREQ_LOTO;
-      const mem = memoriaGlobal[modalidade];
-      const setUsadas = new Set(mem.usadas);
+    document.getElementById('btn-atualizar-relatorio').addEventListener('click', carregarRelatorioAdmin);
 
-      const pesos = baseFreq.slice();
-      mem.pool.slice(-40).forEach(arr => {
-        arr.forEach(n => {
-          if (n >= 1 && n <= pesos.length) pesos[n - 1] += 2;
-        });
+    // Exportar CSV
+    document.getElementById('btn-exportar-csv').addEventListener('click', () => {
+      if (!relatorioAgrupado.length) {
+        alert('Não há dados para exportar.');
+        return;
+      }
+      const linhas = ['Nome,Email,Total_Acessos,Ultimo_Acesso'];
+      relatorioAgrupado.forEach(item => {
+        const dataFmt = new Date(item.ultimo).toLocaleString('pt-BR').replace(',', '');
+        linhas.push(`"${item.nome.replace(/"/g, '""')}","${item.email}",${item.total},"${dataFmt}"`);
       });
-
-      const geradas = [];
-      for (let idx = 1; idx <= 3; idx++) {
-        let dezenas = null;
-        let chave = "";
-        for (let t = 0; t < 2500; t++) {
-          const cand = escolherPonderado(pesos, qtdDezenas);
-          const ch = cand.join("-");
-          if (!setUsadas.has(ch)) {
-            dezenas = cand;
-            chave = ch;
-            break;
-          }
-        }
-        if (!dezenas) {
-          dezenas = escolherPonderado(pesos, qtdDezenas);
-          chave = dezenas.join("-");
-        }
-        setUsadas.add(chave);
-        mem.usadas.push(chave);
-        mem.pool.push(dezenas);
-
-        const pares = dezenas.filter(n => n % 2 === 0).length;
-        const impares = dezenas.length - pares;
-        const soma = dezenas.reduce((a, b) => a + b, 0);
-        geradas.push({ idx, dezenas, pares, impares, soma });
-      }
-
-      mem.usadas = mem.usadas.slice(-15000);
-      mem.pool = mem.pool.slice(-120);
-      salvarMemoriaGlobal();
-      return geradas;
-    }
-
-    document.getElementById("btnGerar").addEventListener("click", async () => {
-      const concurso = elConcurso.value.replace(/[^0-9]/g, "");
-      const dataFmt = elData.value.trim();
-      const st = estadoAbas[abaAtual];
-      if (!concurso) {
-        st.status = "Informe o número do concurso.";
-        st.erro = true;
-        renderizarAba();
-        elConcurso.focus();
-        return;
-      }
-      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(dataFmt)) {
-        st.status = "Informe a data do sorteio no formato DD/MM/AAAA.";
-        st.erro = true;
-        renderizarAba();
-        elData.focus();
-        return;
-      }
-
-      const lista = gerarCombinacoes(abaAtual);
-      st.concurso = concurso;
-      st.data = dataFmt;
-      st.lista = lista;
-      st.horaGeracao = new Date().toLocaleString("pt-BR");
-      st.status = "3 combinações inéditas geradas com sucesso.";
-      st.erro = false;
-      renderizarAba();
-
-      await registrarGlobalSupabase(abaAtual, concurso, dataFmt, lista);
-      atualizarTelemetria();
-    });
-
-    btnCopiar.addEventListener("click", async () => {
-      const st = estadoAbas[abaAtual];
-      if (!st.lista.length) return;
-      const titulo = abaAtual === "MEGA" ? "Mega-Sena" : "Lotofácil";
-      const texto = titulo + " — Concurso " + st.concurso + " (" + st.data + ")\n" +
-        st.lista.map(c => "Jogo " + c.idx + ": " + c.dezenas.map(n => String(n).padStart(2, "0")).join(" - ")).join("\n");
-      try {
-        await navigator.clipboard.writeText(texto);
-        st.status = "Combinações copiadas para a área de transferência.";
-        st.erro = false;
-        renderizarAba();
-      } catch (_) {}
-    });
-
-    document.getElementById("btnSyncAgora").addEventListener("click", async () => {
-      const ok = await baixarHistoricoGlobal(abaAtual);
-      estadoAbas[abaAtual].status = ok ? "Base global sincronizada com o Supabase." : "Operando com cache local (configure o Supabase para sincronizar).";
-      estadoAbas[abaAtual].erro = false;
-      renderizarAba();
-    });
-
-    document.getElementById("btnSair").addEventListener("click", async () => {
-      if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
-      usuarioAtualEmail = "visitante";
-      btnAdmin.classList.add("hidden");
-      adminBox.classList.add("hidden");
-      appBox.classList.add("hidden");
-      loginBox.classList.remove("hidden");
-    });
-
-    async function abrirAppComUsuario(email) {
-      const emailLimpo = String(email || "").trim().toLowerCase();
-      if (EMAILS_AUTORIZADOS.length > 0 && !EMAILS_AUTORIZADOS.map(e => e.toLowerCase()).includes(emailLimpo)) {
-        if (supabaseClient) await supabaseClient.auth.signOut().catch(() => {});
-        loginErr.textContent = "O e-mail " + emailLimpo + " não está autorizado para acessar este aplicativo.";
-        loginBox.classList.remove("hidden"); appBox.classList.add("hidden");
-        return;
-      }
-
-      usuarioAtualEmail = emailLimpo;
-      loginErr.textContent = "";
-      loginBox.classList.add("hidden"); appBox.classList.remove("hidden");
-      resetarTudo();
-
-      await detectarIpOrigem();
-      await registrarAcesso(emailLimpo);
-      btnAdmin.classList.toggle("hidden", !isAdmin());
-
-      await Promise.all([baixarHistoricoGlobal("MEGA"), baixarHistoricoGlobal("LOTO")]).catch(() => {});
-      atualizarTelemetria();
-      elConcurso.focus();
-    }
-
-    async function inicializarSessao() {
-      if (!supabaseClient) return;
-      const { data } = await supabaseClient.auth.getSession();
-      if (data && data.session && data.session.user && data.session.user.email) {
-        await abrirAppComUsuario(data.session.user.email);
-      }
-      supabaseClient.auth.onAuthStateChange(async (event, session) => {
-        if (event === "SIGNED_IN" && session && session.user && session.user.email) {
-          await abrirAppComUsuario(session.user.email);
-        }
-      });
-    }
-
-    btnGoogle.addEventListener("click", async () => {
-      loginErr.textContent = "";
-      if (!supabaseClient) {
-        setupDetails.open = true;
-        loginErr.textContent = "Preencha a Project URL e a Anon Key do Supabase (no painel abaixo ou no código) para ativar o login Google.";
-        return;
-      }
-      const { error } = await supabaseClient.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: window.location.origin + window.location.pathname }
-      });
-      if (error) loginErr.textContent = "Não foi possível iniciar o login com Google: " + error.message;
-    });
-
-    btnAdmin.addEventListener("click", async () => {
-      if (!isAdmin()) return;
-      const vaiAbrir = adminBox.classList.contains("hidden");
-      adminBox.classList.toggle("hidden", !vaiAbrir);
-      if (vaiAbrir) await carregarRelatorioAdmin();
-    });
-
-    document.getElementById("btnAtualizarRel").addEventListener("click", carregarRelatorioAdmin);
-
-    document.getElementById("btnExportCsv").addEventListener("click", () => {
-      if (!isAdmin() || !relatorioCache.length) return;
-      const linhas = [
-        ["email", "acessos", "ultimo_acesso", "mega_sena", "lotofacil", "total"],
-        ...relatorioCache.map(r => [r.email, r.acessos, r.ultimoAcesso ? new Date(r.ultimoAcesso).toLocaleString("pt-BR") : "", r.mega, r.loto, r.mega + r.loto])
-      ];
-      const csv = linhas.map(l => l.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
+      const a = document.createElement('a');
       a.href = url;
-      a.download = "relatorio_acessos_lotolab.csv";
-      document.body.appendChild(a);
+      a.download = 'relatorio-acessos-lotolab.csv';
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
 
-    inicializarSessao();
+    // Inicialização da sessão
+    async function init() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session && session.user) {
+        const user = session.user;
+        loginScreen.classList.add('hidden');
+        appScreen.classList.remove('hidden');
+        userDisplay.textContent = `${user.user_metadata?.full_name || user.email} (${user.email})`;
+
+        if (user.email === ADMIN_EMAIL) {
+          btnAdmin.classList.remove('hidden');
+        }
+        await registrarAcesso(user);
+      } else {
+        loginScreen.classList.remove('hidden');
+        appScreen.classList.add('hidden');
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>
