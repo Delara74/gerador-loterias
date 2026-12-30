@@ -99,7 +99,6 @@
     }
     .a11y-btn[aria-pressed="true"] { background: var(--royal); color: #fff; border-color: var(--royal); }
 
-    /* Transição dinâmica entre páginas */
     @keyframes pageEnter {
       0% { opacity: 0; transform: translate3d(18px, 10px, 0) scale(0.985); filter: blur(4px); }
       100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
@@ -134,7 +133,6 @@
     .slogan { font-size: 1.02rem; font-weight: 700; color: var(--royal); margin: 0 0 14px; }
     .lead { color: var(--text-secondary); font-size: 0.98rem; max-width: 72ch; margin: 0 0 20px; }
 
-    /* Login */
     .login-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
     .login-topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
@@ -175,14 +173,12 @@
     .btn-google { width: 100%; background: var(--surface); color: var(--text-primary); border: 1.5px solid var(--border-strong); padding: 14px 20px; box-shadow: var(--shadow-soft); }
     .btn-mega { background: linear-gradient(135deg, var(--mega-2), var(--mega-1)); color: #fff; }
     .btn-loto { background: linear-gradient(135deg, var(--loto-2), var(--loto-1)); color: #fff; }
-    .btn-royal { background: linear-gradient(135deg, var(--electric), var(--royal)); color: #fff; }
     .btn-outline { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
     .btn-success { background: #059669; color: #fff; }
     .btn-mp { background: var(--mp); color: #fff; width: 100%; }
     .btn-mp-light { background: #fff; color: var(--text-primary); width: 100%; }
     .hidden { display: none !important; }
 
-    /* App Interno */
     .navbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
       margin-bottom: 12px; padding: 12px 18px; background: var(--surface); border: 1px solid var(--border);
@@ -342,7 +338,7 @@
           </div>
           <h1>Mega Sena +mais+ LotoFácil</h1>
           <p class="slogan">Combinações de alta cobertura • Mais chance por jogo</p>
-          <p class="lead">Entre com sua conta Google e gere gratuitamente até 3 combinações mensais na Mega-Sena e 3 na Lotofácil, com equilíbrio estatístico e leitura clara.</p>
+          <p class="lead">Entre com sua conta Google e gere gratuitamente até 3 combinações mensais na Mega-Sena e 3 na Lotofácil, com cota controlada no servidor.</p>
 
           <button id="btn-login" class="btn btn-google" type="button">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -695,12 +691,10 @@
         if (el.classList.contains('dash-card')) el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _goTo(el.dataset.go); } });
       });
 
-      const _mesAtual = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
-      const _quotaKey = tipo => 'ml_quota_' + tipo + '_' + (_user ? _user.id : 'anon') + '_' + _mesAtual();
-      const _usadasNoMes = tipo => Number(localStorage.getItem(_quotaKey(tipo)) || '0');
-
-      function _atualizarUIPlano() {
+      async function _sincronizarCotasServidor() {
+        if (!_user) return;
         const pb = _$('plan-badge');
+
         if (_isPro) {
           pb.textContent = 'Pro Ilimitado'; pb.className = 'plan-pill pro';
           _$('mega-quota-lbl').textContent = 'Ilimitado'; _$('loto-quota-lbl').textContent = 'Ilimitado';
@@ -708,15 +702,26 @@
           _$('btn-gerar-mega').disabled = false; _$('btn-gerar-loto').disabled = false;
           return;
         }
+
         pb.textContent = 'Gratuito Mensal'; pb.className = 'plan-pill free';
-        const uMega = _usadasNoMes('mega'), uLoto = _usadasNoMes('loto');
-        const rMega = Math.max(0, 3 - uMega), rLoto = Math.max(0, 3 - uLoto);
+        _$('mega-modo-lbl').textContent = 'Gratuito Mensal'; _$('loto-modo-lbl').textContent = 'Gratuito Mensal';
+
+        const { data, error } = await _sb.rpc('consultar_cota_mensal');
+        if (error || !Array.isArray(data)) {
+          _$('mega-quota-lbl').textContent = '3 / 3 disponíveis';
+          _$('loto-quota-lbl').textContent = '3 / 3 disponíveis';
+          return;
+        }
+
+        const mega = data.find(d => d.modalidade === 'mega');
+        const loto = data.find(d => d.modalidade === 'lotofacil');
+        const rMega = mega ? Number(mega.restantes) : 3;
+        const rLoto = loto ? Number(loto.restantes) : 3;
+
         _$('mega-quota-lbl').textContent = rMega + ' / 3 disponíveis';
         _$('loto-quota-lbl').textContent = rLoto + ' / 3 disponíveis';
-        _$('mega-modo-lbl').textContent = 'Gratuito Mensal';
-        _$('loto-modo-lbl').textContent = 'Gratuito Mensal';
-        _$('btn-gerar-mega').disabled = rMega === 0;
-        _$('btn-gerar-loto').disabled = rLoto === 0;
+        _$('btn-gerar-mega').disabled = rMega <= 0;
+        _$('btn-gerar-loto').disabled = rLoto <= 0;
       }
 
       async function _verificarPlanoPro(user) {
@@ -755,14 +760,40 @@
         return melhor;
       }
 
-      function _gerarPara(tipo, cId, dId, mId, rId, copyId, clearId) {
+      async function _gerarPara(tipo, cId, dId, mId, rId, copyId, clearId) {
         const c = _$(cId).value.trim(), d = _$(dId).value.trim(), m = _$(mId), ct = _$(rId);
-        if (!_isPro && _usadasNoMes(tipo) >= 3) {
-          m.textContent = 'Você já utilizou suas 3 combinações gratuitas deste mês nesta modalidade. Veja "Como Funciona" ou "Planos Pro".';
-          m.classList.remove('hidden'); return;
+        const btn = _$(tipo === 'mega' ? 'btn-gerar-mega' : 'btn-gerar-loto');
+
+        if (!c || d.length < 10) {
+          m.textContent = 'Informe o número do concurso e a data completa (DD/MM/AAAA).';
+          m.classList.remove('hidden');
+          return;
         }
-        if (!c || d.length < 10) { m.textContent = 'Informe o número do concurso e a data completa (DD/MM/AAAA).'; m.classList.remove('hidden'); return; }
-        m.classList.add('hidden'); ct.innerHTML = '';
+
+        btn.disabled = true;
+        m.classList.add('hidden');
+
+        const { data, error } = await _sb.rpc('consumir_cota_mensal', {
+          p_modalidade: tipo,
+          p_qtd: 3
+        });
+
+        if (error) {
+          m.textContent = 'Não foi possível validar sua cota agora. Tente novamente.';
+          m.classList.remove('hidden');
+          await _sincronizarCotasServidor();
+          return;
+        }
+
+        const status = Array.isArray(data) ? data[0] : data;
+        if (!status || !status.permitido) {
+          m.textContent = 'Você já utilizou suas 3 combinações gratuitas deste mês nesta modalidade. Veja "Como Funciona" ou "Planos Pro".';
+          m.classList.remove('hidden');
+          await _sincronizarCotasServidor();
+          return;
+        }
+
+        ct.innerHTML = '';
         const qtd = tipo === 'mega' ? 6 : 15, max = tipo === 'mega' ? 60 : 25;
         ultimosJogos[tipo] = [];
 
@@ -786,8 +817,9 @@
           dv.appendChild(row); dv.appendChild(meta); ct.appendChild(dv);
         }
 
-        _$(copyId).classList.remove('hidden'); _$(clearId).classList.remove('hidden');
-        if (!_isPro) { localStorage.setItem(_quotaKey(tipo), '3'); _atualizarUIPlano(); }
+        _$(copyId).classList.remove('hidden');
+        _$(clearId).classList.remove('hidden');
+        await _sincronizarCotasServidor();
       }
 
       function bindAux(tipo, rId, copyId, clearId, mId) {
@@ -803,8 +835,8 @@
         });
       }
 
-      _$('btn-gerar-mega').addEventListener('click', () => _gerarPara('mega', 'mega-concurso', 'mega-data', 'mega-msg', 'mega-resultado', 'btn-copiar-mega', 'btn-limpar-mega'));
-      _$('btn-gerar-loto').addEventListener('click', () => _gerarPara('lotofacil', 'loto-concurso', 'loto-data', 'loto-msg', 'loto-resultado', 'btn-copiar-loto', 'btn-limpar-loto'));
+      _$('btn-gerar-mega').addEventListener('click', () => { void _gerarPara('mega', 'mega-concurso', 'mega-data', 'mega-msg', 'mega-resultado', 'btn-copiar-mega', 'btn-limpar-mega'); });
+      _$('btn-gerar-loto').addEventListener('click', () => { void _gerarPara('lotofacil', 'loto-concurso', 'loto-data', 'loto-msg', 'loto-resultado', 'btn-copiar-loto', 'btn-limpar-loto'); });
       bindAux('mega', 'mega-resultado', 'btn-copiar-mega', 'btn-limpar-mega', 'mega-msg');
       bindAux('lotofacil', 'loto-resultado', 'btn-copiar-loto', 'btn-limpar-loto', 'loto-msg');
 
@@ -846,7 +878,9 @@
           _user = session.user; _$('login-screen').classList.add('hidden'); _$('app-screen').classList.remove('hidden');
           _$('user-display').textContent = _user.user_metadata?.full_name || _user.email;
           if (_user.email === _c.a) _$('nav-admin').classList.remove('hidden');
-          _isPro = await _verificarPlanoPro(_user); _atualizarUIPlano(); await _ra(_user);
+          _isPro = await _verificarPlanoPro(_user);
+          await _sincronizarCotasServidor();
+          await _ra(_user);
         } else { _$('login-screen').classList.remove('hidden'); _$('app-screen').classList.add('hidden'); }
       })();
     })();
