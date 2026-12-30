@@ -29,7 +29,12 @@
       --mega-end: #047857;
       --loto-start: #7c3aed;
       --loto-end: #5b21b6;
+      --mp-blue: #009ee3;
+      --mp-blue-hover: #0082bc;
       --danger: #dc2626;
+      --warning-bg: #fffbeb;
+      --warning-border: #fde68a;
+      --warning-text: #92400e;
       --radius-xl: 20px;
       --radius-lg: 14px;
       --radius-md: 10px;
@@ -88,6 +93,14 @@
     }
     .user-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
 
+    .plan-pill {
+      display: inline-flex; align-items: center; padding: 4px 10px;
+      border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+    .plan-pill.free { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    .plan-pill.pro { background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; }
+
     .card {
       background: var(--surface); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: var(--radius-xl);
@@ -95,8 +108,8 @@
     }
 
     .login-card {
-      max-width: 480px; width: 100%; margin: 48px auto 0; text-align: center;
-      padding: 48px 38px 40px; background: var(--surface-solid);
+      max-width: 500px; width: 100%; margin: 40px auto 0; text-align: center;
+      padding: 46px 36px 38px; background: var(--surface-solid);
       box-shadow: var(--shadow-glow), var(--shadow-md); border: 1px solid rgba(226, 232, 240, 0.9);
     }
 
@@ -107,9 +120,22 @@
     }
     .edition-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-    h1 { margin: 0 0 12px; font-size: 1.9rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--text-primary); }
+    h1 { margin: 0 0 12px; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--text-primary); }
     h2 { margin: 0 0 4px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
-    .subtitle { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.55; margin: 0 0 28px; }
+    .subtitle { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; margin: 0 0 22px; }
+
+    .inspiration-note {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin: 0 0 22px;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      text-align: left;
+    }
 
     .owner-tag {
       margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -119,15 +145,20 @@
 
     .btn {
       border: none; border-radius: var(--radius-md); padding: 10px 16px;
-      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
       transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
       display: inline-flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: -0.01em;
     }
     .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--brand); color: #fff; padding: 12px 22px; box-shadow: var(--shadow-sm); }
-    .btn-primary:hover { background: var(--brand-hover); box-shadow: 0 6px 18px rgba(9, 9, 11, 0.18); }
+    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); box-shadow: 0 6px 18px rgba(9, 9, 11, 0.18); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: var(--accent-hover); box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25); }
+    .btn-mp { background: var(--mp-blue); color: #fff; padding: 12px 18px; width: 100%; }
+    .btn-mp:hover { background: var(--mp-blue-hover); box-shadow: 0 6px 18px rgba(0, 158, 227, 0.3); }
+    .btn-mp-dark { background: #ffffff; color: #09090b; padding: 12px 18px; width: 100%; }
+    .btn-mp-dark:hover { background: #f1f5f9; }
     .btn-google {
       width: 100%; background: #ffffff; color: var(--text-primary);
       border: 1px solid var(--border-strong); padding: 13px 20px; font-size: 0.94rem; box-shadow: var(--shadow-xs);
@@ -139,10 +170,20 @@
     .btn-success:hover { background: #059669; }
     .hidden { display: none !important; }
 
-    .workspace-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .workspace-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
     .year-chip {
       font-size: 0.75rem; font-weight: 600; color: var(--text-muted);
       background: var(--surface-subtle); border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
+    }
+
+    .quota-banner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 20px;
+      background: var(--accent-soft); border: 1px solid rgba(79, 70, 229, 0.18);
+      font-size: 0.86rem; color: #312e81;
+    }
+    .quota-banner.blocked {
+      background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text);
     }
 
     .tabs { display: inline-flex; padding: 4px; border-radius: 12px; background: var(--surface-subtle); border: 1px solid var(--border); }
@@ -177,6 +218,58 @@
       font-size: 0.92rem; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
     }
     .bola.lotofacil { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28); }
+
+    /* Seção de Planos & Monetização (Mercado Pago) */
+    .pricing-section {
+      background: linear-gradient(135deg, #09090b 0%, #1e1b4b 100%);
+      color: #ffffff;
+      border: 1px solid #312e81;
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .pricing-header { margin-bottom: 24px; }
+    .pricing-badge {
+      display: inline-flex; padding: 4px 11px; border-radius: 999px;
+      background: rgba(79, 70, 229, 0.3); color: #c7d2fe;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .pricing-header h2 { color: #ffffff; font-size: 1.45rem; margin: 0 0 8px; }
+    .pricing-header p { color: #cbd5e1; margin: 0; font-size: 0.92rem; line-height: 1.55; max-width: 720px; }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .plan-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .plan-card.featured {
+      background: rgba(79, 70, 229, 0.22);
+      border-color: #818cf8;
+      box-shadow: 0 8px 28px rgba(79, 70, 229, 0.25);
+    }
+    .plan-name { font-size: 0.85rem; font-weight: 700; color: #e2e8f0; text-transform: uppercase; letter-spacing: 0.05em; }
+    .plan-save {
+      display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+      background: #10b981; color: #fff; font-size: 0.68rem; font-weight: 700; vertical-align: middle;
+    }
+    .plan-price { font-size: 2rem; font-weight: 800; color: #fff; margin: 8px 0 6px; letter-spacing: -0.04em; }
+    .plan-price span { font-size: 0.9rem; font-weight: 500; color: #cbd5e1; }
+    .plan-desc { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
+    .pricing-footnote {
+      margin-top: 18px; font-size: 0.78rem; color: #94a3b8; line-height: 1.5;
+    }
 
     .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
@@ -227,6 +320,10 @@
       <h1>Inteligência para suas combinações.</h1>
       <p class="subtitle">Plataforma de alta performance para geração de jogos da Mega-Sena e Lotofácil com autenticação Google.</p>
 
+      <div class="inspiration-note">
+        <strong>Comece grátis:</strong> todo usuário tem direito a <strong>3 combinações por mês</strong> (na Mega-Sena ou na Lotofácil). Nos planos Pro Mensal ou Anual, o acesso é <strong>ilimitado enquanto a assinatura estiver ativa</strong>. Aproveite este espaço de diversão com responsabilidade e dê o primeiro passo rumo a novos objetivos — assim como eu também busquei transformar a minha própria trajetória.
+      </div>
+
       <button id="btn-login" class="btn btn-google">
         <svg width="18" height="18" viewBox="0 0 24 24">
           <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
@@ -256,6 +353,7 @@
           </div>
         </div>
         <div class="nav-actions">
+          <span id="plan-badge" class="plan-pill free">Plano Gratuito</span>
           <span class="user-pill">
             <span class="user-dot"></span>
             <span id="user-display"></span>
@@ -265,6 +363,7 @@
         </div>
       </nav>
 
+      <!-- CARD GERADOR -->
       <div class="card">
         <div class="workspace-head">
           <div class="tabs">
@@ -272,6 +371,11 @@
             <button class="tab" data-game="lotofacil">Lotofácil (15 dezenas)</button>
           </div>
           <span class="year-chip">Versão 2026 · Enterprise</span>
+        </div>
+
+        <div id="quota-banner" class="quota-banner">
+          <span id="quota-text"><strong>Plano Gratuito:</strong> você tem <strong>1 geração mensal gratuita</strong> (3 combinações na Mega-Sena ou Lotofácil).</span>
+          <a href="#planos-pro" style="color:inherit; font-weight:700; text-decoration:underline; white-space:nowrap;">Conhecer planos Pro</a>
         </div>
 
         <div class="form-grid">
@@ -290,6 +394,54 @@
 
         <div id="resultado-jogos" class="jogos-grid"></div>
       </div>
+
+      <!-- SEÇÃO DE PLANOS E MONETIZAÇÃO (MERCADO PAGO) -->
+      <section id="planos-pro" class="pricing-section">
+        <div class="pricing-header">
+          <span class="pricing-badge">Planos LotoLab Tech Pro • 2026</span>
+          <h2>Acesso ilimitado enquanto você for assinante</h2>
+          <p>
+            No plano gratuito você aproveita <strong>3 combinações por mês</strong> (na Mega-Sena ou na Lotofácil).
+            Ao assinar um dos planos Pro abaixo via <strong>Mercado Pago</strong>, você libera a geração <strong>ilimitada de combinações durante todo o período em que sua assinatura estiver ativa</strong> e apoia a evolução contínua da plataforma.
+            Encare cada jogo como um momento de diversão consciente e planejamento — foi com foco e responsabilidade que também mudei a minha história.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- PLANO MENSAL -->
+          <div class="plan-card">
+            <div>
+              <div class="plan-name">Plano Pro Mensal</div>
+              <div class="plan-price">R$ 19,90 <span>/ mês</span></div>
+              <p class="plan-desc">
+                <strong>Acesso ilimitado enquanto assinante:</strong> gere combinações na Mega-Sena e na Lotofácil sem o limite mensal do plano gratuito durante todo o mês ativo da sua assinatura.
+              </p>
+            </div>
+            <a href="https://mpago.la/2KXcVy7" target="_blank" rel="noopener noreferrer" class="btn btn-mp">
+              Assinar Mensal • Mercado Pago
+            </a>
+          </div>
+
+          <!-- PLANO ANUAL -->
+          <div class="plan-card featured">
+            <div>
+              <div class="plan-name">Plano Pro Anual <span class="plan-save">Mais vantajoso</span></div>
+              <div class="plan-price">R$ 99,90 <span>/ ano</span></div>
+              <p class="plan-desc">
+                <strong>Acesso ilimitado enquanto assinante:</strong> um ano inteiro de gerações ilimitadas por menos de <strong>R$ 8,33 por mês</strong> enquanto sua assinatura anual permanecer ativa.
+              </p>
+            </div>
+            <a href="https://mpago.la/1HR9DES" target="_blank" rel="noopener noreferrer" class="btn btn-mp-dark">
+              Assinar Anual • Mercado Pago
+            </a>
+          </div>
+        </div>
+
+        <div class="pricing-footnote">
+          O acesso ilimitado dos planos Pro Mensal e Anual permanece ativo exclusivamente <strong>enquanto a assinatura estiver vigente</strong>. Pagamentos processados com segurança pelo <strong>Mercado Pago / Mercado Livre</strong> (Pix, cartão de crédito ou saldo).
+          Jogue com responsabilidade: o LotoLab Tech é uma ferramenta tecnológica de geração de combinações e não garante premiações em concursos oficiais.
+        </div>
+      </section>
 
       <!-- PAINEL ADMINISTRATIVO (APENAS mmapdl@gmail.com) -->
       <div id="admin-panel" class="card hidden">
@@ -345,26 +497,257 @@
     </div>
   </div>
 
-  <!-- LÓGICA OFUSCADA/MINIFICADA -->
+  <!-- LÓGICA DA APLICAÇÃO -->
   <script>
-    (function(){
-      const _c={u:atob('aHR0cHM6Ly93cW5yY2p2ZWxsdm9uaG5tcWtydC5zdXBhYmFzZS5jbw=='),k:atob('c2JfcHVibGlzaGFibGVfT0hNR3VVeFpZNWZNOUlIR2RnNnAyUV9xWmlhMTFfdw=='),a:atob('bW1hcGRsQGdtYWlsLmNvbQ==')};
-      const _sb=window.supabase.createClient(_c.u,_c.k);
-      let _g='mega',_r=[];
-      const _$=id=>document.getElementById(id);
-      const _ls=_$('login-screen'),_as=_$('app-screen'),_le=_$('login-error'),_ud=_$('user-display'),_ba=_$('btn-admin'),_ap=_$('admin-panel'),_am=_$('admin-msg'),_ta=_$('tabela-acessos');
-      _$('data-sorteio').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);v=v.length>=5?v.slice(0,2)+'/'+v.slice(2,4)+'/'+v.slice(4):v.length>=3?v.slice(0,2)+'/'+v.slice(2):v;e.target.value=v;});
-      _$('btn-login').addEventListener('click',async()=>{_le.classList.add('hidden');const{error}=await _sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error){_le.textContent='Erro ao iniciar login: '+error.message;_le.classList.remove('hidden');}});
-      _$('btn-logout').addEventListener('click',async()=>{sessionStorage.clear();await _sb.auth.signOut();location.reload();});
-      document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');_g=t.dataset.game;_$('resultado-jogos').innerHTML='';}));
-      const _gn=(q,m)=>{const s=new Set();while(s.size<q)s.add(Math.floor(Math.random()*m)+1);return Array.from(s).sort((a,b)=>a-b);};
-      _$('btn-gerar').addEventListener('click',()=>{const c=_$('concurso').value.trim(),d=_$('data-sorteio').value.trim(),m=_$('gerador-msg'),ct=_$('resultado-jogos');if(!c||d.length<10){m.textContent='Preencha o número do concurso e a data completa (DD/MM/AAAA).';m.classList.remove('hidden');return;}m.classList.add('hidden');ct.innerHTML='';const q=_g==='mega'?6:15,mx=_g==='mega'?60:25;for(let i=1;i<=3;i++){const ns=_gn(q,mx),dv=document.createElement('div');dv.className='jogo';const lb=document.createElement('span');lb.className='jogo-label';lb.textContent='Jogo '+i;dv.appendChild(lb);ns.forEach(n=>{const sp=document.createElement('span');sp.className=_g==='lotofacil'?'bola lotofacil':'bola';sp.textContent=String(n).padStart(2,'0');dv.appendChild(sp);});ct.appendChild(dv);}});
-      async function _ra(u){const k='ar_'+u.id;if(sessionStorage.getItem(k))return;const nm=u.user_metadata?.full_name||u.user_metadata?.name||'Sem nome';const{error}=await _sb.from('acessos_usuarios').insert({user_id:u.id,email:u.email,nome:nm});if(!error)sessionStorage.setItem(k,'1');}
-      async function _cr(){_am.classList.add('hidden');_ta.innerHTML='<tr><td colspan="4" style="color:var(--text-muted);">Carregando...</td></tr>';const{data,error}=await _sb.from('acessos_usuarios').select('email, nome, criado_em').order('criado_em',{ascending:false});if(error){_ta.innerHTML='<tr><td colspan="4" style="color:var(--danger);">Erro ao carregar dados.</td></tr>';_am.textContent='Erro: '+error.message;_am.classList.remove('hidden');return;}const mp=new Map();(data||[]).forEach(w=>{if(!mp.has(w.email))mp.set(w.email,{nome:w.nome||'Sem nome',email:w.email,total:0,ultimo:w.criado_em});const it=mp.get(w.email);it.total+=1;if(new Date(w.criado_em)>new Date(it.ultimo))it.ultimo=w.criado_em;});_r=Array.from(mp.values()).sort((a,b)=>b.total-a.total);_$('stat-usuarios').textContent=_r.length;_$('stat-acessos').textContent=(data||[]).length;if(!_r.length){_ta.innerHTML='<tr><td colspan="4" style="color:var(--text-muted);">Nenhum acesso registrado ainda.</td></tr>';return;}_ta.innerHTML=_r.map(it=>`<tr><td><strong>${it.nome}</strong></td><td style="color:var(--text-secondary);">${it.email}</td><td><span class="badge-count">${it.total}</span></td><td style="color:var(--text-secondary);">${new Date(it.ultimo).toLocaleString('pt-BR')}</td></tr>`).join('');}
-      _ba.addEventListener('click',()=>{_ap.classList.toggle('hidden');if(!_ap.classList.contains('hidden'))_cr();});
-      _$('btn-atualizar-relatorio').addEventListener('click',_cr);
-      _$('btn-exportar-csv').addEventListener('click',()=>{if(!_r.length){alert('Não há dados para exportar.');return;}const ls=['Nome,Email,Total_Acessos,Ultimo_Acesso'];_r.forEach(it=>{const df=new Date(it.ultimo).toLocaleString('pt-BR').replace(',','');ls.push(`"${it.nome.replace(/"/g,'""')}","${it.email}",${it.total},"${df}"`);});const b=new Blob([ls.join('\n')],{type:'text/csv;charset=utf-8;'}),ur=URL.createObjectURL(b),el=document.createElement('a');el.href=ur;el.download='relatorio-acessos-lotolab-2026.csv';el.click();URL.revokeObjectURL(ur);});
-      (async()=>{const{data:{session}}=await _sb.auth.getSession();if(session&&session.user){const u=session.user;_ls.classList.add('hidden');_as.classList.remove('hidden');_ud.textContent=u.user_metadata?.full_name||u.email;if(u.email===_c.a)_ba.classList.remove('hidden');await _ra(u);}else{_ls.classList.remove('hidden');_as.classList.add('hidden');}})();
+    (function () {
+      const _c = {
+        u: atob('aHR0cHM6Ly93cW5yY2p2ZWxsdm9uaG5tcWtydC5zdXBhYmFzZS5jbw=='),
+        k: atob('c2JfcHVibGlzaGFibGVfT0hNR3VVeFpZNWZNOUlIR2RnNnAyUV9xWmlhMTFfdw=='),
+        a: atob('bW1hcGRsQGdtYWlsLmNvbQ==')
+      };
+      const _sb = window.supabase.createClient(_c.u, _c.k);
+
+      let _g = 'mega';
+      let _r = [];
+      let _user = null;
+      let _isPro = false;
+
+      const _$ = id => document.getElementById(id);
+      const _ls = _$('login-screen');
+      const _as = _$('app-screen');
+      const _le = _$('login-error');
+      const _ud = _$('user-display');
+      const _ba = _$('btn-admin');
+      const _ap = _$('admin-panel');
+      const _am = _$('admin-msg');
+      const _ta = _$('tabela-acessos');
+      const _qb = _$('quota-banner');
+      const _qt = _$('quota-text');
+      const _pb = _$('plan-badge');
+      const _bg = _$('btn-gerar');
+
+      // Chave mensal do usuário para controle da cota gratuita (1 geração = 3 combinações por mês)
+      function _mesAtual() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+      }
+      function _quotaKey() {
+        return 'lotolab_free_' + (_user ? _user.id : 'anon') + '_' + _mesAtual();
+      }
+      function _jaUsouNoMes() {
+        return localStorage.getItem(_quotaKey()) === '1';
+      }
+      function _atualizarUIPlano() {
+        if (_isPro) {
+          _pb.textContent = 'Plano Pro Ativo';
+          _pb.className = 'plan-pill pro';
+          _qb.className = 'quota-banner';
+          _qt.innerHTML = '<strong>Plano Pro ativo:</strong> seu acesso é <strong>ilimitado enquanto sua assinatura estiver vigente</strong>. Aproveite com responsabilidade.';
+          _bg.disabled = false;
+          return;
+        }
+        _pb.textContent = 'Plano Gratuito';
+        _pb.className = 'plan-pill free';
+        if (_jaUsouNoMes()) {
+          _qb.className = 'quota-banner blocked';
+          _qt.innerHTML = '<strong>Limite mensal atingido:</strong> você já utilizou suas <strong>3 combinações gratuitas</strong> deste mês. Assine um plano Pro abaixo para ter acesso ilimitado enquanto for assinante!';
+          _bg.disabled = true;
+        } else {
+          _qb.className = 'quota-banner';
+          _qt.innerHTML = '<strong>Plano Gratuito:</strong> você tem direito a <strong>1 geração mensal gratuita</strong> (3 combinações na Mega-Sena ou Lotofácil).';
+          _bg.disabled = false;
+        }
+      }
+
+      // Verifica se o usuário tem plano 'pro' na tabela assinaturas (se existir) ou é admin
+      async function _verificarPlanoPro(user) {
+        if (user.email === _c.a) return true;
+        try {
+          const { data } = await _sb
+            .from('assinaturas')
+            .select('plano')
+            .eq('user_id', user.id)
+            .maybeSingle();
+          return data && data.plano === 'pro';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      // Máscara automática de data (DD/MM/AAAA)
+      _$('data-sorteio').addEventListener('input', e => {
+        let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+        v = v.length >= 5 ? v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4) : v.length >= 3 ? v.slice(0, 2) + '/' + v.slice(2) : v;
+        e.target.value = v;
+      });
+
+      // Login Google
+      _$('btn-login').addEventListener('click', async () => {
+        _le.classList.add('hidden');
+        const { error } = await _sb.auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: location.origin + location.pathname }
+        });
+        if (error) {
+          _le.textContent = 'Erro ao iniciar login: ' + error.message;
+          _le.classList.remove('hidden');
+        }
+      });
+
+      // Logout
+      _$('btn-logout').addEventListener('click', async () => {
+        sessionStorage.clear();
+        await _sb.auth.signOut();
+        location.reload();
+      });
+
+      // Abas Mega-Sena / Lotofácil
+      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        _g = t.dataset.game;
+        _$('resultado-jogos').innerHTML = '';
+      }));
+
+      // Gerador de combinações
+      const _gn = (q, m) => {
+        const s = new Set();
+        while (s.size < q) s.add(Math.floor(Math.random() * m) + 1);
+        return Array.from(s).sort((a, b) => a - b);
+      };
+
+      _bg.addEventListener('click', () => {
+        const c = _$('concurso').value.trim();
+        const d = _$('data-sorteio').value.trim();
+        const m = _$('gerador-msg');
+        const ct = _$('resultado-jogos');
+
+        if (!_isPro && _jaUsouNoMes()) {
+          m.textContent = 'Seu limite gratuito de 3 combinações neste mês já foi utilizado. Assine o Plano Pro Mensal (R$ 19,90) ou Anual (R$ 99,90) logo abaixo para ter acesso ilimitado enquanto for assinante.';
+          m.classList.remove('hidden');
+          _$('planos-pro').scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+
+        if (!c || d.length < 10) {
+          m.textContent = 'Preencha o número do concurso e a data completa (DD/MM/AAAA).';
+          m.classList.remove('hidden');
+          return;
+        }
+
+        m.classList.add('hidden');
+        ct.innerHTML = '';
+
+        const q = _g === 'mega' ? 6 : 15;
+        const mx = _g === 'mega' ? 60 : 25;
+
+        for (let i = 1; i <= 3; i++) {
+          const ns = _gn(q, mx);
+          const dv = document.createElement('div');
+          dv.className = 'jogo';
+          const lb = document.createElement('span');
+          lb.className = 'jogo-label';
+          lb.textContent = 'Jogo ' + i;
+          dv.appendChild(lb);
+          ns.forEach(n => {
+            const sp = document.createElement('span');
+            sp.className = _g === 'lotofacil' ? 'bola lotofacil' : 'bola';
+            sp.textContent = String(n).padStart(2, '0');
+            dv.appendChild(sp);
+          });
+          ct.appendChild(dv);
+        }
+
+        if (!_isPro) {
+          localStorage.setItem(_quotaKey(), '1');
+          _atualizarUIPlano();
+        }
+      });
+
+      // Registro de acesso
+      async function _ra(u) {
+        const k = 'ar_' + u.id;
+        if (sessionStorage.getItem(k)) return;
+        const nm = u.user_metadata?.full_name || u.user_metadata?.name || 'Sem nome';
+        const { error } = await _sb.from('acessos_usuarios').insert({ user_id: u.id, email: u.email, nome: nm });
+        if (!error) sessionStorage.setItem(k, '1');
+      }
+
+      // Relatório Admin
+      async function _cr() {
+        _am.classList.add('hidden');
+        _ta.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Carregando...</td></tr>';
+        const { data, error } = await _sb.from('acessos_usuarios').select('email, nome, criado_em').order('criado_em', { ascending: false });
+        if (error) {
+          _ta.innerHTML = '<tr><td colspan="4" style="color:var(--danger);">Erro ao carregar dados.</td></tr>';
+          _am.textContent = 'Erro: ' + error.message;
+          _am.classList.remove('hidden');
+          return;
+        }
+        const mp = new Map();
+        (data || []).forEach(w => {
+          if (!mp.has(w.email)) mp.set(w.email, { nome: w.nome || 'Sem nome', email: w.email, total: 0, ultimo: w.criado_em });
+          const it = mp.get(w.email);
+          it.total += 1;
+          if (new Date(w.criado_em) > new Date(it.ultimo)) it.ultimo = w.criado_em;
+        });
+        _r = Array.from(mp.values()).sort((a, b) => b.total - a.total);
+        _$('stat-usuarios').textContent = _r.length;
+        _$('stat-acessos').textContent = (data || []).length;
+        if (!_r.length) {
+          _ta.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Nenhum acesso registrado ainda.</td></tr>';
+          return;
+        }
+        _ta.innerHTML = _r.map(it => `
+          <tr>
+            <td><strong>${it.nome}</strong></td>
+            <td style="color:var(--text-secondary);">${it.email}</td>
+            <td><span class="badge-count">${it.total}</span></td>
+            <td style="color:var(--text-secondary);">${new Date(it.ultimo).toLocaleString('pt-BR')}</td>
+          </tr>
+        `).join('');
+      }
+
+      _ba.addEventListener('click', () => {
+        _ap.classList.toggle('hidden');
+        if (!_ap.classList.contains('hidden')) _cr();
+      });
+      _$('btn-atualizar-relatorio').addEventListener('click', _cr);
+
+      // Exportar CSV
+      _$('btn-exportar-csv').addEventListener('click', () => {
+        if (!_r.length) { alert('Não há dados para exportar.'); return; }
+        const ls = ['Nome,Email,Total_Acessos,Ultimo_Acesso'];
+        _r.forEach(it => {
+          const df = new Date(it.ultimo).toLocaleString('pt-BR').replace(',', '');
+          ls.push(`"${it.nome.replace(/"/g, '""')}","${it.email}",${it.total},"${df}"`);
+        });
+        const b = new Blob([ls.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const ur = URL.createObjectURL(b);
+        const el = document.createElement('a');
+        el.href = ur;
+        el.download = 'relatorio-acessos-lotolab-2026.csv';
+        el.click();
+        URL.revokeObjectURL(ur);
+      });
+
+      // Inicialização
+      (async () => {
+        const { data: { session } } = await _sb.auth.getSession();
+        if (session && session.user) {
+          _user = session.user;
+          _ls.classList.add('hidden');
+          _as.classList.remove('hidden');
+          _ud.textContent = _user.user_metadata?.full_name || _user.email;
+          if (_user.email === _c.a) _ba.classList.remove('hidden');
+          _isPro = await _verificarPlanoPro(_user);
+          _atualizarUIPlano();
+          await _ra(_user);
+        } else {
+          _ls.classList.remove('hidden');
+          _as.classList.add('hidden');
+        }
+      })();
     })();
   </script>
 </body>
