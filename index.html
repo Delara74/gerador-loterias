@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LotoLab Tech — Plataforma Inteligente | Prof. Marcelo de Lara</title>
-  <meta name="description" content="Plataforma inteligente para geração de combinações da Mega-Sena e Lotofácil com guias estratégicos e acesso seguro via Google." />
+  <title>LotoLab Tech — Plataforma Inteligente | Marcelo D. L.</title>
+  <meta name="description" content="Plataforma inteligente e acessível (+18) para geração de combinações da Mega-Sena e Lotofácil com guias estratégicos e acesso seguro via Google." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-solid: #ffffff;
-      --surface-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --border-focus: #4f46e5;
-      --text-primary: #09090b;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --brand: #09090b;
-      --brand-hover: #27272a;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-soft: #eef2ff;
+      --font-scale: 1;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-subtle: #eef2f7;
+      --border: #dce3ec;
+      --border-strong: #c2cddb;
+      --text-primary: #0b1324;
+      --text-secondary: #3b485e;
+      --text-muted: #5c6b82;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --cyan: #0891b2;
       --mega-start: #10b981;
       --mega-end: #047857;
       --mega-soft: #ecfdf5;
@@ -34,48 +32,111 @@
       --loto-soft: #f5f3ff;
       --mp-blue: #009ee3;
       --mp-blue-hover: #0082bc;
-      --danger: #dc2626;
+      --danger: #b91c1c;
       --warning-bg: #fffbeb;
-      --warning-border: #fde68a;
-      --warning-text: #92400e;
-      --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
-      --shadow-sm: 0 2px 8px rgba(9, 9, 11, 0.04), 0 1px 2px rgba(9, 9, 11, 0.03);
-      --shadow-md: 0 12px 32px -8px rgba(9, 9, 11, 0.08), 0 4px 12px -4px rgba(9, 9, 11, 0.04);
-      --shadow-glow: 0 20px 50px -15px rgba(79, 70, 229, 0.14);
+      --warning-border: #fcd34d;
+      --warning-text: #78350f;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 16px -4px rgba(11, 19, 36, 0.07);
+      --shadow-md: 0 18px 42px -14px rgba(11, 19, 36, 0.12);
     }
 
-    * { box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body.high-contrast {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --border: #0b1324;
+      --border-strong: #0b1324;
+      --text-primary: #000000;
+      --text-secondary: #000000;
+      --text-muted: #1e293b;
+      --accent: #0038a8;
+      --accent-soft: #e0ecff;
+      --shadow-sm: none;
+      --shadow-md: none;
+    }
+
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    html { font-size: calc(16px * var(--font-scale)); }
 
     body {
       margin: 0;
       background-color: var(--bg);
       background-image:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(79, 70, 229, 0.11), transparent),
-        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16, 185, 129, 0.07), transparent),
-        linear-gradient(to right, rgba(15, 23, 42, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        radial-gradient(circle at 12% 8%, rgba(8, 145, 178, 0.12), transparent 38%),
+        radial-gradient(circle at 90% 12%, rgba(37, 99, 235, 0.11), transparent 40%),
+        radial-gradient(circle at 60% 95%, rgba(16, 185, 129, 0.09), transparent 42%);
       color: var(--text-primary);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 32px;
+      padding: 18px 16px 32px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
 
-    .page-wrapper { width: 100%; max-width: 1080px; flex: 1; display: flex; flex-direction: column; }
+    body.high-contrast { background-image: none; }
 
-    /* ===== LOGIN (TELA LIMPA E SOFISTICADA) ===== */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--text-primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      z-index: 100;
+    }
+    .skip-link:focus { left: 16px; top: 16px; }
+
+    .page-wrapper { width: 100%; max-width: 1060px; flex: 1; display: flex; flex-direction: column; }
+
+    /* Barra de acessibilidade discreta */
+    .a11y-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .a11y-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .a11y-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .a11y-btn[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Login */
     .login-layout {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: calc(100vh - 52px);
+      gap: 24px;
     }
 
     .login-topbar {
@@ -85,359 +146,281 @@
       align-items: center;
       gap: 12px;
       padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.8);
-      backdrop-filter: blur(16px);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       box-shadow: var(--shadow-sm);
     }
 
-    .login-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 18px;
-    }
-    .login-nav a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: color 0.15s ease;
-    }
+    .login-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+    .login-nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
     .login-nav a:hover { color: var(--accent); }
 
     .login-card {
-      max-width: 480px;
+      max-width: 520px;
       width: 100%;
-      margin: 40px auto;
-      text-align: center;
-      padding: 44px 36px 36px;
-      background: var(--surface-solid);
+      margin: 12px auto;
+      padding: 40px 34px 32px;
+      background: var(--surface);
       border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-glow), var(--shadow-md);
-      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--cyan), var(--accent), var(--mega-start));
     }
 
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #09090b 0%, #312e81 55%, #4f46e5 100%);
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--cyan), var(--accent));
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.92rem; letter-spacing: -0.04em;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      font-weight: 800; font-size: 0.95rem;
     }
     .brand-text { display: flex; flex-direction: column; text-align: left; }
-    .brand-name { font-size: 1rem; font-weight: 700; letter-spacing: -0.025em; color: var(--text-primary); line-height: 1.15; }
-    .brand-sub { font-size: 0.72rem; font-weight: 500; color: var(--text-muted); }
+    .brand-name { font-size: 1rem; font-weight: 800; color: var(--text-primary); line-height: 1.15; }
+    .brand-sub { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); }
 
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .edition-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px;
-      border-radius: 999px; background: var(--accent-soft); border: 1px solid rgba(79, 70, 229, 0.16);
-      color: var(--accent); font-size: 0.76rem; font-weight: 600; margin-bottom: 18px;
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px;
+      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+      font-size: 0.76rem; font-weight: 700;
     }
-    .edition-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .age-pill {
+      display: inline-flex; align-items: center; padding: 5px 10px;
+      border-radius: 999px; background: var(--surface-subtle); color: var(--text-primary);
+      border: 1px solid var(--border-strong); font-size: 0.75rem; font-weight: 800;
+    }
 
-    h1 { margin: 0 0 12px; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.15; color: var(--text-primary); }
-    h2 { margin: 0 0 6px; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; }
-    h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.02em; }
-    .subtitle { color: var(--text-secondary); font-size: 0.94rem; line-height: 1.55; margin: 0 0 22px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.65rem, 3.2vw, 2.1rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.18; }
+    h2 { margin: 0 0 6px; font-size: clamp(1.25rem, 2.2vw, 1.55rem); font-weight: 800; letter-spacing: -0.025em; }
+    h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 700; }
+
+    .subtitle { color: var(--text-secondary); font-size: 0.96rem; margin: 0 0 20px; text-align: justify; text-justify: inter-word; }
 
     .inspiration-note {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
+      background: var(--surface-subtle);
+      border-left: 4px solid var(--accent);
       border-radius: var(--radius-md);
-      padding: 13px 15px;
+      padding: 14px 16px;
       margin: 0 0 22px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       color: var(--text-secondary);
-      line-height: 1.55;
-      text-align: left;
+      text-align: justify;
+      text-justify: inter-word;
     }
 
     .owner-tag {
-      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted); text-align: center;
     }
-    .owner-tag strong { color: var(--text-primary); font-weight: 600; }
+    .owner-tag strong { color: var(--text-primary); }
 
     .login-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 4px 0;
-      border-top: 1px solid var(--border);
-      font-size: 0.8rem;
-      color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; padding: 14px 4px 0; border-top: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--text-muted);
     }
-    .login-footer a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 500;
-    }
+    .login-footer a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
     .login-footer a:hover { color: var(--accent); }
 
-    /* ===== BOTÕES ===== */
+    /* Botões */
     .btn {
-      border: none; border-radius: var(--radius-md); padding: 10px 16px;
-      font-size: 0.88rem; font-weight: 600; cursor: pointer; text-decoration: none;
-      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+      border: none; border-radius: var(--radius-md); padding: 11px 18px;
+      font-size: 0.9rem; font-weight: 700; cursor: pointer; text-decoration: none;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--brand); color: #fff; padding: 12px 22px; box-shadow: var(--shadow-sm); }
-    .btn-primary:hover:not(:disabled) { background: var(--brand-hover); }
-    .btn-mega { background: linear-gradient(135deg, var(--mega-start), var(--mega-end)); color: #fff; padding: 12px 22px; }
-    .btn-loto { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); color: #fff; padding: 12px 22px; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-accent:hover { background: var(--accent-hover); }
+    .btn-mega { background: linear-gradient(135deg, var(--mega-start), var(--mega-end)); color: #fff; padding: 13px 22px; }
+    .btn-loto { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); color: #fff; padding: 13px 22px; }
     .btn-mp { background: var(--mp-blue); color: #fff; padding: 12px 18px; width: 100%; }
-    .btn-mp:hover { background: var(--mp-blue-hover); }
-    .btn-mp-dark { background: #ffffff; color: #09090b; padding: 12px 18px; width: 100%; }
-    .btn-mp-dark:hover { background: #f1f5f9; }
+    .btn-mp-dark { background: #ffffff; color: #0b1324; padding: 12px 18px; width: 100%; }
     .btn-google {
       width: 100%; background: #ffffff; color: var(--text-primary);
-      border: 1px solid var(--border-strong); padding: 13px 20px; font-size: 0.94rem; box-shadow: var(--shadow-xs);
+      border: 1.5px solid var(--border-strong); padding: 14px 20px; font-size: 0.96rem; box-shadow: var(--shadow-sm);
     }
-    .btn-google:hover { background: var(--surface-subtle); border-color: #94a3b8; }
-    .btn-outline { background: #fff; color: var(--text-secondary); border: 1px solid var(--border); }
-    .btn-outline:hover { background: var(--surface-subtle); color: var(--text-primary); }
-    .btn-success { background: #10b981; color: #fff; }
-    .btn-success:hover { background: #059669; }
+    .btn-google:hover { background: var(--surface-subtle); }
+    .btn-outline { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
+    .btn-outline:hover { background: var(--surface-subtle); }
+    .btn-success { background: #059669; color: #fff; }
     .hidden { display: none !important; }
 
-    /* ===== APLICAÇÃO INTERNA (ESTILO BIG TECH SAAS) ===== */
+    /* App Interno */
     .navbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-      margin-bottom: 16px; padding: 12px 18px;
-      background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px);
-      border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+      margin-bottom: 14px; padding: 12px 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
     }
-
     .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .user-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border-radius: 999px; background: var(--surface-subtle); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 500; color: var(--text-secondary);
+      border-radius: 999px; background: var(--surface-subtle); font-size: 0.84rem; font-weight: 600;
     }
-    .user-dot { width: 7px; height: 7px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18); }
+    .user-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; }
+    .plan-pill { padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; }
+    .plan-pill.free { background: var(--surface-subtle); color: var(--text-secondary); }
+    .plan-pill.pro { background: var(--accent-soft); color: var(--accent); }
 
-    .plan-pill {
-      display: inline-flex; align-items: center; padding: 4px 10px;
-      border-radius: 999px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-    }
-    .plan-pill.free { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    .plan-pill.pro { background: #eef2ff; color: #4f46e5; border: 1px solid #c7d2fe; }
-
-    /* MENU DE NAVEGAÇÃO DAS PÁGINAS INTERNAS */
     .app-nav {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 6px;
-      padding: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-xs);
-      margin-bottom: 22px;
+      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      margin-bottom: 20px; box-shadow: var(--shadow-sm);
     }
     .app-nav-btn {
-      flex: 0 0 auto;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-size: 0.86rem;
-      font-weight: 600;
-      padding: 9px 15px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      white-space: nowrap;
+      flex: 0 0 auto; border: none; background: transparent; color: var(--text-secondary);
+      font-size: 0.88rem; font-weight: 700; padding: 9px 15px; border-radius: 11px; cursor: pointer; white-space: nowrap;
     }
     .app-nav-btn:hover { background: var(--surface-subtle); color: var(--text-primary); }
-    .app-nav-btn.active { background: var(--brand); color: #ffffff; box-shadow: var(--shadow-sm); }
+    .app-nav-btn.active { background: linear-gradient(135deg, var(--accent), var(--cyan)); color: #fff; }
 
     .card {
-      background: var(--surface); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: var(--radius-xl);
-      padding: 32px; box-shadow: var(--shadow-md); margin-bottom: 24px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl);
+      padding: 30px; box-shadow: var(--shadow-md); margin-bottom: 22px;
     }
 
-    /* GRID DO DASHBOARD */
-    .dash-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-      margin-top: 20px;
-    }
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 16px; margin-top: 20px; }
     .dash-card {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .dash-card:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: var(--shadow-md); }
-    .dash-icon {
-      width: 40px; height: 40px; border-radius: 10px;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 1.15rem; font-weight: 800;
-    }
-    .dash-card p { margin: 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.5; }
-    .dash-link { font-size: 0.84rem; font-weight: 700; color: var(--accent); }
+    .dash-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .dash-icon { width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+    .dash-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); text-align: justify; text-justify: inter-word; }
+    .dash-link { font-size: 0.86rem; font-weight: 700; color: var(--accent); }
 
     .quota-banner {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 12px 16px; border-radius: var(--radius-md); margin-bottom: 20px;
-      background: var(--accent-soft); border: 1px solid rgba(79, 70, 229, 0.18);
-      font-size: 0.86rem; color: #312e81;
+      padding: 13px 16px; border-radius: var(--radius-md); margin-bottom: 20px;
+      background: var(--accent-soft); border: 1px solid rgba(37, 99, 235, 0.22); font-size: 0.9rem;
     }
     .quota-banner.blocked { background: var(--warning-bg); border-color: var(--warning-border); color: var(--warning-text); }
 
-    .game-badge {
-      display: inline-flex; padding: 4px 11px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 700; margin-bottom: 10px;
-    }
-    .game-badge.mega { background: var(--mega-soft); color: #047857; border: 1px solid #a7f3d0; }
-    .game-badge.loto { background: var(--loto-soft); color: #6d28d9; border: 1px solid #ddd6fe; }
+    .game-badge { display: inline-flex; padding: 4px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 10px; }
+    .game-badge.mega { background: var(--mega-soft); color: #047857; }
+    .game-badge.loto { background: var(--loto-soft); color: #5b21b6; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
-    label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
+    label { display: block; font-size: 0.84rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
     input {
       width: 100%; padding: 12px 14px; border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong); background: #fff; color: var(--text-primary);
-      font-size: 0.95rem; font-weight: 500; outline: none;
+      border: 1.5px solid var(--border-strong); background: var(--surface); color: var(--text-primary); font-size: 0.96rem;
     }
-    input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12); }
 
-    .jogos-grid { display: grid; gap: 12px; margin-top: 24px; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .jogos-grid { display: grid; gap: 12px; margin-top: 18px; }
     .jogo {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-      box-shadow: var(--shadow-xs);
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg);
+      padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
     }
-    .jogo-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; min-width: 72px; }
+    .jogo-label { font-size: 0.8rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; min-width: 72px; }
     .bola {
-      width: 40px; height: 40px; border-radius: 50%;
+      width: 42px; height: 42px; border-radius: 50%;
       background: linear-gradient(135deg, var(--mega-start), var(--mega-end));
-      color: #fff; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.92rem; box-shadow: 0 4px 10px rgba(16, 185, 129, 0.28);
+      color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 0.94rem;
     }
-    .bola.lotofacil { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); box-shadow: 0 4px 10px rgba(124, 58, 237, 0.28); }
+    .bola.lotofacil { background: linear-gradient(135deg, var(--loto-start), var(--loto-end)); }
 
-    /* ARTIGOS / GUIAS INTERNOS */
-    .guide-grid { display: grid; gap: 14px; margin-top: 20px; }
-    .guide-item {
-      background: var(--surface-solid);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-    }
-    .guide-item p { margin: 6px 0 0; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; }
+    .guide-grid { display: grid; gap: 14px; margin-top: 18px; }
+    .guide-item { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; }
+    .guide-item p { margin: 6px 0 0; font-size: 0.94rem; color: var(--text-secondary); text-align: justify; text-justify: inter-word; }
 
-    /* PLANOS PRO */
     .pricing-section {
-      background: linear-gradient(135deg, #09090b 0%, #1e1b4b 100%);
-      color: #ffffff;
-      border: 1px solid #312e81;
-      border-radius: var(--radius-xl);
-      padding: 32px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-md);
-    }
-    .pricing-badge {
-      display: inline-flex; padding: 4px 11px; border-radius: 999px;
-      background: rgba(79, 70, 229, 0.3); color: #c7d2fe;
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; margin-bottom: 10px;
+      background: linear-gradient(135deg, #0b1324 0%, #1e3a8a 100%);
+      color: #fff; border-radius: var(--radius-xl); padding: 32px; margin-bottom: 22px; box-shadow: var(--shadow-md);
     }
     .pricing-section h2 { color: #fff; }
-    .pricing-section > p { color: #cbd5e1; font-size: 0.93rem; line-height: 1.55; max-width: 720px; margin: 0 0 24px; }
+    .pricing-section > p { color: #dbeafe; text-align: justify; text-justify: inter-word; margin: 0 0 22px; }
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
     .plan-card {
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: var(--radius-lg); padding: 24px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
     }
-    .plan-card.featured { background: rgba(79, 70, 229, 0.22); border-color: #818cf8; }
-    .plan-name { font-size: 0.85rem; font-weight: 700; color: #e2e8f0; text-transform: uppercase; }
-    .plan-save { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #10b981; color: #fff; font-size: 0.68rem; font-weight: 700; }
-    .plan-price { font-size: 2rem; font-weight: 800; color: #fff; margin: 8px 0 6px; letter-spacing: -0.04em; }
-    .plan-price span { font-size: 0.9rem; font-weight: 500; color: #cbd5e1; }
-    .plan-desc { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; margin: 0; }
-    .pricing-footnote { margin-top: 18px; font-size: 0.78rem; color: #94a3b8; line-height: 1.5; }
+    .plan-card.featured { background: rgba(255, 255, 255, 0.16); border-color: #93c5fd; }
+    .plan-price { font-size: 2rem; font-weight: 800; margin: 8px 0; }
+    .plan-price span { font-size: 0.92rem; font-weight: 500; color: #dbeafe; }
+    .plan-desc { margin: 0; font-size: 0.9rem; color: #e2e8f0; text-align: justify; text-justify: inter-word; }
+    .pricing-footnote { margin-top: 18px; font-size: 0.82rem; color: #bfdbfe; text-align: justify; text-justify: inter-word; }
 
-    /* ADMIN */
-    .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
-    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .stat-box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
-    .stat-box .lbl { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; margin-bottom: 6px; }
-    .stat-box .num { font-size: 2rem; font-weight: 800; color: var(--text-primary); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-solid); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .stat-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
+    .stat-box .lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    .stat-box .num { font-size: 2rem; font-weight: 800; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-subtle); color: var(--text-muted); font-weight: 600; font-size: 0.74rem; text-transform: uppercase; }
-    .badge-count { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.82rem; }
-    .msg { margin-top: 14px; padding: 10px 14px; border-radius: var(--radius-md); font-size: 0.86rem; font-weight: 500; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    th { background: var(--surface-subtle); font-size: 0.76rem; text-transform: uppercase; color: var(--text-muted); }
+    .badge-count { padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 800; font-size: 0.82rem; }
+    .msg { margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-md); font-size: 0.9rem; font-weight: 600; background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
 
     .footer {
-      margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);
+      margin-top: auto; padding-top: 18px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; font-size: 0.8rem; color: var(--text-muted);
+      gap: 12px; font-size: 0.82rem; color: var(--text-muted);
     }
-    .footer strong { color: var(--text-primary); font-weight: 600; }
-    .footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-    .footer-right a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
-    .footer-right a:hover { color: var(--accent); }
-    .footer-badge { padding: 3px 9px; border-radius: 6px; background: var(--surface-subtle); border: 1px solid var(--border); font-weight: 600; font-size: 0.72rem; }
+    .footer-right { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .footer-right a { color: var(--text-secondary); text-decoration: none; font-weight: 600; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
   <div class="page-wrapper">
-    <!-- ==================== TELA DE LOGIN (FORA DA PLATAFORMA) ==================== -->
+    <div class="a11y-bar" role="region" aria-label="Controles de acessibilidade">
+      <span><strong>+18</strong> • Uso recreativo e responsável</span>
+      <div class="a11y-controls">
+        <button type="button" class="a11y-btn" id="btn-font-dec" aria-label="Diminuir tamanho da fonte">A-</button>
+        <button type="button" class="a11y-btn" id="btn-font-inc" aria-label="Aumentar tamanho da fonte">A+</button>
+        <button type="button" class="a11y-btn" id="btn-contrast" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
     <div id="login-screen" class="login-layout">
       <header class="login-topbar">
         <div class="brand">
-          <div class="brand-logo">LL</div>
+          <div class="brand-logo" aria-hidden="true">LL</div>
           <div class="brand-text">
             <span class="brand-name">LotoLab Tech</span>
             <span class="brand-sub">Analytics & Combinações</span>
           </div>
         </div>
-        <nav class="login-nav">
+        <nav class="login-nav" aria-label="Links rápidos">
           <a href="dicas-mega-sena.html">Dicas Mega-Sena</a>
           <a href="estatisticas-lotofacil.html">Guia Lotofácil</a>
           <a href="privacidade.html">Privacidade (LGPD)</a>
         </nav>
       </header>
 
-      <main class="login-card">
-        <div class="edition-pill">
-          <span class="edition-dot"></span>
-          Edição 2026 • Acesso Seguro
+      <main id="conteudo-principal" class="login-card">
+        <div class="pill-row">
+          <span class="edition-pill">Edição 2026 • Acesso Seguro</span>
+          <span class="age-pill">+18</span>
         </div>
 
         <h1>Inteligência para suas combinações.</h1>
-        <p class="subtitle">Plataforma de alta performance para geração de jogos da Mega-Sena e Lotofácil com autenticação Google.</p>
+        <p class="subtitle">Plataforma enxuta e interativa para geração de jogos da Mega-Sena e Lotofácil com autenticação Google, sem coleta de senha.</p>
 
         <div class="inspiration-note">
-          <strong>Comece grátis:</strong> todo usuário tem direito a <strong>3 combinações por mês</strong> (na Mega-Sena ou na Lotofácil). Nos planos Pro Mensal ou Anual, o acesso é <strong>ilimitado enquanto a assinatura estiver ativa</strong>. Aproveite este espaço de diversão com responsabilidade e dê o primeiro passo rumo a novos objetivos — assim como eu também busquei transformar a minha própria trajetória.
+          <strong>Comece grátis:</strong> todo usuário maior de 18 anos tem direito a <strong>3 combinações por mês</strong> (na Mega-Sena ou na Lotofácil). Nos planos Pro Mensal ou Anual, o acesso é <strong>ilimitado enquanto a assinatura estiver ativa</strong>. Jogue com responsabilidade e transforme planejamento em hábito.
         </div>
 
-        <button id="btn-login" class="btn btn-google">
-          <svg width="18" height="18" viewBox="0 0 24 24">
+        <button id="btn-login" class="btn btn-google" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
             <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
             <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
             <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
@@ -445,66 +428,61 @@
           </svg>
           Continuar com Google
         </button>
-        <div id="login-error" class="msg hidden"></div>
+        <div id="login-error" class="msg hidden" role="alert"></div>
 
         <div class="owner-tag">
-          © 2026 <strong>LotoLab Tech</strong> · Proprietário: <strong>Prof. Marcelo de Lara</strong>
+          © 2026 <strong>LotoLab Tech</strong> · Responsável: <strong>Marcelo D. L.</strong>
         </div>
       </main>
 
       <footer class="login-footer">
-        <div>© 2026 <strong>LotoLab Tech</strong>. Todos os direitos reservados.</div>
+        <div>© 2026 <strong>LotoLab Tech</strong> · Responsável: <strong>Marcelo D. L.</strong></div>
         <div class="footer-right">
           <a href="dicas-mega-sena.html">Dicas Mega-Sena</a>
           <a href="estatisticas-lotofacil.html">Guia Lotofácil</a>
-          <a href="privacidade.html">Política de Privacidade (LGPD)</a>
+          <a href="privacidade.html">Privacidade (LGPD)</a>
         </div>
       </footer>
     </div>
 
-    <!-- ==================== APLICAÇÃO PRINCIPAL (DENTRO DA PLATAFORMA) ==================== -->
+    <!-- APP INTERNO -->
     <div id="app-screen" class="hidden" style="display:flex; flex-direction:column; flex:1;">
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Barra superior">
         <div class="brand" style="cursor:pointer;" data-go="dashboard">
-          <div class="brand-logo">LL</div>
+          <div class="brand-logo" aria-hidden="true">LL</div>
           <div class="brand-text">
             <span class="brand-name">LotoLab Tech</span>
-            <span class="brand-sub">Prof. Marcelo de Lara • 2026</span>
+            <span class="brand-sub">Marcelo D. L. • 2026</span>
           </div>
         </div>
         <div class="nav-actions">
           <span id="plan-badge" class="plan-pill free">Plano Gratuito</span>
-          <span class="user-pill">
-            <span class="user-dot"></span>
-            <span id="user-display"></span>
-          </span>
-          <button id="btn-logout" class="btn btn-outline">Sair</button>
+          <span class="user-pill"><span class="user-dot" aria-hidden="true"></span><span id="user-display"></span></span>
+          <button id="btn-logout" class="btn btn-outline" type="button">Sair</button>
         </div>
       </nav>
 
-      <!-- NAVEGAÇÃO ENTRE PÁGINAS DISTINTAS -->
-      <nav class="app-nav" id="app-nav">
-        <button class="app-nav-btn active" data-view="dashboard">Visão Geral</button>
-        <button class="app-nav-btn" data-view="mega">Mega-Sena</button>
-        <button class="app-nav-btn" data-view="lotofacil">Lotofácil</button>
-        <button class="app-nav-btn" data-view="dicas-mega">Dicas Mega-Sena</button>
-        <button class="app-nav-btn" data-view="dicas-loto">Guia Lotofácil</button>
-        <button class="app-nav-btn" data-view="planos">Planos Pro</button>
-        <button class="app-nav-btn hidden" id="nav-admin" data-view="admin">Admin</button>
+      <nav class="app-nav" id="app-nav" aria-label="Seções da plataforma">
+        <button class="app-nav-btn active" data-view="dashboard" type="button">Visão Geral</button>
+        <button class="app-nav-btn" data-view="mega" type="button">Mega-Sena</button>
+        <button class="app-nav-btn" data-view="lotofacil" type="button">Lotofácil</button>
+        <button class="app-nav-btn" data-view="dicas-mega" type="button">Dicas Mega-Sena</button>
+        <button class="app-nav-btn" data-view="dicas-loto" type="button">Guia Lotofácil</button>
+        <button class="app-nav-btn" data-view="planos" type="button">Planos Pro</button>
+        <button class="app-nav-btn hidden" id="nav-admin" data-view="admin" type="button">Admin</button>
       </nav>
 
-      <!-- PÁGINA 1: VISÃO GERAL (DASHBOARD) -->
       <section id="view-dashboard" class="view-section">
         <div class="card">
-          <div class="edition-pill" style="margin-bottom:12px;">
-            <span class="edition-dot"></span>
-            Central LotoLab Tech • 2026
+          <div class="pill-row">
+            <span class="edition-pill">Central LotoLab Tech • 2026</span>
+            <span class="age-pill">+18</span>
           </div>
           <h2>Escolha o módulo que deseja acessar</h2>
-          <p class="subtitle" style="margin-bottom:0;">Cada modalidade e guia estratégico possui uma página dedicada para uma experiência limpa, rápida e organizada.</p>
+          <p class="subtitle">Navegação direta entre geradores, guias estratégicos e assinatura Pro, sem poluição visual.</p>
 
           <div class="dash-grid">
-            <div class="dash-card" data-go="mega">
+            <div class="dash-card" data-go="mega" role="button" tabindex="0">
               <div>
                 <div class="dash-icon" style="background:var(--mega-soft); color:#047857;">06</div>
                 <h3 style="margin-top:12px;">Gerador Mega-Sena</h3>
@@ -513,27 +491,27 @@
               <span class="dash-link">Abrir gerador →</span>
             </div>
 
-            <div class="dash-card" data-go="lotofacil">
+            <div class="dash-card" data-go="lotofacil" role="button" tabindex="0">
               <div>
-                <div class="dash-icon" style="background:var(--loto-soft); color:#6d28d9;">15</div>
+                <div class="dash-icon" style="background:var(--loto-soft); color:#5b21b6;">15</div>
                 <h3 style="margin-top:12px;">Gerador Lotofácil</h3>
                 <p>Gere combinações equilibradas de 15 dezenas entre 01 e 25 em segundos.</p>
               </div>
               <span class="dash-link">Abrir gerador →</span>
             </div>
 
-            <div class="dash-card" data-go="dicas-mega">
+            <div class="dash-card" data-go="dicas-mega" role="button" tabindex="0">
               <div>
-                <div class="dash-icon" style="background:#f1f5f9; color:#0f172a;">MS</div>
+                <div class="dash-icon" style="background:var(--accent-soft); color:var(--accent);">MS</div>
                 <h3 style="margin-top:12px;">Dicas Mega-Sena</h3>
                 <p>Estratégias práticas de equilíbrio entre pares, ímpares e distribuição no volante.</p>
               </div>
               <span class="dash-link">Ler guia →</span>
             </div>
 
-            <div class="dash-card" data-go="dicas-loto">
+            <div class="dash-card" data-go="dicas-loto" role="button" tabindex="0">
               <div>
-                <div class="dash-icon" style="background:#f1f5f9; color:#0f172a;">LF</div>
+                <div class="dash-icon" style="background:var(--accent-soft); color:var(--accent);">LF</div>
                 <h3 style="margin-top:12px;">Guia Lotofácil</h3>
                 <p>Orientações para organizar suas 15 dezenas evitando padrões repetitivos.</p>
               </div>
@@ -543,7 +521,6 @@
         </div>
       </section>
 
-      <!-- PÁGINA 2: GERADOR MEGA-SENA -->
       <section id="view-mega" class="view-section hidden">
         <div class="card">
           <span class="game-badge mega">Mega-Sena • 6 dezenas (01 a 60)</span>
@@ -551,8 +528,8 @@
           <p class="subtitle">Informe o número do concurso e a data do sorteio para gerar suas combinações.</p>
 
           <div class="quota-banner js-quota-banner">
-            <span class="js-quota-text"><strong>Plano Gratuito:</strong> você tem direito a <strong>1 geração mensal gratuita</strong> (3 combinações na Mega-Sena ou Lotofácil).</span>
-            <a href="#planos" data-go="planos" style="color:inherit; font-weight:700; text-decoration:underline; white-space:nowrap;">Conhecer planos Pro</a>
+            <span class="js-quota-text"><strong>Plano Gratuito:</strong> 1 geração mensal gratuita (3 combinações).</span>
+            <a href="#planos" data-go="planos" style="color:inherit; font-weight:700; text-decoration:underline;">Conhecer planos Pro</a>
           </div>
 
           <div class="form-grid">
@@ -566,13 +543,16 @@
             </div>
           </div>
 
-          <button id="btn-gerar-mega" class="btn btn-mega">Gerar 3 Combinações da Mega-Sena</button>
-          <div id="mega-msg" class="msg hidden"></div>
-          <div id="mega-resultado" class="jogos-grid"></div>
+          <div class="result-actions" style="margin-top:0;">
+            <button id="btn-gerar-mega" class="btn btn-mega" type="button">Gerar 3 Combinações da Mega-Sena</button>
+            <button id="btn-copiar-mega" class="btn btn-outline hidden" type="button">Copiar jogos</button>
+            <button id="btn-limpar-mega" class="btn btn-outline hidden" type="button">Limpar</button>
+          </div>
+          <div id="mega-msg" class="msg hidden" role="alert"></div>
+          <div id="mega-resultado" class="jogos-grid" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- PÁGINA 3: GERADOR LOTOFÁCIL -->
       <section id="view-lotofacil" class="view-section hidden">
         <div class="card">
           <span class="game-badge loto">Lotofácil • 15 dezenas (01 a 25)</span>
@@ -580,8 +560,8 @@
           <p class="subtitle">Informe o número do concurso e a data do sorteio para gerar suas combinações.</p>
 
           <div class="quota-banner js-quota-banner">
-            <span class="js-quota-text"><strong>Plano Gratuito:</strong> você tem direito a <strong>1 geração mensal gratuita</strong> (3 combinações na Mega-Sena ou Lotofácil).</span>
-            <a href="#planos" data-go="planos" style="color:inherit; font-weight:700; text-decoration:underline; white-space:nowrap;">Conhecer planos Pro</a>
+            <span class="js-quota-text"><strong>Plano Gratuito:</strong> 1 geração mensal gratuita (3 combinações).</span>
+            <a href="#planos" data-go="planos" style="color:inherit; font-weight:700; text-decoration:underline;">Conhecer planos Pro</a>
           </div>
 
           <div class="form-grid">
@@ -595,19 +575,21 @@
             </div>
           </div>
 
-          <button id="btn-gerar-loto" class="btn btn-loto">Gerar 3 Combinações da Lotofácil</button>
-          <div id="loto-msg" class="msg hidden"></div>
-          <div id="loto-resultado" class="jogos-grid"></div>
+          <div class="result-actions" style="margin-top:0;">
+            <button id="btn-gerar-loto" class="btn btn-loto" type="button">Gerar 3 Combinações da Lotofácil</button>
+            <button id="btn-copiar-loto" class="btn btn-outline hidden" type="button">Copiar jogos</button>
+            <button id="btn-limpar-loto" class="btn btn-outline hidden" type="button">Limpar</button>
+          </div>
+          <div id="loto-msg" class="msg hidden" role="alert"></div>
+          <div id="loto-resultado" class="jogos-grid" aria-live="polite"></div>
         </div>
       </section>
 
-      <!-- PÁGINA 4: DICAS MEGA-SENA (INTERNA) -->
       <section id="view-dicas-mega" class="view-section hidden">
         <div class="card">
           <span class="game-badge mega">Guia Estratégico • Mega-Sena</span>
           <h2>Dicas e Estratégias para a Mega-Sena</h2>
           <p class="subtitle">Orientações práticas para organizar suas apostas com inteligência e responsabilidade.</p>
-
           <div class="guide-grid">
             <div class="guide-item">
               <h3>1. Evite limitar suas dezenas de 01 a 31</h3>
@@ -619,24 +601,21 @@
             </div>
             <div class="guide-item">
               <h3>3. Planeje seus jogos com responsabilidade</h3>
-              <p>O LotoLab Tech é uma ferramenta de organização e diversão consciente. Defina um orçamento mensal e aproveite suas gerações com tranquilidade.</p>
+              <p>O LotoLab Tech é uma ferramenta de organização e diversão consciente para maiores de 18 anos. Defina um orçamento mensal e aproveite suas gerações com tranquilidade.</p>
             </div>
           </div>
-
-          <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
-            <button class="btn btn-mega" data-go="mega">Ir para o Gerador Mega-Sena →</button>
+          <div class="result-actions">
+            <button class="btn btn-mega" data-go="mega" type="button">Ir para o Gerador Mega-Sena →</button>
             <a class="btn btn-outline" href="dicas-mega-sena.html" target="_blank" rel="noopener noreferrer">Abrir versão pública (SEO)</a>
           </div>
         </div>
       </section>
 
-      <!-- PÁGINA 5: GUIA LOTOFÁCIL (INTERNA) -->
       <section id="view-dicas-loto" class="view-section hidden">
         <div class="card">
           <span class="game-badge loto">Guia Estratégico • Lotofácil</span>
           <h2>Guia de Combinações para a Lotofácil</h2>
           <p class="subtitle">Como distribuir melhor suas 15 dezenas em um volante de 25 números.</p>
-
           <div class="guide-grid">
             <div class="guide-item">
               <h3>1. Equilíbrio entre pares e ímpares</h3>
@@ -651,61 +630,39 @@
               <p>Com os planos Pro Mensal ou Anual você gera combinações ilimitadas enquanto sua assinatura estiver ativa, facilitando a organização de grupos e bolões.</p>
             </div>
           </div>
-
-          <div style="margin-top:24px; display:flex; flex-wrap:wrap; gap:12px;">
-            <button class="btn btn-loto" data-go="lotofacil">Ir para o Gerador Lotofácil →</button>
+          <div class="result-actions">
+            <button class="btn btn-loto" data-go="lotofacil" type="button">Ir para o Gerador Lotofácil →</button>
             <a class="btn btn-outline" href="estatisticas-lotofacil.html" target="_blank" rel="noopener noreferrer">Abrir versão pública (SEO)</a>
           </div>
         </div>
       </section>
 
-      <!-- PÁGINA 6: PLANOS PRO (MERCADO PAGO) -->
       <section id="view-planos" class="view-section hidden">
         <div class="pricing-section">
-          <span class="pricing-badge">Planos LotoLab Tech Pro • 2026</span>
           <h2>Acesso ilimitado enquanto você for assinante</h2>
-          <p>
-            No plano gratuito você aproveita <strong>3 combinações por mês</strong> (na Mega-Sena ou na Lotofácil).
-            Ao assinar um dos planos Pro abaixo via <strong>Mercado Pago</strong>, você libera a geração <strong>ilimitada de combinações durante todo o período em que sua assinatura estiver ativa</strong>.
-            Encare cada jogo como um momento de diversão consciente e planejamento — foi com foco e responsabilidade que também mudei a minha história.
-          </p>
-
+          <p>No plano gratuito você aproveita 3 combinações por mês (na Mega-Sena ou na Lotofácil). Ao assinar um dos planos Pro via Mercado Pago, você libera a geração ilimitada durante todo o período em que sua assinatura estiver ativa.</p>
           <div class="pricing-grid">
             <div class="plan-card">
               <div>
-                <div class="plan-name">Plano Pro Mensal</div>
+                <div style="font-size:0.86rem; font-weight:800; text-transform:uppercase;">Plano Pro Mensal</div>
                 <div class="plan-price">R$ 19,99 <span>/ mês</span></div>
-                <p class="plan-desc">
-                  <strong>Acesso ilimitado enquanto assinante:</strong> gere combinações na Mega-Sena e na Lotofácil sem o limite mensal do plano gratuito durante todo o mês ativo da sua assinatura.
-                </p>
+                <p class="plan-desc">Acesso ilimitado na Mega-Sena e na Lotofácil durante todo o mês ativo da assinatura.</p>
               </div>
-              <a href="https://mpago.la/1a7DGgD" target="_blank" rel="noopener noreferrer" class="btn btn-mp">
-                Assinar Mensal • Mercado Pago
-              </a>
+              <a href="https://mpago.la/1a7DGgD" target="_blank" rel="noopener noreferrer" class="btn btn-mp">Assinar Mensal • Mercado Pago</a>
             </div>
-
             <div class="plan-card featured">
               <div>
-                <div class="plan-name">Plano Pro Anual <span class="plan-save">Mais vantajoso</span></div>
+                <div style="font-size:0.86rem; font-weight:800; text-transform:uppercase;">Plano Pro Anual</div>
                 <div class="plan-price">R$ 99,99 <span>/ ano</span></div>
-                <p class="plan-desc">
-                  <strong>Acesso ilimitado enquanto assinante:</strong> um ano inteiro de gerações ilimitadas por menos de <strong>R$ 8,34 por mês</strong> enquanto sua assinatura anual permanecer ativa.
-                </p>
+                <p class="plan-desc">Um ano inteiro de gerações ilimitadas (menos de R$ 8,34/mês) enquanto a assinatura anual permanecer ativa.</p>
               </div>
-              <a href="https://mpago.la/1FbnN4z" target="_blank" rel="noopener noreferrer" class="btn btn-mp-dark">
-                Assinar Anual • Mercado Pago
-              </a>
+              <a href="https://mpago.la/1FbnN4z" target="_blank" rel="noopener noreferrer" class="btn btn-mp-dark">Assinar Anual • Mercado Pago</a>
             </div>
           </div>
-
-          <div class="pricing-footnote">
-            O acesso ilimitado dos planos Pro Mensal e Anual permanece ativo exclusivamente <strong>enquanto a assinatura estiver vigente</strong>. Pagamentos processados com segurança pelo <strong>Mercado Pago / Mercado Livre</strong> (Pix, cartão de crédito ou saldo).
-            Jogue com responsabilidade: o LotoLab Tech é uma ferramenta tecnológica de geração de combinações e não garante premiações em concursos oficiais.
-          </div>
+          <div class="pricing-footnote">Pagamentos processados pelo Mercado Pago. Ferramenta recreativa (+18); não garante premiações em concursos oficiais.</div>
         </div>
       </section>
 
-      <!-- PÁGINA 7: ADMIN (APENAS mmapdl@gmail.com) -->
       <section id="view-admin" class="view-section hidden">
         <div class="card">
           <div class="panel-header">
@@ -714,56 +671,63 @@
               <p class="subtitle" style="margin:0;">Monitoramento de acessos exclusivo para <strong>mmapdl@gmail.com</strong></p>
             </div>
             <div class="nav-actions">
-              <button id="btn-atualizar-relatorio" class="btn btn-outline">Atualizar</button>
-              <button id="btn-exportar-csv" class="btn btn-success">Exportar CSV</button>
+              <button id="btn-atualizar-relatorio" class="btn btn-outline" type="button">Atualizar</button>
+              <button id="btn-exportar-csv" class="btn btn-success" type="button">Exportar CSV</button>
             </div>
           </div>
-
           <div class="stats-row">
-            <div class="stat-box">
-              <div class="lbl">Usuários únicos</div>
-              <div class="num" id="stat-usuarios">0</div>
-            </div>
-            <div class="stat-box">
-              <div class="lbl">Total de acessos</div>
-              <div class="num" id="stat-acessos">0</div>
-            </div>
+            <div class="stat-box"><div class="lbl">Usuários únicos</div><div class="num" id="stat-usuarios">0</div></div>
+            <div class="stat-box"><div class="lbl">Total de acessos</div><div class="num" id="stat-acessos">0</div></div>
           </div>
-
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Nome</th>
-                  <th>E-mail</th>
-                  <th>Qtd. Acessos</th>
-                  <th>Último Acesso</th>
-                </tr>
+                <tr><th>Nome</th><th>E-mail</th><th>Qtd. Acessos</th><th>Último Acesso</th></tr>
               </thead>
               <tbody id="tabela-acessos">
                 <tr><td colspan="4" style="color:var(--text-muted);">Clique em "Atualizar" para carregar.</td></tr>
               </tbody>
             </table>
           </div>
-          <div id="admin-msg" class="msg hidden"></div>
+          <div id="admin-msg" class="msg hidden" role="alert"></div>
         </div>
       </section>
 
-      <!-- RODAPÉ INTERNO LIMPO -->
       <footer class="footer">
-        <div>© 2026 <strong>LotoLab Tech</strong>. Todos os direitos reservados.</div>
+        <div>© 2026 <strong>LotoLab Tech</strong> · Responsável: <strong>Marcelo D. L.</strong></div>
         <div class="footer-right">
           <a href="privacidade.html">Política de Privacidade (LGPD)</a>
-          <span>Proprietário: <strong>Prof. Marcelo de Lara</strong></span>
-          <span class="footer-badge">2026</span>
+          <span>+18</span>
         </div>
       </footer>
     </div>
   </div>
 
-  <!-- LÓGICA DA APLICAÇÃO -->
   <script>
     (function () {
+      // Acessibilidade (fonte e alto contraste)
+      let fontScale = Number(localStorage.getItem('lotolab_font') || '1') || 1;
+      function aplicarFonte() {
+        fontScale = Math.min(1.25, Math.max(0.9, Number(fontScale.toFixed(2))));
+        document.documentElement.style.setProperty('--font-scale', String(fontScale));
+        localStorage.setItem('lotolab_font', String(fontScale));
+      }
+      aplicarFonte();
+
+      document.getElementById('btn-font-dec').addEventListener('click', () => { fontScale -= 0.05; aplicarFonte(); });
+      document.getElementById('btn-font-inc').addEventListener('click', () => { fontScale += 0.05; aplicarFonte(); });
+
+      const btnContrast = document.getElementById('btn-contrast');
+      if (localStorage.getItem('lotolab_hc') === '1') {
+        document.body.classList.add('high-contrast');
+        btnContrast.setAttribute('aria-pressed', 'true');
+      }
+      btnContrast.addEventListener('click', () => {
+        const ativo = document.body.classList.toggle('high-contrast');
+        btnContrast.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        localStorage.setItem('lotolab_hc', ativo ? '1' : '0');
+      });
+
       const _c = {
         u: atob('aHR0cHM6Ly93cW5yY2p2ZWxsdm9uaG5tcWtydC5zdXBhYmFzZS5jbw=='),
         k: atob('c2JfcHVibGlzaGFibGVfT0hNR3VVeFpZNWZNOUlIR2RnNnAyUV9xWmlhMTFfdw=='),
@@ -771,97 +735,59 @@
       };
       const _sb = window.supabase.createClient(_c.u, _c.k);
 
-      let _r = [];
-      let _user = null;
-      let _isPro = false;
+      let _r = [], _user = null, _isPro = false;
+      const ultimosJogos = { mega: [], lotofacil: [] };
 
       const _$ = id => document.getElementById(id);
-      const _ls = _$('login-screen');
-      const _as = _$('app-screen');
-      const _le = _$('login-error');
-      const _ud = _$('user-display');
-      const _na = _$('nav-admin');
-      const _am = _$('admin-msg');
-      const _ta = _$('tabela-acessos');
-      const _pb = _$('plan-badge');
+      const _ls = _$('login-screen'), _as = _$('app-screen'), _le = _$('login-error');
+      const _ud = _$('user-display'), _na = _$('nav-admin'), _am = _$('admin-msg'), _ta = _$('tabela-acessos'), _pb = _$('plan-badge');
 
-      // Navegação entre páginas internas
       function _goTo(view) {
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
         const target = _$('view-' + view);
         if (target) target.classList.remove('hidden');
-
-        document.querySelectorAll('.app-nav-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.view === view);
-        });
-
+        document.querySelectorAll('.app-nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.view === view));
         if (view === 'admin' && _user && _user.email === _c.a) _cr();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      document.querySelectorAll('[data-view]').forEach(btn => {
-        btn.addEventListener('click', () => _goTo(btn.dataset.view));
-      });
+      document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => _goTo(btn.dataset.view)));
       document.querySelectorAll('[data-go]').forEach(el => {
-        el.addEventListener('click', e => {
-          e.preventDefault();
-          _goTo(el.dataset.go);
-        });
+        el.addEventListener('click', e => { e.preventDefault(); _goTo(el.dataset.go); });
+        if (el.classList.contains('dash-card')) {
+          el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _goTo(el.dataset.go); } });
+        }
       });
 
-      // Controle mensal do plano gratuito (1 geração = 3 combinações/mês)
-      function _mesAtual() {
-        const d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-      }
-      function _quotaKey() {
-        return 'lotolab_free_' + (_user ? _user.id : 'anon') + '_' + _mesAtual();
-      }
-      function _jaUsouNoMes() {
-        return localStorage.getItem(_quotaKey()) === '1';
-      }
+      const _mesAtual = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); };
+      const _quotaKey = () => 'lotolab_free_' + (_user ? _user.id : 'anon') + '_' + _mesAtual();
+      const _jaUsouNoMes = () => localStorage.getItem(_quotaKey()) === '1';
+
       function _atualizarUIPlano() {
         const banners = document.querySelectorAll('.js-quota-banner');
         const texts = document.querySelectorAll('.js-quota-text');
-        const btnMega = _$('btn-gerar-mega');
-        const btnLoto = _$('btn-gerar-loto');
-
+        const btnMega = _$('btn-gerar-mega'), btnLoto = _$('btn-gerar-loto');
         if (_isPro) {
-          _pb.textContent = 'Plano Pro Ativo';
-          _pb.className = 'plan-pill pro';
+          _pb.textContent = 'Plano Pro Ativo'; _pb.className = 'plan-pill pro';
           banners.forEach(b => b.className = 'quota-banner js-quota-banner');
-          texts.forEach(t => t.innerHTML = '<strong>Plano Pro ativo:</strong> seu acesso é <strong>ilimitado enquanto sua assinatura estiver vigente</strong>.');
-          btnMega.disabled = false;
-          btnLoto.disabled = false;
-          return;
+          texts.forEach(t => t.innerHTML = '<strong>Plano Pro ativo:</strong> acesso ilimitado enquanto a assinatura estiver vigente.');
+          btnMega.disabled = false; btnLoto.disabled = false; return;
         }
-
-        _pb.textContent = 'Plano Gratuito';
-        _pb.className = 'plan-pill free';
-        if (_jaUsouNoMes()) {
-          banners.forEach(b => b.className = 'quota-banner blocked js-quota-banner');
-          texts.forEach(t => t.innerHTML = '<strong>Limite mensal atingido:</strong> você já utilizou suas <strong>3 combinações gratuitas</strong> deste mês. Assine o Plano Pro para ter acesso ilimitado enquanto for assinante!');
-          btnMega.disabled = true;
-          btnLoto.disabled = true;
-        } else {
-          banners.forEach(b => b.className = 'quota-banner js-quota-banner');
-          texts.forEach(t => t.innerHTML = '<strong>Plano Gratuito:</strong> você tem direito a <strong>1 geração mensal gratuita</strong> (3 combinações na Mega-Sena ou Lotofácil).');
-          btnMega.disabled = false;
-          btnLoto.disabled = false;
-        }
+        _pb.textContent = 'Plano Gratuito'; _pb.className = 'plan-pill free';
+        const bloqueado = _jaUsouNoMes();
+        banners.forEach(b => b.className = bloqueado ? 'quota-banner blocked js-quota-banner' : 'quota-banner js-quota-banner');
+        texts.forEach(t => t.innerHTML = bloqueado
+          ? '<strong>Limite mensal atingido:</strong> você já usou suas 3 combinações gratuitas deste mês.'
+          : '<strong>Plano Gratuito:</strong> 1 geração mensal gratuita (3 combinações).');
+        btnMega.disabled = bloqueado; btnLoto.disabled = bloqueado;
       }
 
       async function _verificarPlanoPro(user) {
         if (user.email === _c.a) return true;
-        try {
-          const { data } = await _sb.from('assinaturas').select('plano').eq('user_id', user.id).maybeSingle();
-          return data && data.plano === 'pro';
-        } catch (_) {
-          return false;
-        }
+        try { const { data } = await _sb.from('assinaturas').select('plano').eq('user_id', user.id).maybeSingle(); return data && data.plano === 'pro'; }
+        catch (_) { return false; }
       }
 
-      // Máscara automática de data (DD/MM/AAAA)
       document.querySelectorAll('.js-date-mask').forEach(inp => {
         inp.addEventListener('input', e => {
           let v = e.target.value.replace(/\D/g, '').slice(0, 8);
@@ -870,81 +796,59 @@
         });
       });
 
-      // Login / Logout
       _$('btn-login').addEventListener('click', async () => {
         _le.classList.add('hidden');
-        const { error } = await _sb.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: location.origin + location.pathname }
-        });
-        if (error) {
-          _le.textContent = 'Erro ao iniciar login: ' + error.message;
-          _le.classList.remove('hidden');
-        }
+        const { error } = await _sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+        if (error) { _le.textContent = 'Erro ao iniciar login: ' + error.message; _le.classList.remove('hidden'); }
       });
 
-      _$('btn-logout').addEventListener('click', async () => {
-        sessionStorage.clear();
-        await _sb.auth.signOut();
-        location.reload();
-      });
+      _$('btn-logout').addEventListener('click', async () => { sessionStorage.clear(); await _sb.auth.signOut(); location.reload(); });
 
-      // Gerador reutilizável para páginas separadas
-      const _gn = (q, m) => {
-        const s = new Set();
-        while (s.size < q) s.add(Math.floor(Math.random() * m) + 1);
-        return Array.from(s).sort((a, b) => a - b);
-      };
+      const _gn = (q, m) => { const s = new Set(); while (s.size < q) s.add(Math.floor(Math.random() * m) + 1); return Array.from(s).sort((a, b) => a - b); };
 
-      function _gerarPara(tipo, inputConcursoId, inputDataId, msgId, resultId) {
-        const c = _$(inputConcursoId).value.trim();
-        const d = _$(inputDataId).value.trim();
-        const m = _$(msgId);
-        const ct = _$(resultId);
-
-        if (!_isPro && _jaUsouNoMes()) {
-          m.textContent = 'Seu limite gratuito de 3 combinações neste mês já foi utilizado. Acesse "Planos Pro" para ter acesso ilimitado enquanto for assinante.';
-          m.classList.remove('hidden');
-          return;
-        }
-        if (!c || d.length < 10) {
-          m.textContent = 'Preencha o número do concurso e a data completa (DD/MM/AAAA).';
-          m.classList.remove('hidden');
-          return;
-        }
-
-        m.classList.add('hidden');
-        ct.innerHTML = '';
-        const q = tipo === 'mega' ? 6 : 15;
-        const mx = tipo === 'mega' ? 60 : 25;
-
+      function _gerarPara(tipo, cId, dId, mId, rId, copyId, clearId) {
+        const c = _$(cId).value.trim(), d = _$(dId).value.trim(), m = _$(mId), ct = _$(rId);
+        if (!_isPro && _jaUsouNoMes()) { m.textContent = 'Limite mensal atingido. Acesse "Planos Pro" para liberar o uso ilimitado.'; m.classList.remove('hidden'); return; }
+        if (!c || d.length < 10) { m.textContent = 'Preencha o número do concurso e a data completa (DD/MM/AAAA).'; m.classList.remove('hidden'); return; }
+        m.classList.add('hidden'); ct.innerHTML = '';
+        const q = tipo === 'mega' ? 6 : 15, mx = tipo === 'mega' ? 60 : 25;
+        ultimosJogos[tipo] = [];
         for (let i = 1; i <= 3; i++) {
           const ns = _gn(q, mx);
-          const dv = document.createElement('div');
-          dv.className = 'jogo';
-          const lb = document.createElement('span');
-          lb.className = 'jogo-label';
-          lb.textContent = 'Jogo ' + i;
-          dv.appendChild(lb);
+          ultimosJogos[tipo].push('Jogo ' + i + ': ' + ns.map(n => String(n).padStart(2, '0')).join(' - '));
+          const dv = document.createElement('div'); dv.className = 'jogo';
+          const lb = document.createElement('span'); lb.className = 'jogo-label'; lb.textContent = 'Jogo ' + i; dv.appendChild(lb);
           ns.forEach(n => {
             const sp = document.createElement('span');
             sp.className = tipo === 'lotofacil' ? 'bola lotofacil' : 'bola';
+            sp.setAttribute('aria-label', 'Dezena ' + String(n).padStart(2, '0'));
             sp.textContent = String(n).padStart(2, '0');
             dv.appendChild(sp);
           });
           ct.appendChild(dv);
         }
-
-        if (!_isPro) {
-          localStorage.setItem(_quotaKey(), '1');
-          _atualizarUIPlano();
-        }
+        _$(copyId).classList.remove('hidden'); _$(clearId).classList.remove('hidden');
+        if (!_isPro) { localStorage.setItem(_quotaKey(), '1'); _atualizarUIPlano(); }
       }
 
-      _$('btn-gerar-mega').addEventListener('click', () => _gerarPara('mega', 'mega-concurso', 'mega-data', 'mega-msg', 'mega-resultado'));
-      _$('btn-gerar-loto').addEventListener('click', () => _gerarPara('lotofacil', 'loto-concurso', 'loto-data', 'loto-msg', 'loto-resultado'));
+      function bindAux(tipo, rId, copyId, clearId, mId) {
+        _$(copyId).addEventListener('click', async () => {
+          if (!ultimosJogos[tipo].length) return;
+          await navigator.clipboard.writeText(ultimosJogos[tipo].join('\n'));
+          _$(copyId).textContent = 'Copiado!';
+          setTimeout(() => { _$(copyId).textContent = 'Copiar jogos'; }, 1600);
+        });
+        _$(clearId).addEventListener('click', () => {
+          ultimosJogos[tipo] = []; _$(rId).innerHTML = ''; _$(mId).classList.add('hidden');
+          _$(copyId).classList.add('hidden'); _$(clearId).classList.add('hidden');
+        });
+      }
 
-      // Registro de acesso
+      _$('btn-gerar-mega').addEventListener('click', () => _gerarPara('mega', 'mega-concurso', 'mega-data', 'mega-msg', 'mega-resultado', 'btn-copiar-mega', 'btn-limpar-mega'));
+      _$('btn-gerar-loto').addEventListener('click', () => _gerarPara('lotofacil', 'loto-concurso', 'loto-data', 'loto-msg', 'loto-resultado', 'btn-copiar-loto', 'btn-limpar-loto'));
+      bindAux('mega', 'mega-resultado', 'btn-copiar-mega', 'btn-limpar-mega', 'mega-msg');
+      bindAux('lotofacil', 'loto-resultado', 'btn-copiar-loto', 'btn-limpar-loto', 'loto-msg');
+
       async function _ra(u) {
         const k = 'ar_' + u.id;
         if (sessionStorage.getItem(k)) return;
@@ -953,74 +857,37 @@
         if (!error) sessionStorage.setItem(k, '1');
       }
 
-      // Relatório Admin
       async function _cr() {
-        _am.classList.add('hidden');
-        _ta.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Carregando...</td></tr>';
+        _am.classList.add('hidden'); _ta.innerHTML = '<tr><td colspan="4">Carregando...</td></tr>';
         const { data, error } = await _sb.from('acessos_usuarios').select('email, nome, criado_em').order('criado_em', { ascending: false });
-        if (error) {
-          _ta.innerHTML = '<tr><td colspan="4" style="color:var(--danger);">Erro ao carregar dados.</td></tr>';
-          _am.textContent = 'Erro: ' + error.message;
-          _am.classList.remove('hidden');
-          return;
-        }
+        if (error) { _ta.innerHTML = '<tr><td colspan="4">Erro ao carregar dados.</td></tr>'; _am.textContent = 'Erro: ' + error.message; _am.classList.remove('hidden'); return; }
         const mp = new Map();
         (data || []).forEach(w => {
           if (!mp.has(w.email)) mp.set(w.email, { nome: w.nome || 'Sem nome', email: w.email, total: 0, ultimo: w.criado_em });
-          const it = mp.get(w.email);
-          it.total += 1;
+          const it = mp.get(w.email); it.total += 1;
           if (new Date(w.criado_em) > new Date(it.ultimo)) it.ultimo = w.criado_em;
         });
         _r = Array.from(mp.values()).sort((a, b) => b.total - a.total);
-        _$('stat-usuarios').textContent = _r.length;
-        _$('stat-acessos').textContent = (data || []).length;
-        if (!_r.length) {
-          _ta.innerHTML = '<tr><td colspan="4" style="color:var(--text-muted);">Nenhum acesso registrado ainda.</td></tr>';
-          return;
-        }
-        _ta.innerHTML = _r.map(it => `
-          <tr>
-            <td><strong>${it.nome}</strong></td>
-            <td style="color:var(--text-secondary);">${it.email}</td>
-            <td><span class="badge-count">${it.total}</span></td>
-            <td style="color:var(--text-secondary);">${new Date(it.ultimo).toLocaleString('pt-BR')}</td>
-          </tr>
-        `).join('');
+        _$('stat-usuarios').textContent = _r.length; _$('stat-acessos').textContent = (data || []).length;
+        _ta.innerHTML = _r.length ? _r.map(it => `<tr><td><strong>${it.nome}</strong></td><td>${it.email}</td><td><span class="badge-count">${it.total}</span></td><td>${new Date(it.ultimo).toLocaleString('pt-BR')}</td></tr>`).join('') : '<tr><td colspan="4">Nenhum acesso registrado ainda.</td></tr>';
       }
 
       _$('btn-atualizar-relatorio').addEventListener('click', _cr);
       _$('btn-exportar-csv').addEventListener('click', () => {
-        if (!_r.length) { alert('Não há dados para exportar.'); return; }
-        const ls = ['Nome,Email,Total_Acessos,Ultimo_Acesso'];
-        _r.forEach(it => {
-          const df = new Date(it.ultimo).toLocaleString('pt-BR').replace(',', '');
-          ls.push(`"${it.nome.replace(/"/g, '""')}","${it.email}",${it.total},"${df}"`);
-        });
+        if (!_r.length) return;
+        const ls = ['Nome,Email,Total_Acessos,Ultimo_Acesso', ..._r.map(it => `"${it.nome.replace(/"/g, '""')}","${it.email}",${it.total},"${new Date(it.ultimo).toLocaleString('pt-BR').replace(',', '')}"`)];
         const b = new Blob([ls.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const ur = URL.createObjectURL(b);
-        const el = document.createElement('a');
-        el.href = ur;
-        el.download = 'relatorio-acessos-lotolab-2026.csv';
-        el.click();
-        URL.revokeObjectURL(ur);
+        const ur = URL.createObjectURL(b); const el = document.createElement('a'); el.href = ur; el.download = 'relatorio-acessos-lotolab-2026.csv'; el.click(); URL.revokeObjectURL(ur);
       });
 
-      // Inicialização
       (async () => {
         const { data: { session } } = await _sb.auth.getSession();
         if (session && session.user) {
-          _user = session.user;
-          _ls.classList.add('hidden');
-          _as.classList.remove('hidden');
+          _user = session.user; _ls.classList.add('hidden'); _as.classList.remove('hidden');
           _ud.textContent = _user.user_metadata?.full_name || _user.email;
           if (_user.email === _c.a) _na.classList.remove('hidden');
-          _isPro = await _verificarPlanoPro(_user);
-          _atualizarUIPlano();
-          await _ra(_user);
-        } else {
-          _ls.classList.remove('hidden');
-          _as.classList.add('hidden');
-        }
+          _isPro = await _verificarPlanoPro(_user); _atualizarUIPlano(); await _ra(_user);
+        } else { _ls.classList.remove('hidden'); _as.classList.add('hidden'); }
       })();
     })();
   </script>
