@@ -337,12 +337,12 @@
     /* Formulários */
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
     label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
-    input {
+    input, select {
       width: 100%; padding: 13px 16px; border-radius: var(--radius-md);
       border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--text-primary);
       font-size: 0.96rem; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    input:focus {
+    input:focus, select:focus {
       outline: none; background: var(--surface); border-color: var(--accent);
       box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
     }
@@ -395,7 +395,7 @@
       padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow-lg);
     }
     .pricing-section > p { color: rgba(255,255,255,0.72); max-width: 65ch; margin: 0 0 28px; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 28px; }
     .plan-card {
       background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: var(--radius-xl); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
@@ -415,6 +415,10 @@
     th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); }
     th { background: var(--surface-subtle); font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
     .badge-count { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
+    .badge-status { padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.76rem; text-transform: capitalize; }
+    .badge-status.pendente { background: var(--amber-soft); color: var(--amber); }
+    .badge-status.aprovado { background: var(--mega-soft); color: var(--mega); }
+    .badge-status.recusado { background: var(--danger-soft); color: var(--danger); }
 
     .msg {
       margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 500;
@@ -771,6 +775,37 @@
             </div>
           </div>
         </div>
+
+        <div class="card">
+          <span class="pill">Ativação rápida</span>
+          <h3 style="margin-top:8px;">Já realizou o pagamento? Envie seu comprovante</h3>
+          <p class="lead" style="margin-bottom:18px;">Anexe a foto ou PDF do comprovante do Mercado Pago (ou informe o código da transação). Assim que validado, seu plano Pro Ilimitado é liberado na sua conta.</p>
+
+          <div class="form-grid">
+            <div>
+              <label for="pro-plano">Plano pago</label>
+              <select id="pro-plano">
+                <option value="mensal">Pro Mensal — R$ 19,99</option>
+                <option value="anual">Pro Anual — R$ 99,99</option>
+              </select>
+            </div>
+            <div>
+              <label for="pro-obs">Código da transação / Observação (opcional)</label>
+              <input type="text" id="pro-obs" placeholder="Ex: #1234567890 ou nome do pagador" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:18px;">
+            <label for="pro-arquivo">Comprovante (Imagem JPG/PNG ou PDF)</label>
+            <input type="file" id="pro-arquivo" accept="image/*,.pdf" />
+          </div>
+
+          <div class="result-actions" style="margin-top:0;">
+            <button id="btn-enviar-comprovante" class="btn btn-success" type="button">Enviar comprovante para aprovação</button>
+          </div>
+          <div id="pro-msg" class="msg hidden" role="alert"></div>
+          <div id="pro-status-box" class="hidden" style="margin-top:16px; padding:14px 16px; border-radius:12px; background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:0.9rem;"></div>
+        </div>
       </section>
 
       <!-- ADMIN -->
@@ -797,6 +832,33 @@
             </table>
           </div>
           <div id="admin-msg" class="msg hidden" role="alert"></div>
+        </div>
+
+        <div class="card">
+          <div class="panel-header">
+            <div>
+              <h2>Comprovantes &amp; Assinaturas Pro</h2>
+              <p class="lead" style="margin:0;">Aprove ou recuse pagamentos enviados pelos usuários.</p>
+            </div>
+            <button id="btn-atualizar-comprovantes" class="btn btn-outline" type="button">Atualizar comprovantes</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Plano</th>
+                  <th>Obs. / Transação</th>
+                  <th>Comprovante</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-comprovantes">
+                <tr><td colspan="6">Clique em "Atualizar comprovantes" para carregar.</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
@@ -857,11 +919,17 @@
         document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
         const t = _$('view-' + view);
         if (t) {
-          void t.offsetWidth; // força reflow para reativar a animação
+          void t.offsetWidth;
           t.classList.remove('hidden');
         }
         document.querySelectorAll('.app-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-        if (view === 'admin' && _user && _user.email === _c.a) _cr();
+        if (view === 'admin' && _user && _user.email === _c.a) {
+          _cr();
+          _carregarComprovantesAdmin();
+        }
+        if (view === 'planos' && _user) {
+          _carregarStatusSolicitacao();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -985,7 +1053,6 @@
         btn.classList.add('is-loading');
         m.classList.add('hidden');
 
-        // Consome 1 geração (equivalente a 3 combinações) no servidor
         const { data, error } = await _sb.rpc('consumir_cota_mensal', {
           p_modalidade: tipo,
           p_qtd: 1
@@ -1083,7 +1150,7 @@
         if (!error) sessionStorage.setItem(k, '1');
       }
 
-      // Admin
+      // Admin — Acessos
       async function _cr() {
         const am = _$('admin-msg'), ta = _$('tabela-acessos');
         am.classList.add('hidden');
@@ -1123,6 +1190,158 @@
         URL.revokeObjectURL(ur);
       });
 
+      // --- ENVIO DE COMPROVANTE PRO ---
+      async function _carregarStatusSolicitacao() {
+        if (!_user) return;
+        const box = _$('pro-status-box');
+        if (!box) return;
+        const { data } = await _sb
+          .from('solicitacoes_pro')
+          .select('plano_solicitado, status, criado_em')
+          .eq('user_id', _user.id)
+          .order('criado_em', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+
+        if (!data) { box.classList.add('hidden'); return; }
+        box.classList.remove('hidden');
+        if (data.status === 'pendente') {
+          box.style.background = 'var(--amber-soft)';
+          box.style.color = 'var(--amber)';
+          box.textContent = `Você possui um comprovante (${data.plano_solicitado}) enviado em ${new Date(data.criado_em).toLocaleDateString('pt-BR')} aguardando aprovação.`;
+        } else if (data.status === 'aprovado') {
+          box.style.background = 'var(--mega-soft)';
+          box.style.color = 'var(--mega)';
+          box.textContent = `Seu último comprovante (${data.plano_solicitado}) foi aprovado!`;
+        } else {
+          box.style.background = 'var(--danger-soft)';
+          box.style.color = 'var(--danger)';
+          box.textContent = `Seu último comprovante (${data.plano_solicitado}) foi recusado. Caso tenha dúvidas, envie novamente com os dados da transação.`;
+        }
+      }
+
+      const btnEnv = _$('btn-enviar-comprovante');
+      if (btnEnv) {
+        btnEnv.addEventListener('click', async () => {
+          if (!_user) return;
+          const plano = _$('pro-plano').value;
+          const obs = _$('pro-obs').value.trim();
+          const fileInput = _$('pro-arquivo');
+          const file = fileInput.files && fileInput.files[0];
+          const msg = _$('pro-msg');
+          msg.classList.add('hidden');
+
+          if (!file && !obs) {
+            msg.textContent = 'Anexe o arquivo do comprovante ou informe o código da transação.';
+            msg.classList.remove('hidden');
+            return;
+          }
+
+          btnEnv.disabled = true;
+          btnEnv.textContent = 'Enviando...';
+
+          let filePath = null;
+          if (file) {
+            const ext = file.name.split('.').pop();
+            filePath = `${_user.id}/${Date.now()}.${ext}`;
+            const { error: upErr } = await _sb.storage.from('comprovantes').upload(filePath, file);
+            if (upErr) {
+              msg.textContent = 'Erro ao enviar arquivo: ' + upErr.message;
+              msg.classList.remove('hidden');
+              btnEnv.disabled = false;
+              btnEnv.textContent = 'Enviar comprovante para aprovação';
+              return;
+            }
+          }
+
+          const nm = _user.user_metadata?.full_name || _user.user_metadata?.name || 'Sem nome';
+          const { error: dbErr } = await _sb.from('solicitacoes_pro').insert({
+            user_id: _user.id,
+            email: _user.email,
+            nome: nm,
+            plano_solicitado: plano,
+            observacao: obs || null,
+            comprovante_path: filePath
+          });
+
+          btnEnv.disabled = false;
+          btnEnv.textContent = 'Enviar comprovante para aprovação';
+
+          if (dbErr) {
+            msg.textContent = 'Erro ao registrar solicitação: ' + dbErr.message;
+            msg.classList.remove('hidden');
+            return;
+          }
+
+          _$('pro-obs').value = '';
+          fileInput.value = '';
+          await _carregarStatusSolicitacao();
+        });
+      }
+
+      // --- ADMIN: LISTAR E APROVAR COMPROVANTES ---
+      async function _carregarComprovantesAdmin() {
+        const tb = _$('tabela-comprovantes');
+        if (!tb) return;
+        tb.innerHTML = '<tr><td colspan="6">Carregando...</td></tr>';
+
+        const { data, error } = await _sb
+          .from('solicitacoes_pro')
+          .select('*')
+          .order('criado_em', { ascending: false });
+
+        if (error) {
+          tb.innerHTML = `<tr><td colspan="6">Erro: ${error.message}</td></tr>`;
+          return;
+        }
+        if (!data || !data.length) {
+          tb.innerHTML = '<tr><td colspan="6">Nenhum comprovante enviado ainda.</td></tr>';
+          return;
+        }
+
+        tb.innerHTML = data.map(s => `
+          <tr>
+            <td><strong>${s.nome || 'Sem nome'}</strong><br><small style="color:var(--text-muted)">${s.email}</small></td>
+            <td>${s.plano_solicitado === 'anual' ? 'Anual' : 'Mensal'}</td>
+            <td>${s.observacao || '-'}</td>
+            <td>${s.comprovante_path ? `<button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" data-ver-comp="${s.comprovante_path}">Ver arquivo</button>` : 'Sem arquivo'}</td>
+            <td><span class="badge-status ${s.status}">${s.status}</span></td>
+            <td>
+              ${s.status === 'pendente'
+                ? `<div style="display:flex; gap:6px; flex-wrap:wrap;">
+                     <button class="btn btn-success" style="padding:5px 10px; font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="aprovado">Aprovar</button>
+                     <button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="recusado">Recusar</button>
+                   </div>`
+                : '—'}
+            </td>
+          </tr>
+        `).join('');
+
+        tb.querySelectorAll('[data-ver-comp]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const path = btn.dataset.verComp;
+            const { data: signed, error: sErr } = await _sb.storage.from('comprovantes').createSignedUrl(path, 60);
+            if (!sErr && signed?.signedUrl) window.open(signed.signedUrl, '_blank');
+          });
+        });
+
+        tb.querySelectorAll('[data-acao-sol]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            btn.disabled = true;
+            const { error: rErr } = await _sb.rpc('responder_solicitacao_pro', {
+              p_id: btn.dataset.acaoSol,
+              p_decisao: btn.dataset.dec
+            });
+            if (rErr) alert('Erro: ' + rErr.message);
+            await _carregarComprovantesAdmin();
+          });
+        });
+      }
+
+      if (_$('btn-atualizar-comprovantes')) {
+        _$('btn-atualizar-comprovantes').addEventListener('click', _carregarComprovantesAdmin);
+      }
+
       // Inicialização
       (async () => {
         const { data: { session } } = await _sb.auth.getSession();
@@ -1144,4 +1363,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
