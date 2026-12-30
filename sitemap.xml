@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://delara74.github.io/gerador-loterias/</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://delara74.github.io/gerador-loterias/dicas-mega-sena.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://delara74.github.io/gerador-loterias/estatisticas-lotofacil.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
-  <url>
-    <loc>https://delara74.github.io/gerador-loterias/privacidade.html</loc>
-    <lastmod>2026-12-30</lastmod>
-  </url>
+  <url><loc>https://SEU_USUARIO.github.io/SEU_REPO/</loc></url>
+  <url><loc>https://SEU_USUARIO.github.io/SEU_REPO/dicas-mega-sena.html</loc></url>
+  <url><loc>https://SEU_USUARIO.github.io/SEU_REPO/estatisticas-lotofacil.html</loc></url>
+  <url><loc>https://SEU_USUARIO.github.io/SEU_REPO/privacidade.html</loc></url>
 </urlset>
