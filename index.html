@@ -24,7 +24,6 @@
       --text-muted: #86868b;
 
       --accent: #0071e3;
-      --accent-hover: #0077ed;
       --accent-soft: #e8f2ff;
 
       --mega: #059669;
@@ -74,10 +73,7 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
     }
 
-    html {
-      font-size: calc(16px * var(--font-scale));
-      scroll-behavior: smooth;
-    }
+    html { font-size: calc(16px * var(--font-scale)); scroll-behavior: smooth; }
 
     body {
       margin: 0;
@@ -90,7 +86,6 @@
       padding: 16px 20px 40px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -101,26 +96,17 @@
     }
     .skip-link:focus { left: 16px; top: 16px; }
 
-    .page-wrapper {
-      width: 100%;
-      max-width: 1080px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
+    .page-wrapper { width: 100%; max-width: 1080px; flex: 1; display: flex; flex-direction: column; }
 
     .a11y-bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
-      margin-bottom: 14px; padding: 6px 14px;
-      font-size: 0.78rem; color: var(--text-muted);
+      margin-bottom: 14px; padding: 6px 14px; font-size: 0.78rem; color: var(--text-muted);
     }
     .a11y-controls { display: flex; gap: 6px; align-items: center; }
     .a11y-btn {
       border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-primary);
       border-radius: var(--radius-pill); padding: 4px 10px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
-      transition: all 0.2s var(--ease-spring);
     }
-    .a11y-btn:hover { background: var(--surface-subtle); }
     .a11y-btn[aria-pressed="true"] { background: var(--text-primary); color: #fff; border-color: var(--text-primary); }
 
     @keyframes viewEnterRight {
@@ -136,25 +122,17 @@
       70% { transform: scale(1.08) translateY(-2px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
-    @keyframes subtlePulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
-    }
+    @keyframes subtlePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
 
-    .view-section:not(.hidden) {
-      animation: viewEnterRight 0.44s var(--ease-spring) both;
-    }
-    .view-section.nav-dir-left:not(.hidden) {
-      animation: viewEnterLeft 0.44s var(--ease-spring) both;
-    }
+    .view-section:not(.hidden) { animation: viewEnterRight 0.44s var(--ease-spring) both; }
+    .view-section.nav-dir-left:not(.hidden) { animation: viewEnterLeft 0.44s var(--ease-spring) both; }
 
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
     .brand-logo {
       width: 40px; height: 40px; border-radius: 12px;
       background: linear-gradient(135deg, #1d1d1f 0%, #3a3a3c 100%);
       color: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 800; font-size: 0.85rem; letter-spacing: -0.04em; flex-shrink: 0;
-      box-shadow: var(--shadow-sm);
+      font-weight: 800; font-size: 0.85rem; flex-shrink: 0; box-shadow: var(--shadow-sm);
     }
     .brand-name { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
     .brand-sub { font-size: 0.74rem; font-weight: 500; color: var(--text-muted); }
@@ -163,7 +141,6 @@
     .pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: var(--radius-pill);
       font-size: 0.75rem; font-weight: 600; background: var(--accent-soft); color: var(--accent);
-      letter-spacing: -0.01em;
     }
     .pill.mega { background: var(--mega-soft); color: var(--mega); }
     .pill.loto { background: var(--loto-soft); color: var(--loto); }
@@ -172,20 +149,18 @@
     h1, h2, h3 { letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 700; color: var(--text-primary); }
     h1 { font-size: clamp(2rem, 4vw, 2.85rem); line-height: 1.08; }
     h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; }
-    h3 { font-size: 1.1rem; letter-spacing: -0.02em; }
+    h3 { font-size: 1.1rem; }
 
     .lead { color: var(--text-secondary); font-size: 1rem; line-height: 1.55; max-width: 60ch; margin: 0 0 24px; }
 
-    /* Tela de Login */
     .login-layout { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
     .login-topbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
       padding: 12px 20px; background: var(--surface-translucent); backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
     }
     .login-nav { display: flex; flex-wrap: wrap; gap: 20px; }
-    .login-nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.86rem; font-weight: 500; transition: color 0.2s ease; }
+    .login-nav a { color: var(--text-secondary); text-decoration: none; font-size: 0.86rem; font-weight: 500; }
     .login-nav a:hover { color: var(--text-primary); }
 
     .login-hero {
@@ -198,29 +173,20 @@
       background: #0d0d10; color: #fff; border-radius: var(--radius-xl);
       padding: 32px 28px; display: flex; flex-direction: column; gap: 24px; position: relative; overflow: hidden;
     }
-    .visual-showcase::before {
-      content: ""; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px;
-      background: radial-gradient(circle, rgba(124, 58, 237, 0.35), transparent 70%); pointer-events: none;
-    }
-    .visual-showcase::after {
-      content: ""; position: absolute; bottom: -60px; left: -60px; width: 220px; height: 220px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.3), transparent 70%); pointer-events: none;
-    }
     .showcase-stat {
       display: flex; align-items: center; justify-content: space-between; padding: 16px; border-radius: var(--radius-lg);
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
     }
     .showcase-stat-info span { display: block; font-size: 0.78rem; color: rgba(255, 255, 255, 0.65); }
-    .showcase-stat-info strong { font-size: 1.05rem; color: #fff; letter-spacing: -0.02em; }
+    .showcase-stat-info strong { font-size: 1.05rem; color: #fff; }
     .showcase-badge { padding: 6px 12px; border-radius: var(--radius-pill); font-size: 0.78rem; font-weight: 700; }
     .showcase-badge.loto { background: rgba(139, 92, 246, 0.25); color: #ddd6fe; }
     .showcase-badge.mega { background: rgba(16, 185, 129, 0.25); color: #a7f3d0; }
 
-    /* Botões */
     .btn {
       border: none; border-radius: var(--radius-pill); padding: 13px 24px; font-size: 0.92rem; font-weight: 600;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), background 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.22s var(--ease-spring), background 0.2s ease, opacity 0.2s ease;
     }
     .btn:hover:not(:disabled) { transform: translateY(-1px); }
     .btn:active:not(:disabled) { transform: scale(0.98); }
@@ -228,61 +194,46 @@
     .btn.is-loading { animation: subtlePulse 1.2s ease-in-out infinite; }
 
     .btn-google { width: 100%; background: var(--text-primary); color: #fff; padding: 15px 24px; box-shadow: var(--shadow-md); }
-    .btn-google:hover:not(:disabled) { background: #333336; }
-    .btn-mega { background: var(--mega-gradient); color: #fff; box-shadow: 0 8px 20px -6px rgba(5, 150, 105, 0.4); }
-    .btn-loto { background: var(--loto-gradient); color: #fff; box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.4); }
+    .btn-mega { background: var(--mega-gradient); color: #fff; }
+    .btn-loto { background: var(--loto-gradient); color: #fff; }
     .btn-outline { background: var(--surface); color: var(--text-primary); border: 1px solid var(--border-strong); }
-    .btn-outline:hover:not(:disabled) { background: var(--surface-subtle); }
     .btn-success { background: var(--mega); color: #fff; }
     .btn-mp { background: var(--mp); color: #fff; width: 100%; }
     .btn-mp-light { background: #fff; color: var(--text-primary); width: 100%; }
 
     .hidden { display: none !important; }
 
-    /* Navbar Interna */
     .navbar {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
-      margin-bottom: 14px; padding: 12px 20px; background: var(--surface-translucent);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      margin-bottom: 14px; padding: 12px 20px; background: var(--surface-translucent); backdrop-filter: blur(20px);
       border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-sm);
     }
     .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .user-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
-      border-radius: var(--radius-pill); background: var(--surface-subtle); border: 1px solid var(--border);
-      font-size: 0.82rem; font-weight: 500;
+      border-radius: var(--radius-pill); background: var(--surface-subtle); border: 1px solid var(--border); font-size: 0.82rem; font-weight: 500;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mega); }
-    .plan-pill { padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+    .plan-pill { padding: 5px 12px; border-radius: var(--radius-pill); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
     .plan-pill.free { background: var(--mega-soft); color: var(--mega); }
     .plan-pill.pro { background: var(--accent-soft); color: var(--accent); }
 
-    /* Navegação com Indicador Deslizante Automatizado */
     .app-nav {
-      position: relative;
-      display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 5px;
-      background: rgba(118, 118, 128, 0.12); border-radius: var(--radius-pill);
-      margin-bottom: 24px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      scrollbar-width: none;
+      position: relative; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding: 5px;
+      background: rgba(118, 118, 128, 0.12); border-radius: var(--radius-pill); margin-bottom: 24px; scrollbar-width: none;
     }
     .app-nav::-webkit-scrollbar { display: none; }
     .nav-glider {
-      position: absolute; top: 5px; left: 5px; height: calc(100% - 10px);
-      background: var(--surface); border-radius: var(--radius-pill);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.05);
-      transition: transform 0.36s var(--ease-spring), width 0.36s var(--ease-spring), opacity 0.2s ease;
+      position: absolute; top: 5px; left: 5px; height: calc(100% - 10px); background: var(--surface); border-radius: var(--radius-pill);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.09); transition: transform 0.36s var(--ease-spring), width 0.36s var(--ease-spring);
       pointer-events: none; z-index: 0;
     }
     .app-nav-btn {
-      position: relative; z-index: 1;
-      flex: 0 0 auto; border: none; background: transparent; color: var(--text-secondary);
-      font-size: 0.84rem; font-weight: 600; padding: 9px 17px; border-radius: var(--radius-pill);
-      cursor: pointer; white-space: nowrap; transition: color 0.22s ease;
+      position: relative; z-index: 1; flex: 0 0 auto; border: none; background: transparent; color: var(--text-secondary);
+      font-size: 0.84rem; font-weight: 600; padding: 9px 17px; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
     }
-    .app-nav-btn:hover { color: var(--text-primary); }
     .app-nav-btn.active { color: var(--text-primary); }
 
-    /* Cards Principais */
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-2xl);
       padding: 36px; box-shadow: var(--shadow-md); margin-bottom: 24px;
@@ -290,11 +241,11 @@
 
     .quota-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
     .quota-box {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg);
-      padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px 18px;
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .quota-box span { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
-    .quota-box strong { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .quota-box span { font-size: 0.74rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); }
+    .quota-box strong { font-size: 1.15rem; font-weight: 700; }
     .quota-track { width: 100%; height: 6px; background: rgba(0,0,0,0.06); border-radius: var(--radius-pill); overflow: hidden; margin-top: 4px; }
     .quota-fill { height: 100%; border-radius: var(--radius-pill); transition: width 0.5s var(--ease-spring); }
     .quota-fill.mega { background: var(--mega-gradient); }
@@ -302,123 +253,78 @@
 
     .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
     .dash-card {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-xl);
-      padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
-      cursor: pointer; transition: transform 0.28s var(--ease-spring), box-shadow 0.28s var(--ease-spring), border-color 0.2s ease;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; cursor: pointer;
     }
-    .dash-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--border-strong); background: var(--surface); }
-    .dash-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
-    .dash-link { font-size: 0.86rem; font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 4px; }
+    .dash-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+    .dash-link { font-size: 0.86rem; font-weight: 600; color: var(--accent); }
 
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }
     label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
     input, select {
       width: 100%; padding: 13px 16px; border-radius: var(--radius-md);
-      border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--text-primary);
-      font-size: 0.96rem; transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-    input:focus, select:focus {
-      outline: none; background: var(--surface); border-color: var(--accent);
-      box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+      border: 1px solid var(--border-strong); background: var(--surface-subtle); color: var(--text-primary); font-size: 0.96rem;
     }
 
     .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
     .jogos-grid { display: grid; gap: 14px; margin-top: 24px; }
     .jogo {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-xl);
-      padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-      animation: viewEnterRight 0.4s var(--ease-spring) both;
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 18px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
     .balls-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .jogo-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; min-width: 64px; }
-    .metrics-tag {
-      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
-      background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: var(--radius-pill);
-    }
+    .jogo-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; min-width: 64px; }
+    .metrics-tag { font-size: 0.78rem; font-weight: 600; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: var(--radius-pill); }
 
     .bola {
       width: 40px; height: 40px; border-radius: 50%; background: var(--mega-gradient); color: #fff; font-weight: 700;
-      display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem;
-      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.28); animation: ballPop 0.42s var(--ease-spring) both;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; animation: ballPop 0.42s var(--ease-spring) both;
     }
-    .bola.lotofacil { background: var(--loto-gradient); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28); }
+    .bola.lotofacil { background: var(--loto-gradient); }
 
     .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 20px; }
     .step-card { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 24px; }
-    .step-num {
-      display: inline-flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center;
-      background: var(--text-primary); color: #fff; font-weight: 700; font-size: 0.84rem; margin-bottom: 12px;
-    }
+    .step-num { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; align-items: center; justify-content: center; background: var(--text-primary); color: #fff; font-weight: 700; font-size: 0.84rem; margin-bottom: 12px; }
     .step-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
 
-    .disclaimer-box {
-      margin-top: 22px; padding: 18px 20px; border-radius: var(--radius-lg);
-      background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.2); color: var(--amber); font-size: 0.9rem;
-    }
+    .disclaimer-box { margin-top: 22px; padding: 18px 20px; border-radius: var(--radius-lg); background: var(--amber-soft); border: 1px solid rgba(180, 83, 9, 0.2); color: var(--amber); font-size: 0.9rem; }
 
-    /* Planos Pro */
-    .pricing-section {
-      background: #111114; color: #fff; border-radius: var(--radius-2xl);
-      padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow-lg);
-    }
+    .pricing-section { background: #111114; color: #fff; border-radius: var(--radius-2xl); padding: 40px; margin-bottom: 24px; box-shadow: var(--shadow-lg); }
     .pricing-section > p { color: rgba(255,255,255,0.72); max-width: 65ch; margin: 0 0 28px; }
     .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
-    .plan-card {
-      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: var(--radius-xl); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
-    }
+    .plan-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: var(--radius-xl); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
     .plan-card.featured { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.3); }
-    .plan-price { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; margin: 8px 0; }
+    .plan-price { font-size: 2.2rem; font-weight: 800; margin: 8px 0; }
     .plan-price span { font-size: 0.9rem; font-weight: 500; color: rgba(255,255,255,0.65); }
 
-    /* Informações do Assinante */
-    .member-hero {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px;
-    }
-    .member-tile {
-      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px;
-    }
-    .member-tile span { display: block; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 6px; }
-    .member-tile strong { font-size: 1.08rem; color: var(--text-primary); }
+    .member-hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .member-tile { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; }
+    .member-tile span { display: block; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .member-tile strong { font-size: 1.08rem; }
 
-    /* Admin */
     .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 20px; }
     .stat-box { background: var(--surface-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; }
-    .stat-box .lbl { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-box .num { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; }
+    .stat-box .lbl { font-size: 0.74rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; }
+    .stat-box .num { font-size: 2rem; font-weight: 700; }
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); }
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--border); }
-    th { background: var(--surface-subtle); font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.04em; }
+    th { background: var(--surface-subtle); font-size: 0.74rem; text-transform: uppercase; color: var(--text-muted); }
     .badge-count { padding: 3px 10px; border-radius: var(--radius-pill); background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.8rem; }
     .badge-status { padding: 3px 10px; border-radius: var(--radius-pill); font-weight: 700; font-size: 0.76rem; text-transform: capitalize; }
     .badge-status.pendente { background: var(--amber-soft); color: var(--amber); }
     .badge-status.aprovado { background: var(--mega-soft); color: var(--mega); }
     .badge-status.recusado { background: var(--danger-soft); color: var(--danger); }
 
-    .msg {
-      margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 500;
-      background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(217, 48, 37, 0.2);
-    }
+    .msg { margin-top: 16px; padding: 12px 16px; border-radius: var(--radius-md); font-size: 0.88rem; font-weight: 500; background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(217, 48, 37, 0.2); }
 
     .footer, .login-footer {
       margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      font-size: 0.82rem; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.82rem; color: var(--text-muted);
     }
     .footer-right { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .footer-right a { color: var(--text-secondary); text-decoration: none; font-weight: 500; }
-    .footer-right a:hover { color: var(--text-primary); }
-
-    @media (max-width: 820px) {
-      .login-hero { grid-template-columns: 1fr; padding: 32px 24px; gap: 28px; }
-      .card { padding: 24px 20px; }
-      .pricing-section { padding: 28px 20px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
-    }
   </style>
 </head>
 <body>
@@ -434,7 +340,7 @@
       </div>
     </div>
 
-    <!-- TELA DE LOGIN -->
+    <!-- LOGIN -->
     <div id="login-screen" class="login-layout">
       <header class="login-topbar">
         <div class="brand">
@@ -461,39 +367,21 @@
           <h1>Mais precisão em cada combinação.</h1>
           <p class="lead">Acesse com sua conta Google e gere gratuitamente todos os meses até <strong>10 vezes de 3 combinações na Lotofácil</strong> e <strong>4 vezes de 3 combinações na Mega-Sena</strong>.</p>
 
-          <button id="btn-login" class="btn btn-google" type="button">
-            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.615 24 12.255 24z"/>
-              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
-              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.64 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-            </svg>
-            Continuar com Google
-          </button>
+          <button id="btn-login" class="btn btn-google" type="button">Continuar com Google</button>
           <div id="login-error" class="msg hidden" role="alert"></div>
         </div>
 
         <aside class="visual-showcase" aria-label="Resumo da cota gratuita">
-          <div style="font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.06em;">
-            Cota Mensal Gratuita
-          </div>
+          <div style="font-size:0.82rem; font-weight:600; color:rgba(255,255,255,0.6); text-transform:uppercase; letter-spacing:0.06em;">Cota Mensal Gratuita</div>
           <div class="showcase-stat">
-            <div class="showcase-stat-info">
-              <span>Lotofácil (15 dezenas)</span>
-              <strong>10 gerações / mês</strong>
-            </div>
+            <div class="showcase-stat-info"><span>Lotofácil (15 dezenas)</span><strong>10 gerações / mês</strong></div>
             <span class="showcase-badge loto">30 jogos</span>
           </div>
           <div class="showcase-stat">
-            <div class="showcase-stat-info">
-              <span>Mega-Sena (6 dezenas)</span>
-              <strong>4 gerações / mês</strong>
-            </div>
+            <div class="showcase-stat-info"><span>Mega-Sena (6 dezenas)</span><strong>4 gerações / mês</strong></div>
             <span class="showcase-badge mega">12 jogos</span>
           </div>
-          <div style="font-size:0.8rem; color:rgba(255,255,255,0.5); margin-top:4px;">
-            Análise automática de paridade e soma • Responsável: <strong>Marcelo D. L.</strong>
-          </div>
+          <div style="font-size:0.8rem; color:rgba(255,255,255,0.5);">Responsável: <strong>Marcelo D. L.</strong></div>
         </aside>
       </main>
 
@@ -507,7 +395,7 @@
       </footer>
     </div>
 
-    <!-- APP INTERNO -->
+    <!-- APP -->
     <div id="app-screen" class="hidden" style="display:flex; flex-direction:column; flex:1;">
       <nav class="navbar" aria-label="Barra superior">
         <div class="brand" style="cursor:pointer;" data-go="dashboard">
@@ -538,7 +426,6 @@
         <button class="app-nav-btn hidden" id="nav-admin" data-view="admin" type="button" role="tab" aria-selected="false">Admin</button>
       </nav>
 
-      <!-- VISÃO GERAL -->
       <section id="view-dashboard" class="view-section">
         <div class="card">
           <div class="pill-row">
@@ -548,70 +435,36 @@
           </div>
           <h2>Escolha sua modalidade</h2>
           <p class="lead">Acompanhe sua cota mensal e gere combinações equilibradas com análise de paridade e soma.</p>
-
           <div class="dash-grid">
             <div class="dash-card" data-go="lotofacil" role="button" tabindex="0">
-              <div>
-                <span class="pill loto">Lotofácil</span>
-                <h3 style="margin-top:12px;">Gerador Lotofácil</h3>
-                <p>10 gerações gratuitas por mês (3 combinações por vez = 30 jogos de 15 dezenas).</p>
-              </div>
+              <div><span class="pill loto">Lotofácil</span><h3 style="margin-top:12px;">Gerador Lotofácil</h3><p>10 gerações gratuitas por mês (3 combinações por vez = 30 jogos).</p></div>
               <span class="dash-link">Abrir gerador →</span>
             </div>
             <div class="dash-card" data-go="mega" role="button" tabindex="0">
-              <div>
-                <span class="pill mega">Mega-Sena</span>
-                <h3 style="margin-top:12px;">Gerador Mega-Sena</h3>
-                <p>4 gerações gratuitas por mês (3 combinações por vez = 12 jogos de 6 dezenas).</p>
-              </div>
+              <div><span class="pill mega">Mega-Sena</span><h3 style="margin-top:12px;">Gerador Mega-Sena</h3><p>4 gerações gratuitas por mês (3 combinações por vez = 12 jogos).</p></div>
               <span class="dash-link">Abrir gerador →</span>
             </div>
             <div class="dash-card" data-go="assinante" role="button" tabindex="0">
-              <div>
-                <span class="pill">Conta &amp; Plano</span>
-                <h3 style="margin-top:12px;">Área do Assinante</h3>
-                <p>Consulte o status da sua assinatura, vigência e atalhos para envio de comprovante.</p>
-              </div>
+              <div><span class="pill">Conta &amp; Plano</span><h3 style="margin-top:12px;">Área do Assinante</h3><p>Consulte status, validade automática e atalhos de comprovante.</p></div>
               <span class="dash-link">Ver assinatura →</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- GERADOR LOTOFÁCIL -->
       <section id="view-lotofacil" class="view-section hidden">
         <div class="card">
           <span class="pill loto">Lotofácil • 15 dezenas (01–25)</span>
           <h2>Gerador Lotofácil</h2>
-          <p class="lead">Gere 3 combinações equilibradas por vez. Você tem até 10 gerações gratuitas por mês.</p>
-
           <div class="quota-strip">
-            <div class="quota-box">
-              <span>Gerações restantes</span>
-              <strong id="loto-quota-lbl">10 / 10 disponíveis</strong>
-              <div class="quota-track"><div id="loto-quota-bar" class="quota-fill loto" style="width: 100%;"></div></div>
-            </div>
-            <div class="quota-box">
-              <span>Modo de acesso</span>
-              <strong id="loto-modo-lbl">Gratuito Mensal</strong>
-            </div>
-            <div class="quota-box">
-              <span>Critério</span>
-              <strong>Equilíbrio 25 dezenas</strong>
-            </div>
+            <div class="quota-box"><span>Gerações restantes</span><strong id="loto-quota-lbl">10 / 10 disponíveis</strong><div class="quota-track"><div id="loto-quota-bar" class="quota-fill loto" style="width:100%;"></div></div></div>
+            <div class="quota-box"><span>Modo de acesso</span><strong id="loto-modo-lbl">Gratuito Mensal</strong></div>
+            <div class="quota-box"><span>Critério</span><strong>Equilíbrio 25 dezenas</strong></div>
           </div>
-
           <div class="form-grid">
-            <div>
-              <label for="loto-concurso">Número do Concurso</label>
-              <input type="number" id="loto-concurso" placeholder="Ex: 3300" />
-            </div>
-            <div>
-              <label for="loto-data">Data do Sorteio (DD/MM/AAAA)</label>
-              <input type="text" id="loto-data" class="js-date-mask" placeholder="Ex: 31/12/2026" maxlength="10" inputmode="numeric" />
-            </div>
+            <div><label for="loto-concurso">Número do Concurso</label><input type="number" id="loto-concurso" placeholder="Ex: 3300" /></div>
+            <div><label for="loto-data">Data do Sorteio (DD/MM/AAAA)</label><input type="text" id="loto-data" class="js-date-mask" placeholder="Ex: 31/12/2026" maxlength="10" inputmode="numeric" /></div>
           </div>
-
           <div class="result-actions" style="margin-top:0;">
             <button id="btn-gerar-loto" class="btn btn-loto" type="button">Gerar 3 Combinações da Lotofácil</button>
             <button id="btn-copiar-loto" class="btn btn-outline hidden" type="button">Copiar jogos</button>
@@ -622,40 +475,19 @@
         </div>
       </section>
 
-      <!-- GERADOR MEGA-SENA -->
       <section id="view-mega" class="view-section hidden">
         <div class="card">
           <span class="pill mega">Mega-Sena • 6 dezenas (01–60)</span>
           <h2>Gerador Mega-Sena</h2>
-          <p class="lead">Gere 3 combinações equilibradas por vez. Você tem até 4 gerações gratuitas por mês.</p>
-
           <div class="quota-strip">
-            <div class="quota-box">
-              <span>Gerações restantes</span>
-              <strong id="mega-quota-lbl">4 / 4 disponíveis</strong>
-              <div class="quota-track"><div id="mega-quota-bar" class="quota-fill mega" style="width: 100%;"></div></div>
-            </div>
-            <div class="quota-box">
-              <span>Modo de acesso</span>
-              <strong id="mega-modo-lbl">Gratuito Mensal</strong>
-            </div>
-            <div class="quota-box">
-              <span>Critério</span>
-              <strong>Paridade &amp; Soma</strong>
-            </div>
+            <div class="quota-box"><span>Gerações restantes</span><strong id="mega-quota-lbl">4 / 4 disponíveis</strong><div class="quota-track"><div id="mega-quota-bar" class="quota-fill mega" style="width:100%;"></div></div></div>
+            <div class="quota-box"><span>Modo de acesso</span><strong id="mega-modo-lbl">Gratuito Mensal</strong></div>
+            <div class="quota-box"><span>Critério</span><strong>Paridade &amp; Soma</strong></div>
           </div>
-
           <div class="form-grid">
-            <div>
-              <label for="mega-concurso">Número do Concurso</label>
-              <input type="number" id="mega-concurso" placeholder="Ex: 2800" />
-            </div>
-            <div>
-              <label for="mega-data">Data do Sorteio (DD/MM/AAAA)</label>
-              <input type="text" id="mega-data" class="js-date-mask" placeholder="Ex: 31/12/2026" maxlength="10" inputmode="numeric" />
-            </div>
+            <div><label for="mega-concurso">Número do Concurso</label><input type="number" id="mega-concurso" placeholder="Ex: 2800" /></div>
+            <div><label for="mega-data">Data do Sorteio (DD/MM/AAAA)</label><input type="text" id="mega-data" class="js-date-mask" placeholder="Ex: 31/12/2026" maxlength="10" inputmode="numeric" /></div>
           </div>
-
           <div class="result-actions" style="margin-top:0;">
             <button id="btn-gerar-mega" class="btn btn-mega" type="button">Gerar 3 Combinações da Mega-Sena</button>
             <button id="btn-copiar-mega" class="btn btn-outline hidden" type="button">Copiar jogos</button>
@@ -666,90 +498,38 @@
         </div>
       </section>
 
-      <!-- COMO FUNCIONA -->
       <section id="view-como-funciona" class="view-section hidden">
         <div class="card">
           <span class="pill">Como Funciona</span>
           <h2>Gratuidade mensal e responsabilidade</h2>
-          <p class="lead">Uma experiência direta e sem poluição visual para organizar suas combinações.</p>
-
           <div class="steps-grid">
-            <div class="step-card">
-              <div class="step-num">1</div>
-              <h3>Cota ampliada grátis</h3>
-              <p>Todo mês você ganha <strong>10 gerações de 3 jogos na Lotofácil</strong> (30 jogos) e <strong>4 gerações de 3 jogos na Mega-Sena</strong> (12 jogos).</p>
-            </div>
-            <div class="step-card">
-              <div class="step-num">2</div>
-              <h3>Filtros inteligentes</h3>
-              <p>As combinações buscam equilíbrio entre pares e ímpares e faixas de soma usuais para evitar jogos mal distribuídos.</p>
-            </div>
-            <div class="step-card">
-              <div class="step-num">3</div>
-              <h3>Pro para bolões</h3>
-              <p>Para quem precisa de gerações ilimitadas em bolões ou rotinas contínuas, os planos Pro liberam o acesso sem limite.</p>
-            </div>
+            <div class="step-card"><div class="step-num">1</div><h3>Cota ampliada grátis</h3><p>10 gerações de 3 jogos na Lotofácil e 4 na Mega-Sena por mês.</p></div>
+            <div class="step-card"><div class="step-num">2</div><h3>Validade automática</h3><p>Aprovações somam 30 dias (mensal) ou 1 ano (anual) no banco.</p></div>
+            <div class="step-card"><div class="step-num">3</div><h3>Pro para bolões</h3><p>Gerações ilimitadas enquanto a assinatura estiver vigente.</p></div>
           </div>
-
-          <div class="disclaimer-box">
-            <strong>Aviso importante:</strong> sorteios oficiais dependem exclusivamente do acaso. Nenhuma ferramenta garante acerto ou ganho financeiro. Jogue com responsabilidade e dentro do seu orçamento.
-          </div>
-
-          <div class="result-actions">
-            <button class="btn btn-loto" data-go="lotofacil" type="button">Gerar Lotofácil grátis</button>
-            <button class="btn btn-mega" data-go="mega" type="button">Gerar Mega-Sena grátis</button>
-          </div>
+          <div class="disclaimer-box"><strong>Aviso importante:</strong> sorteios oficiais dependem do acaso. Jogue com responsabilidade.</div>
         </div>
       </section>
 
-      <!-- DICAS MEGA-SENA -->
       <section id="view-dicas-mega" class="view-section hidden">
-        <div class="card">
-          <span class="pill mega">Guia • Mega-Sena</span>
-          <h2>Dicas para a Mega-Sena</h2>
-          <div class="steps-grid">
-            <div class="step-card"><h3>Além de 01 a 31</h3><p>Evite concentrar apenas datas de aniversário. Inclua dezenas entre 32 e 60.</p></div>
-            <div class="step-card"><h3>Paridade</h3><p>Combinações com 3 pares/3 ímpares ou 4/2 são as mais equilibradas historicamente.</p></div>
-            <div class="step-card"><h3>Orçamento</h3><p>Defina um valor fixo mensal e trate o bilhete como entretenimento.</p></div>
-          </div>
-          <div class="result-actions"><button class="btn btn-mega" data-go="mega" type="button">Ir ao gerador →</button></div>
-        </div>
+        <div class="card"><span class="pill mega">Guia • Mega-Sena</span><h2>Dicas para a Mega-Sena</h2><p class="lead">Misture dezenas além de 31 e mantenha orçamento fixo.</p></div>
       </section>
 
-      <!-- GUIA LOTOFÁCIL -->
       <section id="view-dicas-loto" class="view-section hidden">
-        <div class="card">
-          <span class="pill loto">Guia • Lotofácil</span>
-          <h2>Guia para a Lotofácil</h2>
-          <div class="steps-grid">
-            <div class="step-card"><h3>7/8 ou 8/7</h3><p>Equilíbrio entre ímpares e pares é o padrão mais comum nas 25 dezenas.</p></div>
-            <div class="step-card"><h3>Distribuição</h3><p>Evite concentrar todas as 15 escolhas em apenas duas linhas ou colunas.</p></div>
-            <div class="step-card"><h3>Aproveite a cota</h3><p>Use suas 10 gerações gratuitas mensais para testar diferentes combinações.</p></div>
-          </div>
-          <div class="result-actions"><button class="btn btn-loto" data-go="lotofacil" type="button">Ir ao gerador →</button></div>
-        </div>
+        <div class="card"><span class="pill loto">Guia • Lotofácil</span><h2>Guia para a Lotofácil</h2><p class="lead">Busque equilíbrio entre pares e ímpares nas 25 dezenas.</p></div>
       </section>
 
-      <!-- PLANOS PRO (LIMPO) -->
       <section id="view-planos" class="view-section hidden">
         <div class="pricing-section">
           <h2>Planos Pro — Ilimitado</h2>
-          <p>Sua cota gratuita continua ativa (10x Lotofácil + 4x Mega-Sena por mês). Após concluir o pagamento, use a aba <strong>Enviar Comprovante</strong> para ativação.</p>
+          <p>Após o pagamento, use a aba <strong>Enviar Comprovante</strong> para ativação automática do prazo.</p>
           <div class="pricing-grid">
             <div class="plan-card">
-              <div>
-                <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:rgba(255,255,255,0.6);">Pro Mensal</div>
-                <div class="plan-price">R$ 19,99 <span>/ mês</span></div>
-                <p style="margin:0; color:rgba(255,255,255,0.8); font-size:0.9rem;">Gerações ilimitadas na Mega-Sena e na Lotofácil enquanto ativo.</p>
-              </div>
+              <div><div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:rgba(255,255,255,0.6);">Pro Mensal</div><div class="plan-price">R$ 19,99 <span>/ mês</span></div><p style="margin:0; color:rgba(255,255,255,0.8);">30 dias de gerações ilimitadas.</p></div>
               <a href="https://mpago.la/1a7DGgD" target="_blank" rel="noopener noreferrer" class="btn btn-mp">Assinar Mensal • Mercado Pago</a>
             </div>
             <div class="plan-card featured">
-              <div>
-                <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#93c5fd;">Pro Anual • Melhor valor</div>
-                <div class="plan-price">R$ 99,99 <span>/ ano</span></div>
-                <p style="margin:0; color:rgba(255,255,255,0.8); font-size:0.9rem;">12 meses de gerações ilimitadas (menos de R$ 8,34/mês).</p>
-              </div>
+              <div><div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#93c5fd;">Pro Anual</div><div class="plan-price">R$ 99,99 <span>/ ano</span></div><p style="margin:0; color:rgba(255,255,255,0.8);">12 meses de gerações ilimitadas.</p></div>
               <a href="https://mpago.la/1FbnN4z" target="_blank" rel="noopener noreferrer" class="btn btn-mp-light">Assinar Anual • Mercado Pago</a>
             </div>
           </div>
@@ -760,68 +540,34 @@
         </div>
       </section>
 
-      <!-- ABA EXCLUSIVA: ENVIAR COMPROVANTE -->
       <section id="view-comprovante" class="view-section hidden">
         <div class="card">
           <span class="pill">Ativação Pro</span>
           <h2>Enviar Comprovante de Pagamento</h2>
-          <p class="lead">Anexe a imagem ou PDF do comprovante do Mercado Pago ou informe o código da transação. O status da sua solicitação aparece abaixo.</p>
-
           <div class="form-grid">
-            <div>
-              <label for="pro-plano">Modalidade contratada</label>
-              <select id="pro-plano">
-                <option value="mensal">Pro Mensal — R$ 19,99</option>
-                <option value="anual">Pro Anual — R$ 99,99</option>
-              </select>
-            </div>
-            <div>
-              <label for="pro-obs">Código da transação / Observação</label>
-              <input type="text" id="pro-obs" placeholder="Ex: #1234567890 ou nome do pagador" />
-            </div>
+            <div><label for="pro-plano">Modalidade contratada</label><select id="pro-plano"><option value="mensal">Pro Mensal — R$ 19,99</option><option value="anual">Pro Anual — R$ 99,99</option></select></div>
+            <div><label for="pro-obs">Código da transação / Observação</label><input type="text" id="pro-obs" placeholder="Ex: #1234567890" /></div>
           </div>
-
-          <div style="margin-bottom:18px;">
-            <label for="pro-arquivo">Comprovante (JPG, PNG ou PDF)</label>
-            <input type="file" id="pro-arquivo" accept="image/*,.pdf" />
-          </div>
-
+          <div style="margin-bottom:18px;"><label for="pro-arquivo">Comprovante (JPG, PNG ou PDF)</label><input type="file" id="pro-arquivo" accept="image/*,.pdf" /></div>
           <div class="result-actions" style="margin-top:0;">
             <button id="btn-enviar-comprovante" class="btn btn-success" type="button">Enviar comprovante</button>
             <button class="btn btn-outline" data-go="planos" type="button">Voltar aos planos</button>
           </div>
-
           <div id="pro-msg" class="msg hidden" role="alert"></div>
           <div id="pro-status-box" class="hidden" style="margin-top:18px; padding:14px 18px; border-radius:12px; font-weight:600; font-size:0.9rem;"></div>
         </div>
       </section>
 
-      <!-- ABA EXCLUSIVA: INFORMAÇÕES DO ASSINANTE -->
       <section id="view-assinante" class="view-section hidden">
         <div class="card">
           <span class="pill">Conta &amp; Cobrança</span>
           <h2>Informações do Assinante</h2>
-          <p class="lead">Detalhes da sua conta vinculada ao login Google e do status atual de liberação.</p>
-
           <div class="member-hero">
-            <div class="member-tile">
-              <span>Status atual</span>
-              <strong id="member-status">Gratuito Mensal</strong>
-            </div>
-            <div class="member-tile">
-              <span>Tipo de plano</span>
-              <strong id="member-tipo">Cota gratuita (10x Loto / 4x Mega)</strong>
-            </div>
-            <div class="member-tile">
-              <span>E-mail da conta</span>
-              <strong id="member-email">—</strong>
-            </div>
-            <div class="member-tile">
-              <span>Última atualização</span>
-              <strong id="member-atualizado">—</strong>
-            </div>
+            <div class="member-tile"><span>Status atual</span><strong id="member-status">Gratuito Mensal</strong></div>
+            <div class="member-tile"><span>Tipo de plano</span><strong id="member-tipo">Cota gratuita</strong></div>
+            <div class="member-tile"><span>Vencimento</span><strong id="member-vencimento">—</strong></div>
+            <div class="member-tile"><span>E-mail da conta</span><strong id="member-email">—</strong></div>
           </div>
-
           <div class="result-actions" style="margin-top:0;">
             <button class="btn btn-outline" data-go="planos" type="button">Ver planos Pro</button>
             <button class="btn btn-success" data-go="comprovante" type="button">Enviar comprovante</button>
@@ -830,14 +576,10 @@
         </div>
       </section>
 
-      <!-- ADMIN -->
       <section id="view-admin" class="view-section hidden">
         <div class="card">
           <div class="panel-header">
-            <div>
-              <h2>Relatório Administrativo</h2>
-              <p class="lead" style="margin:0;">Exclusivo para <strong>mmapdl@gmail.com</strong></p>
-            </div>
+            <div><h2>Relatório Administrativo</h2><p class="lead" style="margin:0;">Exclusivo para <strong>mmapdl@gmail.com</strong></p></div>
             <div class="nav-actions">
               <button id="btn-atualizar-relatorio" class="btn btn-outline" type="button">Atualizar</button>
               <button id="btn-exportar-csv" class="btn btn-success" type="button">Exportar CSV</button>
@@ -847,38 +589,19 @@
             <div class="stat-box"><div class="lbl">Usuários únicos</div><div class="num" id="stat-usuarios">0</div></div>
             <div class="stat-box"><div class="lbl">Total de acessos</div><div class="num" id="stat-acessos">0</div></div>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Nome</th><th>E-mail</th><th>Qtd. Acessos</th><th>Último Acesso</th></tr></thead>
-              <tbody id="tabela-acessos"><tr><td colspan="4">Clique em "Atualizar" para carregar.</td></tr></tbody>
-            </table>
-          </div>
+          <div class="table-wrap"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Qtd. Acessos</th><th>Último Acesso</th></tr></thead><tbody id="tabela-acessos"><tr><td colspan="4">Clique em "Atualizar".</td></tr></tbody></table></div>
           <div id="admin-msg" class="msg hidden" role="alert"></div>
         </div>
 
         <div class="card">
           <div class="panel-header">
-            <div>
-              <h2>Comprovantes &amp; Assinaturas Pro</h2>
-              <p class="lead" style="margin:0;">Aprove ou recuse pagamentos enviados pelos usuários.</p>
-            </div>
+            <div><h2>Comprovantes &amp; Assinaturas Pro</h2></div>
             <button id="btn-atualizar-comprovantes" class="btn btn-outline" type="button">Atualizar comprovantes</button>
           </div>
           <div class="table-wrap">
             <table>
-              <thead>
-                <tr>
-                  <th>Usuário</th>
-                  <th>Plano</th>
-                  <th>Obs. / Transação</th>
-                  <th>Comprovante</th>
-                  <th>Status</th>
-                  <th>Ações</th>
-                </tr>
-              </thead>
-              <tbody id="tabela-comprovantes">
-                <tr><td colspan="6">Clique em "Atualizar comprovantes" para carregar.</td></tr>
-              </tbody>
+              <thead><tr><th>Usuário</th><th>Plano</th><th>Obs.</th><th>Comprovante</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody id="tabela-comprovantes"><tr><td colspan="6">Clique em "Atualizar comprovantes".</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -886,10 +609,7 @@
 
       <footer class="footer">
         <div>© 2026 <strong>Mega Sena +mais+ LotoFácil</strong> · Responsável: <strong>Marcelo D. L.</strong></div>
-        <div class="footer-right">
-          <a href="privacidade.html">Privacidade (LGPD)</a>
-          <span>+18</span>
-        </div>
+        <div class="footer-right"><a href="privacidade.html">Privacidade (LGPD)</a><span>+18</span></div>
       </footer>
     </div>
   </div>
@@ -897,8 +617,6 @@
   <script>
     (function () {
       const LIMITES = { lotofacil: 10, mega: 4 };
-
-      // Acessibilidade
       let fontScale = Number(localStorage.getItem('ml_font') || '1') || 1;
       const aplicarFonte = () => {
         fontScale = Math.min(1.25, Math.max(0.9, Number(fontScale.toFixed(2))));
@@ -910,17 +628,13 @@
       document.getElementById('btn-font-inc').addEventListener('click', () => { fontScale += 0.05; aplicarFonte(); });
 
       const btnContrast = document.getElementById('btn-contrast');
-      if (localStorage.getItem('ml_hc') === '1') {
-        document.body.classList.add('high-contrast');
-        btnContrast.setAttribute('aria-pressed', 'true');
-      }
+      if (localStorage.getItem('ml_hc') === '1') { document.body.classList.add('high-contrast'); btnContrast.setAttribute('aria-pressed', 'true'); }
       btnContrast.addEventListener('click', () => {
         const ativo = document.body.classList.toggle('high-contrast');
         btnContrast.setAttribute('aria-pressed', ativo ? 'true' : 'false');
         localStorage.setItem('ml_hc', ativo ? '1' : '0');
       });
 
-      // Supabase
       const _c = {
         u: atob('aHR0cHM6Ly93cW5yY2p2ZWxsdm9uaG5tcWtydC5zdXBhYmFzZS5jbw=='),
         k: atob('c2JfcHVibGlzaGFibGVfT0hNR3VVeFpZNWZNOUlIR2RnNnAyUV9xWmlhMTFfdw=='),
@@ -932,7 +646,6 @@
       const ultimosJogos = { mega: [], lotofacil: [] };
       const _$ = id => document.getElementById(id);
 
-      // Indicador deslizante automatizado nas abas
       const navEl = _$('app-nav');
       const gliderEl = _$('nav-glider');
       const tabButtons = Array.from(document.querySelectorAll('.app-nav-btn'));
@@ -942,7 +655,6 @@
         if (!activeBtn || !gliderEl) return;
         gliderEl.style.width = `${activeBtn.offsetWidth}px`;
         gliderEl.style.transform = `translate3d(${activeBtn.offsetLeft - 5}px, 0, 0)`;
-        activeBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
 
       function _goTo(view) {
@@ -951,66 +663,21 @@
         const dirLeft = prevIdx !== -1 && nextIdx !== -1 && nextIdx < prevIdx;
         _currentView = view;
 
-        document.querySelectorAll('.view-section').forEach(el => {
-          el.classList.add('hidden');
-          el.classList.remove('nav-dir-left');
-        });
-
+        document.querySelectorAll('.view-section').forEach(el => { el.classList.add('hidden'); el.classList.remove('nav-dir-left'); });
         const t = _$('view-' + view);
-        if (t) {
-          if (dirLeft) t.classList.add('nav-dir-left');
-          void t.offsetWidth;
-          t.classList.remove('hidden');
-        }
-
-        tabButtons.forEach(b => {
-          const isActive = b.dataset.view === view;
-          b.classList.toggle('active', isActive);
-          b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
+        if (t) { if (dirLeft) t.classList.add('nav-dir-left'); void t.offsetWidth; t.classList.remove('hidden'); }
+        tabButtons.forEach(b => { const on = b.dataset.view === view; b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
         requestAnimationFrame(_posicionarGlider);
 
-        if (view === 'admin' && _user && _user.email === _c.a) {
-          _cr();
-          _carregarComprovantesAdmin();
-        }
-        if (view === 'comprovante' && _user) {
-          _carregarStatusSolicitacao();
-        }
-        if (view === 'assinante' && _user) {
-          _carregarInfoAssinante();
-        }
+        if (view === 'admin' && _user && _user.email === _c.a) { _cr(); _carregarComprovantesAdmin(); }
+        if (view === 'comprovante' && _user) { _carregarStatusSolicitacao(); }
+        if (view === 'assinante' && _user) { _carregarInfoAssinante(); }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // Navegação por teclado (setas esquerda/direita)
-      navEl.addEventListener('keydown', e => {
-        const visibleTabs = tabButtons.filter(b => !b.classList.contains('hidden'));
-        const idx = visibleTabs.findIndex(b => b.dataset.view === _currentView);
-        if (e.key === 'ArrowRight') {
-          e.preventDefault();
-          const next = visibleTabs[(idx + 1) % visibleTabs.length];
-          _goTo(next.dataset.view);
-          next.focus();
-        } else if (e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const prev = visibleTabs[(idx - 1 + visibleTabs.length) % visibleTabs.length];
-          _goTo(prev.dataset.view);
-          prev.focus();
-        }
-      });
-
       window.addEventListener('resize', () => requestAnimationFrame(_posicionarGlider));
-
       document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => _goTo(b.dataset.view)));
-      document.querySelectorAll('[data-go]').forEach(el => {
-        el.addEventListener('click', e => { e.preventDefault(); _goTo(el.dataset.go); });
-        if (el.classList.contains('dash-card')) {
-          el.addEventListener('keydown', e => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); _goTo(el.dataset.go); }
-          });
-        }
-      });
+      document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); _goTo(el.dataset.go); }));
 
       function _atualizarUIQuota(rMega, rLoto) {
         _$('mega-quota-lbl').textContent = `${rMega} / ${LIMITES.mega} disponíveis`;
@@ -1021,47 +688,33 @@
         _$('btn-gerar-loto').disabled = rLoto <= 0;
       }
 
-      async function _sincronizarCotasServidor() {
-        if (!_user) return;
-        const pb = _$('plan-badge');
-
-        if (_isPro) {
-          pb.textContent = 'Pro Ilimitado'; pb.className = 'plan-pill pro';
-          _$('mega-quota-lbl').textContent = 'Ilimitado';
-          _$('loto-quota-lbl').textContent = 'Ilimitado';
-          _$('mega-quota-bar').style.width = '100%';
-          _$('loto-quota-bar').style.width = '100%';
-          _$('mega-modo-lbl').textContent = 'Assinante Pro';
-          _$('loto-modo-lbl').textContent = 'Assinante Pro';
-          _$('btn-gerar-mega').disabled = false;
-          _$('btn-gerar-loto').disabled = false;
-          return;
-        }
-
-        pb.textContent = 'Gratuito Mensal'; pb.className = 'plan-pill free';
-        _$('mega-modo-lbl').textContent = 'Gratuito Mensal';
-        _$('loto-modo-lbl').textContent = 'Gratuito Mensal';
-
-        const { data, error } = await _sb.rpc('consultar_cota_mensal');
-        if (error || !Array.isArray(data)) {
-          _atualizarUIQuota(LIMITES.mega, LIMITES.lotofacil);
-          return;
-        }
-
-        const mega = data.find(d => d.modalidade === 'mega');
-        const loto = data.find(d => d.modalidade === 'lotofacil');
-        const rMega = mega ? Number(mega.restantes) : LIMITES.mega;
-        const rLoto = loto ? Number(loto.restantes) : LIMITES.lotofacil;
-
-        _atualizarUIQuota(rMega, rLoto);
-      }
-
       async function _verificarPlanoPro(user) {
         if (user.email === _c.a) return true;
         try {
-          const { data } = await _sb.from('assinaturas').select('plano').eq('user_id', user.id).maybeSingle();
-          return data && data.plano === 'pro';
+          const { data } = await _sb.from('assinaturas').select('plano, expira_em').eq('user_id', user.id).maybeSingle();
+          if (!data || data.plano !== 'pro' || !data.expira_em) return false;
+          return new Date(data.expira_em).getTime() > Date.now();
         } catch (_) { return false; }
+      }
+
+      async function _sincronizarCotasServidor() {
+        if (!_user) return;
+        const pb = _$('plan-badge');
+        if (_isPro) {
+          pb.textContent = 'Pro Ilimitado'; pb.className = 'plan-pill pro';
+          _$('mega-quota-lbl').textContent = 'Ilimitado'; _$('loto-quota-lbl').textContent = 'Ilimitado';
+          _$('mega-quota-bar').style.width = '100%'; _$('loto-quota-bar').style.width = '100%';
+          _$('mega-modo-lbl').textContent = 'Assinante Pro'; _$('loto-modo-lbl').textContent = 'Assinante Pro';
+          _$('btn-gerar-mega').disabled = false; _$('btn-gerar-loto').disabled = false;
+          return;
+        }
+        pb.textContent = 'Gratuito Mensal'; pb.className = 'plan-pill free';
+        _$('mega-modo-lbl').textContent = 'Gratuito Mensal'; _$('loto-modo-lbl').textContent = 'Gratuito Mensal';
+        const { data, error } = await _sb.rpc('consultar_cota_mensal');
+        if (error || !Array.isArray(data)) { _atualizarUIQuota(LIMITES.mega, LIMITES.lotofacil); return; }
+        const mega = data.find(d => d.modalidade === 'mega');
+        const loto = data.find(d => d.modalidade === 'lotofacil');
+        _atualizarUIQuota(mega ? Number(mega.restantes) : LIMITES.mega, loto ? Number(loto.restantes) : LIMITES.lotofacil);
       }
 
       async function _carregarInfoAssinante() {
@@ -1073,53 +726,39 @@
         if (_user.email === _c.a) {
           _$('member-status').textContent = 'Administrador Pro';
           _$('member-tipo').textContent = 'Acesso irrestrito';
-          _$('member-atualizado').textContent = 'Conta principal';
+          _$('member-vencimento').textContent = 'Sem expiração';
           return;
         }
 
-        const { data } = await _sb
-          .from('assinaturas')
-          .select('plano, tipo_plano, atualizado_em')
-          .eq('user_id', _user.id)
-          .maybeSingle();
+        const { data } = await _sb.from('assinaturas').select('plano, tipo_plano, expira_em').eq('user_id', _user.id).maybeSingle();
+        const ativo = data && data.plano === 'pro' && data.expira_em && new Date(data.expira_em).getTime() > Date.now();
 
-        if (data && data.plano === 'pro') {
+        if (ativo) {
           _$('member-status').textContent = 'Pro Ilimitado Ativo';
           _$('member-tipo').textContent = data.tipo_plano === 'anual' ? 'Plano Anual' : 'Plano Mensal';
-          _$('member-atualizado').textContent = data.atualizado_em ? new Date(data.atualizado_em).toLocaleString('pt-BR') : 'Ativo';
+          _$('member-vencimento').textContent = new Date(data.expira_em).toLocaleDateString('pt-BR');
         } else {
-          _$('member-status').textContent = 'Gratuito Mensal';
+          _$('member-status').textContent = data && data.expira_em ? 'Expirado (Gratuito)' : 'Gratuito Mensal';
           _$('member-tipo').textContent = '10x Lotofácil + 4x Mega-Sena';
-          _$('member-atualizado').textContent = 'Renovação mensal automática';
+          _$('member-vencimento').textContent = data && data.expira_em ? `Venceu em ${new Date(data.expira_em).toLocaleDateString('pt-BR')}` : 'Renovação mensal';
         }
       }
 
       document.querySelectorAll('.js-date-mask').forEach(inp => {
         inp.addEventListener('input', e => {
           let v = e.target.value.replace(/\D/g, '').slice(0, 8);
-          v = v.length >= 5 ? v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4)
-            : v.length >= 3 ? v.slice(0, 2) + '/' + v.slice(2) : v;
+          v = v.length >= 5 ? v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4) : v.length >= 3 ? v.slice(0, 2) + '/' + v.slice(2) : v;
           e.target.value = v;
         });
       });
 
       _$('btn-login').addEventListener('click', async () => {
         _$('login-error').classList.add('hidden');
-        const { error } = await _sb.auth.signInWithOAuth({
-          provider: 'google',
-          options: { redirectTo: location.origin + location.pathname }
-        });
-        if (error) {
-          _$('login-error').textContent = 'Erro ao iniciar login: ' + error.message;
-          _$('login-error').classList.remove('hidden');
-        }
+        const { error } = await _sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+        if (error) { _$('login-error').textContent = 'Erro ao iniciar login: ' + error.message; _$('login-error').classList.remove('hidden'); }
       });
 
-      _$('btn-logout').addEventListener('click', async () => {
-        sessionStorage.clear();
-        await _sb.auth.signOut();
-        location.reload();
-      });
+      _$('btn-logout').addEventListener('click', async () => { sessionStorage.clear(); await _sb.auth.signOut(); location.reload(); });
 
       function _gerarJogoEquilibrado(qtd, max) {
         const alvoPar = qtd === 6 ? 3 : 8;
@@ -1138,77 +777,37 @@
       async function _gerarPara(tipo, cId, dId, mId, rId, copyId, clearId) {
         const c = _$(cId).value.trim(), d = _$(dId).value.trim(), m = _$(mId), ct = _$(rId);
         const btn = _$(tipo === 'mega' ? 'btn-gerar-mega' : 'btn-gerar-loto');
-
-        if (!c || d.length < 10) {
-          m.textContent = 'Informe o número do concurso e a data completa (DD/MM/AAAA).';
-          m.classList.remove('hidden');
-          return;
-        }
-
-        btn.disabled = true;
-        btn.classList.add('is-loading');
-        m.classList.add('hidden');
+        if (!c || d.length < 10) { m.textContent = 'Informe o número do concurso e a data completa (DD/MM/AAAA).'; m.classList.remove('hidden'); return; }
+        btn.disabled = true; btn.classList.add('is-loading'); m.classList.add('hidden');
 
         const { data, error } = await _sb.rpc('consumir_cota_mensal', { p_modalidade: tipo, p_qtd: 1 });
         btn.classList.remove('is-loading');
-
-        if (error) {
-          m.textContent = 'Não foi possível validar sua cota agora. Tente novamente.';
-          m.classList.remove('hidden');
-          await _sincronizarCotasServidor();
-          return;
-        }
-
+        if (error) { m.textContent = 'Não foi possível validar sua cota agora.'; m.classList.remove('hidden'); await _sincronizarCotasServidor(); return; }
         const status = Array.isArray(data) ? data[0] : data;
         if (!status || !status.permitido) {
-          const maxTexto = tipo === 'lotofacil' ? '10 gerações (30 combinações)' : '4 gerações (12 combinações)';
-          m.textContent = `Você já utilizou suas ${maxTexto} gratuitas deste mês nesta modalidade. Veja "Planos Pro" para uso ilimitado.`;
-          m.classList.remove('hidden');
-          await _sincronizarCotasServidor();
-          return;
+          m.textContent = 'Limite gratuito mensal atingido nesta modalidade. Veja "Planos Pro".';
+          m.classList.remove('hidden'); await _sincronizarCotasServidor(); return;
         }
 
         ct.innerHTML = '';
         const qtd = tipo === 'mega' ? 6 : 15, max = tipo === 'mega' ? 60 : 25;
         ultimosJogos[tipo] = [];
-
         for (let i = 1; i <= 3; i++) {
           const ns = _gerarJogoEquilibrado(qtd, max);
           const pares = ns.filter(n => n % 2 === 0).length;
           const soma = ns.reduce((a, b) => a + b, 0);
           ultimosJogos[tipo].push('Jogo ' + i + ': ' + ns.map(n => String(n).padStart(2, '0')).join(' - '));
-
-          const dv = document.createElement('div');
-          dv.className = 'jogo';
-          dv.style.animationDelay = `${(i - 1) * 90}ms`;
-
-          const row = document.createElement('div');
-          row.className = 'balls-row';
-
-          const lb = document.createElement('span');
-          lb.className = 'jogo-label';
-          lb.textContent = 'Jogo ' + i;
-          row.appendChild(lb);
-
+          const dv = document.createElement('div'); dv.className = 'jogo';
+          const row = document.createElement('div'); row.className = 'balls-row';
+          const lb = document.createElement('span'); lb.className = 'jogo-label'; lb.textContent = 'Jogo ' + i; row.appendChild(lb);
           ns.forEach((n, idx) => {
-            const sp = document.createElement('span');
-            sp.className = tipo === 'lotofacil' ? 'bola lotofacil' : 'bola';
-            sp.textContent = String(n).padStart(2, '0');
-            sp.style.animationDelay = `${((i - 1) * 100) + (idx * 25)}ms`;
-            row.appendChild(sp);
+            const sp = document.createElement('span'); sp.className = tipo === 'lotofacil' ? 'bola lotofacil' : 'bola';
+            sp.textContent = String(n).padStart(2, '0'); sp.style.animationDelay = `${((i - 1) * 100) + (idx * 25)}ms`; row.appendChild(sp);
           });
-
-          const meta = document.createElement('span');
-          meta.className = 'metrics-tag';
-          meta.textContent = `${pares} pares • ${qtd - pares} ímpares • soma ${soma}`;
-
-          dv.appendChild(row);
-          dv.appendChild(meta);
-          ct.appendChild(dv);
+          const meta = document.createElement('span'); meta.className = 'metrics-tag'; meta.textContent = `${pares} pares • ${qtd - pares} ímpares • soma ${soma}`;
+          dv.appendChild(row); dv.appendChild(meta); ct.appendChild(dv);
         }
-
-        _$(copyId).classList.remove('hidden');
-        _$(clearId).classList.remove('hidden');
+        _$(copyId).classList.remove('hidden'); _$(clearId).classList.remove('hidden');
         await _sincronizarCotasServidor();
       }
 
@@ -1216,15 +815,11 @@
         _$(copyId).addEventListener('click', async () => {
           if (!ultimosJogos[tipo].length) return;
           await navigator.clipboard.writeText(ultimosJogos[tipo].join('\n'));
-          _$(copyId).textContent = 'Copiado!';
-          setTimeout(() => { _$(copyId).textContent = 'Copiar jogos'; }, 1600);
+          _$(copyId).textContent = 'Copiado!'; setTimeout(() => { _$(copyId).textContent = 'Copiar jogos'; }, 1600);
         });
         _$(clearId).addEventListener('click', () => {
-          ultimosJogos[tipo] = [];
-          _$(rId).innerHTML = '';
-          _$(mId).classList.add('hidden');
-          _$(copyId).classList.add('hidden');
-          _$(clearId).classList.add('hidden');
+          ultimosJogos[tipo] = []; _$(rId).innerHTML = ''; _$(mId).classList.add('hidden');
+          _$(copyId).classList.add('hidden'); _$(clearId).classList.add('hidden');
         });
       }
 
@@ -1243,28 +838,17 @@
 
       async function _cr() {
         const am = _$('admin-msg'), ta = _$('tabela-acessos');
-        am.classList.add('hidden');
-        ta.innerHTML = '<tr><td colspan="4">Carregando...</td></tr>';
+        am.classList.add('hidden'); ta.innerHTML = '<tr><td colspan="4">Carregando...</td></tr>';
         const { data, error } = await _sb.from('acessos_usuarios').select('email, nome, criado_em').order('criado_em', { ascending: false });
-        if (error) {
-          ta.innerHTML = '<tr><td colspan="4">Erro ao carregar.</td></tr>';
-          am.textContent = error.message;
-          am.classList.remove('hidden');
-          return;
-        }
+        if (error) { ta.innerHTML = '<tr><td colspan="4">Erro ao carregar.</td></tr>'; am.textContent = error.message; am.classList.remove('hidden'); return; }
         const mp = new Map();
         (data || []).forEach(w => {
           if (!mp.has(w.email)) mp.set(w.email, { nome: w.nome || 'Sem nome', email: w.email, total: 0, ultimo: w.criado_em });
-          const it = mp.get(w.email);
-          it.total += 1;
-          if (new Date(w.criado_em) > new Date(it.ultimo)) it.ultimo = w.criado_em;
+          const it = mp.get(w.email); it.total += 1; if (new Date(w.criado_em) > new Date(it.ultimo)) it.ultimo = w.criado_em;
         });
         _r = Array.from(mp.values()).sort((a, b) => b.total - a.total);
-        _$('stat-usuarios').textContent = _r.length;
-        _$('stat-acessos').textContent = (data || []).length;
-        ta.innerHTML = _r.length
-          ? _r.map(it => `<tr><td><strong>${it.nome}</strong></td><td>${it.email}</td><td><span class="badge-count">${it.total}</span></td><td>${new Date(it.ultimo).toLocaleString('pt-BR')}</td></tr>`).join('')
-          : '<tr><td colspan="4">Nenhum acesso registrado.</td></tr>';
+        _$('stat-usuarios').textContent = _r.length; _$('stat-acessos').textContent = (data || []).length;
+        ta.innerHTML = _r.length ? _r.map(it => `<tr><td><strong>${it.nome}</strong></td><td>${it.email}</td><td><span class="badge-count">${it.total}</span></td><td>${new Date(it.ultimo).toLocaleString('pt-BR')}</td></tr>`).join('') : '<tr><td colspan="4">Nenhum acesso.</td></tr>';
       }
 
       _$('btn-atualizar-relatorio').addEventListener('click', _cr);
@@ -1272,127 +856,49 @@
         if (!_r.length) return;
         const ls = ['Nome,Email,Total_Acessos,Ultimo_Acesso', ..._r.map(it => `"${it.nome.replace(/"/g, '""')}","${it.email}",${it.total},"${new Date(it.ultimo).toLocaleString('pt-BR').replace(',', '')}"`)];
         const b = new Blob([ls.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const ur = URL.createObjectURL(b);
-        const el = document.createElement('a');
-        el.href = ur;
-        el.download = 'relatorio-acessos-mega-loto-2026.csv';
-        el.click();
-        URL.revokeObjectURL(ur);
+        const ur = URL.createObjectURL(b); const el = document.createElement('a'); el.href = ur; el.download = 'relatorio-acessos-mega-loto-2026.csv'; el.click(); URL.revokeObjectURL(ur);
       });
 
-      // Comprovante Pro
       async function _carregarStatusSolicitacao() {
         if (!_user) return;
         const box = _$('pro-status-box');
-        if (!box) return;
-        const { data } = await _sb
-          .from('solicitacoes_pro')
-          .select('plano_solicitado, status, criado_em')
-          .eq('user_id', _user.id)
-          .order('criado_em', { ascending: false })
-          .limit(1)
-          .maybeSingle();
-
+        const { data } = await _sb.from('solicitacoes_pro').select('plano_solicitado, status, criado_em').eq('user_id', _user.id).order('criado_em', { ascending: false }).limit(1).maybeSingle();
         if (!data) { box.classList.add('hidden'); return; }
         box.classList.remove('hidden');
-        if (data.status === 'pendente') {
-          box.style.background = 'var(--amber-soft)';
-          box.style.color = 'var(--amber)';
-          box.textContent = `Você possui um comprovante (${data.plano_solicitado}) enviado em ${new Date(data.criado_em).toLocaleDateString('pt-BR')} aguardando aprovação.`;
-        } else if (data.status === 'aprovado') {
-          box.style.background = 'var(--mega-soft)';
-          box.style.color = 'var(--mega)';
-          box.textContent = `Seu último comprovante (${data.plano_solicitado}) foi aprovado!`;
-        } else {
-          box.style.background = 'var(--danger-soft)';
-          box.style.color = 'var(--danger)';
-          box.textContent = `Seu último comprovante (${data.plano_solicitado}) foi recusado. Caso tenha dúvidas, envie novamente com os dados da transação.`;
+        if (data.status === 'pendente') { box.style.background = 'var(--amber-soft)'; box.style.color = 'var(--amber)'; box.textContent = `Comprovante (${data.plano_solicitado}) pendente de aprovação.`; }
+        else if (data.status === 'aprovado') { box.style.background = 'var(--mega-soft)'; box.style.color = 'var(--mega)'; box.textContent = `Último comprovante (${data.plano_solicitado}) aprovado.`; }
+        else { box.style.background = 'var(--danger-soft)'; box.style.color = 'var(--danger)'; box.textContent = `Último comprovante (${data.plano_solicitado}) recusado.`; }
+      }
+
+      _$('btn-enviar-comprovante').addEventListener('click', async () => {
+        if (!_user) return;
+        const plano = _$('pro-plano').value, obs = _$('pro-obs').value.trim(), fileInput = _$('pro-arquivo'), file = fileInput.files && fileInput.files[0], msg = _$('pro-msg');
+        msg.classList.add('hidden');
+        if (!file && !obs) { msg.textContent = 'Anexe o comprovante ou informe o código da transação.'; msg.classList.remove('hidden'); return; }
+        const btn = _$('btn-enviar-comprovante'); btn.disabled = true; btn.textContent = 'Enviando...';
+        let filePath = null;
+        if (file) {
+          const ext = file.name.split('.').pop();
+          filePath = `${_user.id}/${Date.now()}.${ext}`;
+          const { error: upErr } = await _sb.storage.from('comprovantes').upload(filePath, file);
+          if (upErr) { msg.textContent = 'Erro ao enviar arquivo: ' + upErr.message; msg.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Enviar comprovante'; return; }
         }
-      }
+        const nm = _user.user_metadata?.full_name || _user.user_metadata?.name || 'Sem nome';
+        const { error: dbErr } = await _sb.from('solicitacoes_pro').insert({ user_id: _user.id, email: _user.email, nome: nm, plano_solicitado: plano, observacao: obs || null, comprovante_path: filePath });
+        btn.disabled = false; btn.textContent = 'Enviar comprovante';
+        if (dbErr) { msg.textContent = 'Erro ao registrar solicitação: ' + dbErr.message; msg.classList.remove('hidden'); return; }
+        _$('pro-obs').value = ''; fileInput.value = '';
+        await _carregarStatusSolicitacao();
+      });
 
-      const btnEnv = _$('btn-enviar-comprovante');
-      if (btnEnv) {
-        btnEnv.addEventListener('click', async () => {
-          if (!_user) return;
-          const plano = _$('pro-plano').value;
-          const obs = _$('pro-obs').value.trim();
-          const fileInput = _$('pro-arquivo');
-          const file = fileInput.files && fileInput.files[0];
-          const msg = _$('pro-msg');
-          msg.classList.add('hidden');
+      _$('btn-atualizar-assinante').addEventListener('click', _carregarInfoAssinante);
 
-          if (!file && !obs) {
-            msg.textContent = 'Anexe o arquivo do comprovante ou informe o código da transação.';
-            msg.classList.remove('hidden');
-            return;
-          }
-
-          btnEnv.disabled = true;
-          btnEnv.textContent = 'Enviando...';
-
-          let filePath = null;
-          if (file) {
-            const ext = file.name.split('.').pop();
-            filePath = `${_user.id}/${Date.now()}.${ext}`;
-            const { error: upErr } = await _sb.storage.from('comprovantes').upload(filePath, file);
-            if (upErr) {
-              msg.textContent = 'Erro ao enviar arquivo: ' + upErr.message;
-              msg.classList.remove('hidden');
-              btnEnv.disabled = false;
-              btnEnv.textContent = 'Enviar comprovante';
-              return;
-            }
-          }
-
-          const nm = _user.user_metadata?.full_name || _user.user_metadata?.name || 'Sem nome';
-          const { error: dbErr } = await _sb.from('solicitacoes_pro').insert({
-            user_id: _user.id,
-            email: _user.email,
-            nome: nm,
-            plano_solicitado: plano,
-            observacao: obs || null,
-            comprovante_path: filePath
-          });
-
-          btnEnv.disabled = false;
-          btnEnv.textContent = 'Enviar comprovante';
-
-          if (dbErr) {
-            msg.textContent = 'Erro ao registrar solicitação: ' + dbErr.message;
-            msg.classList.remove('hidden');
-            return;
-          }
-
-          _$('pro-obs').value = '';
-          fileInput.value = '';
-          await _carregarStatusSolicitacao();
-        });
-      }
-
-      if (_$('btn-atualizar-assinante')) {
-        _$('btn-atualizar-assinante').addEventListener('click', _carregarInfoAssinante);
-      }
-
-      // Admin — Comprovantes
       async function _carregarComprovantesAdmin() {
         const tb = _$('tabela-comprovantes');
-        if (!tb) return;
         tb.innerHTML = '<tr><td colspan="6">Carregando...</td></tr>';
-
-        const { data, error } = await _sb
-          .from('solicitacoes_pro')
-          .select('*')
-          .order('criado_em', { ascending: false });
-
-        if (error) {
-          tb.innerHTML = `<tr><td colspan="6">Erro: ${error.message}</td></tr>`;
-          return;
-        }
-        if (!data || !data.length) {
-          tb.innerHTML = '<tr><td colspan="6">Nenhum comprovante enviado ainda.</td></tr>';
-          return;
-        }
-
+        const { data, error } = await _sb.from('solicitacoes_pro').select('*').order('criado_em', { ascending: false });
+        if (error) { tb.innerHTML = `<tr><td colspan="6">Erro: ${error.message}</td></tr>`; return; }
+        if (!data || !data.length) { tb.innerHTML = '<tr><td colspan="6">Nenhum comprovante.</td></tr>'; return; }
         tb.innerHTML = data.map(s => `
           <tr>
             <td><strong>${s.nome || 'Sem nome'}</strong><br><small style="color:var(--text-muted)">${s.email}</small></td>
@@ -1400,49 +906,28 @@
             <td>${s.observacao || '-'}</td>
             <td>${s.comprovante_path ? `<button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" data-ver-comp="${s.comprovante_path}">Ver arquivo</button>` : 'Sem arquivo'}</td>
             <td><span class="badge-status ${s.status}">${s.status}</span></td>
-            <td>
-              ${s.status === 'pendente'
-                ? `<div style="display:flex; gap:6px; flex-wrap:wrap;">
-                     <button class="btn btn-success" style="padding:5px 10px; font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="aprovado">Aprovar</button>
-                     <button class="btn btn-outline" style="padding:5px 10px; font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="recusado">Recusar</button>
-                   </div>`
-                : '—'}
-            </td>
+            <td>${s.status === 'pendente' ? `<div style="display:flex;gap:6px;"><button class="btn btn-success" style="padding:5px 10px;font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="aprovado">Aprovar</button><button class="btn btn-outline" style="padding:5px 10px;font-size:0.75rem;" data-acao-sol="${s.id}" data-dec="recusado">Recusar</button></div>` : '—'}</td>
           </tr>
         `).join('');
-
-        tb.querySelectorAll('[data-ver-comp]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            const path = btn.dataset.verComp;
-            const { data: signed, error: sErr } = await _sb.storage.from('comprovantes').createSignedUrl(path, 60);
-            if (!sErr && signed?.signedUrl) window.open(signed.signedUrl, '_blank');
-          });
-        });
-
-        tb.querySelectorAll('[data-acao-sol]').forEach(btn => {
-          btn.addEventListener('click', async () => {
-            btn.disabled = true;
-            const { error: rErr } = await _sb.rpc('responder_solicitacao_pro', {
-              p_id: btn.dataset.acaoSol,
-              p_decisao: btn.dataset.dec
-            });
-            if (rErr) alert('Erro: ' + rErr.message);
-            await _carregarComprovantesAdmin();
-          });
-        });
+        tb.querySelectorAll('[data-ver-comp]').forEach(btn => btn.addEventListener('click', async () => {
+          const { data: signed } = await _sb.storage.from('comprovantes').createSignedUrl(btn.dataset.verComp, 60);
+          if (signed?.signedUrl) window.open(signed.signedUrl, '_blank');
+        }));
+        tb.querySelectorAll('[data-acao-sol]').forEach(btn => btn.addEventListener('click', async () => {
+          btn.disabled = true;
+          const { error: rErr } = await _sb.rpc('responder_solicitacao_pro', { p_id: btn.dataset.acaoSol, p_decisao: btn.dataset.dec });
+          if (rErr) alert('Erro: ' + rErr.message);
+          await _carregarComprovantesAdmin();
+        }));
       }
 
-      if (_$('btn-atualizar-comprovantes')) {
-        _$('btn-atualizar-comprovantes').addEventListener('click', _carregarComprovantesAdmin);
-      }
+      _$('btn-atualizar-comprovantes').addEventListener('click', _carregarComprovantesAdmin);
 
-      // Inicialização
       (async () => {
         const { data: { session } } = await _sb.auth.getSession();
         if (session && session.user) {
           _user = session.user;
-          _$('login-screen').classList.add('hidden');
-          _$('app-screen').classList.remove('hidden');
+          _$('login-screen').classList.add('hidden'); _$('app-screen').classList.remove('hidden');
           _$('user-display').textContent = _user.user_metadata?.full_name || _user.email;
           if (_user.email === _c.a) _$('nav-admin').classList.remove('hidden');
           _isPro = await _verificarPlanoPro(_user);
@@ -1450,9 +935,6 @@
           await _carregarInfoAssinante();
           await _ra(_user);
           requestAnimationFrame(_posicionarGlider);
-        } else {
-          _$('login-screen').classList.remove('hidden');
-          _$('app-screen').classList.add('hidden');
         }
       })();
     })();
