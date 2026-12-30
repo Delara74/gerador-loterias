@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://SEU_USUARIO.github.io/SEU_REPO/sitemap.xml
+Sitemap: https://delara74.github.io/gerador-loterias/sitemap.xml
